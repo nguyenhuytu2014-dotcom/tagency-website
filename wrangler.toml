@@ -1,0 +1,9 @@
+# Cấu hình Cloudflare Pages cho tagency-website (web tĩnh + hàm đếm lượt xem /api/t)
+name = "tagency-website"
+pages_build_output_dir = "."
+compatibility_date = "2026-11-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "tagency-analytics"
+database_id = "25f1414e-dd81-44d5-a600-2be9dabc8661"
