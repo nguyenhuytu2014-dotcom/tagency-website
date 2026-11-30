@@ -668,3 +668,23 @@ document.querySelectorAll('[data-cl-all]').forEach(b => b.addEventListener('clic
     const a = pending; close(); go(a);
   });
 })();
+
+/* Đếm lượt xem trang + bấm gọi/Zalo/email/gửi form (gửi về /api/t, không cookie, không lưu IP) */
+(() => {
+  try {
+    if (navigator.webdriver || /\.pages\.dev$/.test(location.hostname) || location.protocol === 'file:') return;
+    const ls = (k, f) => { try { let v = localStorage.getItem(k); if (!v) { v = f(); localStorage.setItem(k, v); } return v; } catch (x) { return f(); } };
+    const vid = ls('tg-vid', () => Math.random().toString(36).slice(2) + Date.now().toString(36));
+    let s = 0; try { if (!sessionStorage.getItem('tg-s')) { sessionStorage.setItem('tg-s', '1'); s = 1; } } catch (x) {}
+    const send = o => { const b = JSON.stringify({ v: vid, p: location.pathname, ...o }); if (!(navigator.sendBeacon && navigator.sendBeacon('/api/t', b))) fetch('/api/t', { method: 'POST', body: b, keepalive: true }).catch(() => {}); };
+    const q = new URLSearchParams(location.search);
+    send({ r: document.referrer, s, us: q.get('utm_source'), um: q.get('utm_medium'), uc: q.get('utm_campaign') });
+    document.addEventListener('click', e => {
+      const a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
+      const h = a.getAttribute('href');
+      const n = /^tel:/.test(h) ? 'goi' : /zalo\.me/.test(h) ? 'zalo' : /^mailto:/.test(h) ? 'email' : /facebook\.com|m\.me|messenger/.test(h) ? 'facebook' : null;
+      if (n) send({ e: n, l: h });
+    }, true);
+    document.addEventListener('submit', e => { const f = e.target; send({ e: 'form', l: (f.id || f.className || f.getAttribute('action') || '').toString() }); }, true);
+  } catch (x) {}
+})();
