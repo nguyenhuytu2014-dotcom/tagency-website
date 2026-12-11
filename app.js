@@ -168,6 +168,24 @@
     document.addEventListener('transitionend', e => { const t = e.target; if (t.classList && t.classList.contains('reveal') && t.classList.contains('in')) { t.classList.remove('reveal', 'in'); t.style.transitionDelay = ''; } });
   }
 
+  // khung "Báo giá nhanh 24 giờ" cuối bài viết: thay nút "Gửi brief" bằng form ngắn + Zalo, ngay trong bài
+  $$('article .art-cta').forEach(box => {
+    if (box.querySelector('form')) return;
+    const svc = box.closest('article').querySelector('.svc-box a b');
+    const dv = svc ? svc.textContent.trim() : 'Tư vấn chung';
+    box.classList.add('qq');
+    box.innerHTML = `<h3>Báo giá nhanh trong 24 giờ</h3>
+<p>Để lại tên và số điện thoại, TAGENCY gọi lại tư vấn miễn phí và gửi khung chi phí phù hợp cho nhu cầu của bạn.</p>
+<form class="brief qq-form" novalidate>
+<input type="hidden" name="service" value="Báo giá nhanh - ${dv}">
+<label>Họ tên *<input name="name" required autocomplete="name" placeholder="Nguyễn Văn A"></label>
+<label>Điện thoại / Zalo *<input name="phone" type="tel" required autocomplete="tel" inputmode="tel" placeholder="09xx xxx xxx"></label>
+<label class="qq-wide">Bạn cần gì? (không bắt buộc)<input name="message" placeholder="Ví dụ: phim giới thiệu công ty 3 phút, cần trước tháng 3"></label>
+<div class="qq-act"><button class="btn sun" type="submit">Nhận báo giá</button><a class="btn ghost" href="https://zalo.me/0369222331" target="_blank" rel="noopener">Nhắn Zalo 0369 222 331</a></div>
+<p class="f-err" role="alert" hidden></p><p class="f-ok" role="status" hidden></p>
+</form>`;
+  });
+
   // biểu mẫu đặt lịch: gửi về data-endpoint nếu có, không thì mở ứng dụng email
   const goi = new URLSearchParams(location.search).get('goi');
   $$('form.brief').forEach(form => {
