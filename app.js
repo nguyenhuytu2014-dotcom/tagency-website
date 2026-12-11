@@ -542,41 +542,46 @@ document.querySelectorAll('img[referrerpolicy="no-referrer"]').forEach(i => {
   }));
 })();
 
-/* v7.1: lọc Kho tài nguyên */
+/* v8: Kho tài nguyên kiểu thư viện - lọc chuyên mục + tìm kiếm + lời mời tư vấn theo chuyên mục */
 (() => {
-  const chips = [...document.querySelectorAll('.pchip[data-k]')]; if (!chips.length) return;
-  const cards = [...document.querySelectorAll('.kr')], kho = document.querySelector('.kho'), hoc = document.querySelector('.kho-hoc');
-  chips.forEach(c => c.addEventListener('click', () => {
-    const f = c.dataset.k;
-    chips.forEach(x => { const on = x === c; x.classList.toggle('active', on); x.setAttribute('aria-pressed', String(on)); });
-    cards.forEach(k => k.classList.toggle('hide', f !== 'all' && f !== 'hoc' && k.dataset.k !== f));
-    kho && kho.classList.toggle('hide', f === 'hoc');
-    hoc && hoc.classList.toggle('hide', f !== 'all' && f !== 'hoc');
-  }));
-})();
-
-/* v7.1b: Kho tài nguyên - lọc bài học theo chủ đề + lời mời tư vấn đúng dịch vụ */
-(() => {
-  const box = document.querySelector('.hoc-f'); if (!box) return;
-  const chips = [...box.querySelectorAll('.pchip[data-t]')], cards = [...document.querySelectorAll('.kho-hoc .art-card[data-t]')];
-  const cta = document.querySelector('.hoc-cta'), ctaP = cta && cta.querySelector('p'), ctaA = cta && cta.querySelector('a');
+  const bar = document.querySelector('.lib-bar'); if (!bar) return;
+  const chips = [...bar.querySelectorAll('.pchip[data-c]')], items = [...document.querySelectorAll('.lib-card[data-c], .kr[data-c], .kho-hoc .art-card[data-c]')];
+  const secs = [...document.querySelectorAll('[data-sec]')], q = document.getElementById('lib-q'), empty = document.querySelector('.lib-empty');
+  const cta = document.querySelector('.lib-cta'), ctaP = cta && cta.querySelector('p'), ctaA = cta && cta.querySelector('a');
   const T = {
-    phim: ['Phim thương hiệu', 'Đang chuẩn bị làm phim doanh nghiệp, TVC hay phim kỷ niệm? Gửi nhu cầu, TAGENCY tư vấn miễn phí và gửi báo giá sơ bộ.'],
-    anim: ['Animation & Motion', 'Cần phim hoạt hình, motion graphics hay mascot cho thương hiệu? TAGENCY tư vấn định dạng phù hợp và báo giá sơ bộ.'],
+    kb: ['Phim thương hiệu', 'Cần người viết kịch bản và sản xuất trọn gói? TAGENCY tư vấn miễn phí buổi đầu và gửi báo giá sơ bộ.'],
+    lut: ['Phim thương hiệu', 'Muốn phim doanh nghiệp có màu riêng của thương hiệu? TAGENCY quay, dựng và chỉnh màu trọn gói.'],
+    qd: ['Phim thương hiệu', 'Đang chuẩn bị làm phim doanh nghiệp, TVC hay phim kỷ niệm? Gửi nhu cầu, TAGENCY tư vấn miễn phí và gửi báo giá sơ bộ.'],
+    bocuc: ['Thiết kế thương hiệu', 'Cần bộ nhận diện, ấn phẩm hay nội dung mạng xã hội đồng bộ? TAGENCY tư vấn và báo giá sơ bộ.'],
     tk: ['Thiết kế thương hiệu', 'Cần bộ nhận diện, hồ sơ năng lực hay key visual? Gửi nhu cầu để TAGENCY tư vấn và báo giá sơ bộ.'],
-    web: ['Thiết kế website', 'Cần website, landing page hoặc đưa AI vào marketing? TAGENCY tư vấn miễn phí buổi đầu.']
+    ai: ['Tích hợp AI vào marketing', 'Muốn đưa AI vào quy trình marketing của doanh nghiệp? TAGENCY tư vấn miễn phí buổi đầu.']
   };
-  chips.forEach(c => c.addEventListener('click', () => {
-    const f = c.dataset.t;
+  const norm = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
+  items.forEach(el => { el._t = norm(el.textContent); el._c = el.dataset.c.split(' '); });
+  let cur = 'all';
+  const apply = () => {
+    const words = q ? norm(q.value.trim()).split(/\s+/).filter(Boolean) : []; let n = 0;
+    items.forEach(el => { const show = (cur === 'all' || el._c.includes(cur)) && words.every(w => el._t.includes(w)); el.classList.toggle('hide', !show); if (show) n++; });
+    secs.forEach(sec => sec.classList.toggle('hide', !sec.querySelector('[data-c]:not(.hide):not(.pchip)')));
+    if (empty) empty.hidden = n > 0;
+    if (cta) { const t = T[cur]; cta.hidden = !t; if (t) { ctaP.textContent = t[1]; ctaA.dataset.hocWant = t[0]; } }
+  };
+  const pick = (c, scroll) => {
+    cur = c.dataset.c;
     chips.forEach(x => { const on = x === c; x.classList.toggle('active', on); x.setAttribute('aria-pressed', String(on)); });
-    cards.forEach(k => k.classList.toggle('hide', f !== 'all' && k.dataset.t !== f));
-    if (cta) { const t = T[f]; cta.hidden = !t; if (t) { ctaP.textContent = t[1]; ctaA.dataset.hocWant = t[0]; } }
-  }));
+    apply();
+    if (c.dataset.slug) history.replaceState(null, '', '#' + c.dataset.slug); else if (scroll !== false) history.replaceState(null, '', location.pathname);
+    if (scroll) { const top = bar.getBoundingClientRect().top + scrollY - (parseInt(getComputedStyle(document.documentElement).getPropertyValue('--hd')) || 80); if (scrollY > top) scrollTo({ top, behavior: 'smooth' }); }
+  };
+  chips.forEach(c => c.addEventListener('click', () => pick(c, true)));
+  q && q.addEventListener('input', apply);
+  const fromHash = () => { const h = location.hash.slice(1); const c = h && chips.find(x => x.dataset.slug === h); if (c) { pick(c, false); bar.scrollIntoView({ block: 'start' }); } };
+  addEventListener('hashchange', fromHash); fromHash();
   ctaA && ctaA.addEventListener('click', () => {
     const f = document.querySelector('#dat-lich form'); if (!f) return;
     const sel = f.querySelector('select[name=service]'), msg = f.querySelector('textarea[name=message]'), sv = ctaA.dataset.hocWant;
     if (sel) [...sel.options].forEach(o => { if (o.text === sv) sel.value = o.value; });
-    if (msg && !msg.value) msg.value = 'Tôi đọc bài trong Kho tài nguyên, cần tư vấn ' + sv.toLowerCase() + ': ';
+    if (msg && !msg.value) msg.value = 'Tôi xem Kho tài nguyên, cần tư vấn ' + sv.toLowerCase() + ': ';
     setTimeout(() => { const n = f.querySelector('input[name=name]'); n && n.focus({ preventScroll: true }); }, 700);
   });
 })();
@@ -661,26 +666,37 @@ document.querySelectorAll('[data-cl-all]').forEach(b => b.addEventListener('clic
 ['contextmenu', 'dragstart'].forEach(function (ev) {
   document.addEventListener(ev, function (e) { if (e.target.closest && e.target.closest('img, video, .media')) e.preventDefault(); });
 });
-/* Tài nguyên: nhập số điện thoại trước khi tải (lưu Google Sheet qua TG_API, tab Khách hàng, nguồn "tai-ve"). Nhập 1 lần, nhớ trên máy. */
+/* Tài nguyên: trước khi tải, khách chọn 1 trong 2: để lại SĐT/Zalo (lưu Google Sheet qua TG_API, nguồn "tai-ve", nhớ trên máy)
+   hoặc nhận file qua Messenger fanpage (mở m.me kèm từ khóa; fanpage trả link bằng trả lời tự động theo từ khóa). */
 (() => {
   const links = document.querySelectorAll('.rs-dl a[download]'); if (!links.length) return;
+  const PAGE = 'https://m.me/61592981587992';
+  const CODE = { '30-cau-lenh-ai-cho-marketing': 'AI30', 'mau-kich-ban-phim-doanh-nghiep-2-cot': 'KICHBAN', 'mau-storyboard-6-khung': 'STORYBOARD', 'checklist-chuan-bi-ngay-quay': 'CHECKLIST', 'brand-canvas-dinh-vi-thuong-hieu': 'CANVAS', 'mau-brief-thiet-ke-nhan-dien': 'BRIEF', 'luoi-bo-cuc-mang-xa-hoi': 'LUOI', 'mau-kich-ban-phim-tong-ket-su-kien': 'TONGKET', 'mau-kich-ban-tiktok-doanh-nghiep': 'TIKTOK', 'bo-6-lut-mau-tagency': 'LUT', 'khung-bo-cuc-quay-dung': 'KHUNG', 'checklist-tu-duy-thiet-ke': 'THIETKE' };
   const KEY = 'tg_phone', ok = v => /^(0|\+?84)(3|5|7|8|9)\d{8}$/.test(v.replace(/[\s.-]/g, ''));
   const get = () => { try { return localStorage.getItem(KEY); } catch (e) { return null; } };
   const m = document.createElement('div'); m.className = 'dl-gate'; m.hidden = true;
   m.innerHTML = '<form class="dl-box" novalidate><button type="button" class="dl-x" aria-label="Đóng">×</button><b>Nhận tài liệu miễn phí</b>' +
-    '<p>Để lại số điện thoại để tải. TAGENCY chỉ liên hệ khi bạn cần tư vấn, không spam.</p>' +
-    '<label for="dl-phone">Số điện thoại</label><input id="dl-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="09xx xxx xxx" required>' +
+    '<p class="dl-name"></p><p>Chọn một cách nhận file. TAGENCY chỉ liên hệ khi bạn cần tư vấn, không spam.</p>' +
+    '<label for="dl-phone">Số điện thoại / Zalo</label><input id="dl-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="09xx xxx xxx" required>' +
     '<input name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">' +
     '<small class="dl-err" role="alert" hidden>Số điện thoại chưa đúng (10 số, bắt đầu bằng 03, 05, 07, 08, 09).</small>' +
-    '<button class="btn sun" type="submit">Tải tài liệu</button></form>';
+    '<button class="btn sun" type="submit">Tải ngay</button><span class="dl-or">hoặc</span>' +
+    '<a class="btn line dl-ms" href="' + PAGE + '" target="_blank" rel="noopener">Nhận qua Messenger fanpage</a>' +
+    '<small class="dl-hint">Mở Messenger của TAGENCY, gửi tin nhắn có sẵn, fanpage sẽ trả link tải ngay.</small></form>';
   document.body.appendChild(m);
-  const f = m.querySelector('form'), inp = f.phone, err = m.querySelector('.dl-err'); let pending = null;
+  const f = m.querySelector('form'), inp = f.phone, err = m.querySelector('.dl-err'), ms = m.querySelector('.dl-ms'), nm = m.querySelector('.dl-name'); let pending = null;
+  const resName = a => { const c = a.closest('[data-res]'); if (c) return c.dataset.res; const h = a.closest('.rs-card') && a.closest('.rs-card').querySelector('h3'); return h ? h.textContent : 'Tài nguyên'; };
+  const stem = a => (a.getAttribute('href') || '').split('/').pop().replace(/\.[a-z0-9]+$/i, '');
   const close = () => { m.hidden = true; pending = null; };
   const go = a => { const x = document.createElement('a'); x.href = a.href; x.download = ''; document.body.appendChild(x); x.click(); x.remove(); };
   links.forEach(a => a.addEventListener('click', e => {
     if (get()) return;
-    e.preventDefault(); pending = a; m.hidden = false; err.hidden = true; inp.focus();
+    e.preventDefault(); pending = a; const n = resName(a), code = CODE[stem(a)] || 'TAILIEU';
+    nm.textContent = n;
+    ms.href = PAGE + '?ref=tai-' + code.toLowerCase() + '&text=' + encodeURIComponent('Gửi mình file ' + n + ' (mã ' + code + ')');
+    m.hidden = false; err.hidden = true; inp.focus();
   }));
+  ms.addEventListener('click', () => setTimeout(close, 300));
   m.querySelector('.dl-x').onclick = close;
   m.addEventListener('click', e => { if (e.target === m) close(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !m.hidden) close(); });
@@ -688,7 +704,7 @@ document.querySelectorAll('[data-cl-all]').forEach(b => b.addEventListener('clic
     e.preventDefault(); const v = inp.value.trim();
     if (!ok(v)) { err.hidden = false; inp.focus(); return; }
     if (f.website.value) return close();
-    const name = pending.closest('.rs-card')?.querySelector('h3')?.textContent || 'Tài nguyên';
+    const name = resName(pending);
     if (window.TG_API) fetch(window.TG_API, { method: 'POST', mode: 'no-cors', body: new URLSearchParams({ type: 'lead', source: 'tai-ve', phone: v, name: 'Tải tài nguyên', service: name, page: location.pathname.slice(1) }) }).catch(() => {});
     try { localStorage.setItem(KEY, v); } catch (x) {}
     const a = pending; close(); go(a);
