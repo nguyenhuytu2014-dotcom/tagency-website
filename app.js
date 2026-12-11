@@ -115,6 +115,15 @@
     $$('.reel-poster').forEach(ps => ps.classList.add('gone'));
   });
 
+  // thanh liên hệ dính đáy màn hình điện thoại: Gọi · Zalo · Báo giá
+  if (!document.querySelector('.mbar')) {
+    const bq = document.querySelector('#dat-lich') ? '#dat-lich' : (document.querySelector('article .art-cta') ? '#bao-gia' : 'lien-he');
+    const cta = document.querySelector('article .art-cta'); if (cta && bq === '#bao-gia') cta.id = 'bao-gia';
+    const mb = document.createElement('nav'); mb.className = 'mbar'; mb.setAttribute('aria-label', 'Liên hệ nhanh');
+    mb.innerHTML = '<a href="tel:0369222331">Gọi ngay</a><a href="https://zalo.me/0369222331" target="_blank" rel="noopener">Nhắn Zalo</a><a class="mb-q" href="' + bq + '">Báo giá 24h</a>';
+    document.body.appendChild(mb); document.body.classList.add('has-mbar');
+  }
+
   // câu chuyện thành công (carousel trung tâm, vòng lặp)
   const sg = $('.story-stage');
   if (sg) {
