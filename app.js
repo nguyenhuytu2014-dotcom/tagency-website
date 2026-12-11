@@ -175,9 +175,9 @@
     form.addEventListener('submit', e => {
       e.preventDefault();
       const err = $('.f-err', form), ok = $('.f-ok', form), btn = $('button[type=submit]', form); let bad = [];
-      $$('[required]', form).forEach(el => { const good = el.value.trim() !== ''; el.classList.toggle('invalid', !good); if (!good) bad.push(el); });
+      $$('[required]', form).forEach(el => { const good = el.type === 'checkbox' ? el.checked : el.value.trim() !== ''; el.classList.toggle('invalid', !good); if (!good) bad.push(el); });
       if (form.email && form.email.value && !form.email.checkValidity()) { form.email.classList.add('invalid'); bad.push(form.email); }
-      if (bad.length) { err.hidden = false; err.textContent = 'Vui lòng điền đủ các mục có dấu * và kiểm tra email.'; bad[0].focus(); return; }
+      if (bad.length) { err.hidden = false; err.textContent = bad.some(el => el.type === 'checkbox') ? 'Bạn tick vào ô đồng ý để TAGENCY liên hệ tư vấn nhé.' : 'Vui lòng điền đủ các mục có dấu * và kiểm tra email.'; bad[0].focus(); return; }
       err.hidden = true;
       const d = Object.fromEntries(new FormData(form));
       d.page = location.pathname.split('/').pop() || 'index.html'; d.time = new Date().toISOString();

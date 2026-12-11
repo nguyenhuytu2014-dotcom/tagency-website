@@ -2010,3 +2010,10 @@ img,video{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
 @media (max-width:1080px){.vgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:860px){.vsplit{grid-template-columns:1fr}}
 @media (max-width:680px){.vgrid{grid-template-columns:1fr 1fr;gap:18px 12px}.sgrid{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:62%;overflow-x:auto;scroll-snap-type:x mandatory}.vshort{scroll-snap-align:start}}
+
+/* o dong y chinh sach bao mat trong form brief */
+.brief label.consent{display:flex;gap:9px;align-items:flex-start;font-size:13.5px;line-height:1.55;font-weight:400;margin:4px 0 14px;cursor:pointer}
+.brief label.consent input[type="checkbox"]{width:17px;height:17px;flex:0 0 auto;margin-top:2px;accent-color:var(--green,#1d7a3a)}
+.brief label.consent a{text-decoration:underline;text-underline-offset:2px}
+.brief label.consent input.invalid{outline:2px solid #c0392b;outline-offset:2px}
+.ft-bottom a{text-decoration:underline;text-underline-offset:3px}
