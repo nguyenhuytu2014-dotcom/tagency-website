@@ -731,3 +731,31 @@ document.querySelectorAll('[data-cl-all]').forEach(b => b.addEventListener('clic
     document.addEventListener('submit', e => { const f = e.target; send({ e: 'form', l: (f.id || f.className || f.getAttribute('action') || '').toString() }); }, true);
   } catch (x) {}
 })();
+
+/* v5: trang chủ - câu "Chúng tôi làm … cho …" lọc dự án, mục lục dự án có ảnh xem nhanh */
+(() => {
+  const g = document.getElementById('pk-grid'); if (!g) return;
+  const k = document.getElementById('pk-k'), n = document.getElementById('pk-n'), cards = [...g.querySelectorAll('.wk-card')];
+  const empty = document.querySelector('.pk5-empty'), cnt = document.getElementById('pk-count'), MAX = 8;
+  const draw = () => {
+    let shown = 0;
+    cards.forEach(c => {
+      const ok = (!k.value || c.dataset.k.split('|').includes(k.value)) && (!n.value || c.dataset.n === n.value);
+      c.classList.toggle('hide', !ok || shown >= MAX); if (ok) shown++;
+    });
+    const total = cards.filter(c => (!k.value || c.dataset.k.split('|').includes(k.value)) && (!n.value || c.dataset.n === n.value)).length;
+    empty.hidden = total > 0;
+    cnt.textContent = (k.value || n.value) ? (total ? 'Có ' + total + ' dự án phù hợp.' : '') : '';
+  };
+  const fit = sel => { const m = document.createElement('span'); m.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;font:inherit;letter-spacing:inherit;font-stretch:inherit'; sel.parentNode.append(m); m.textContent = sel.options[sel.selectedIndex].text; sel.style.width = (m.offsetWidth + sel.parentNode.offsetHeight * .0 ) + 'px'; sel.style.width = 'calc(' + m.offsetWidth + 'px + .8em)'; m.remove(); };
+  const upd = () => { fit(k); fit(n); draw(); };
+  k.addEventListener('change', upd); n.addEventListener('change', upd); upd();
+  document.fonts && document.fonts.ready.then(() => { fit(k); fit(n); });
+  const pk = document.querySelector('.ix-peek'); if (!pk || !matchMedia('(hover:hover)').matches) return;
+  const pi = pk.querySelector('img');
+  document.querySelectorAll('.ix-row').forEach(r => {
+    r.addEventListener('mouseenter', () => { pi.src = r.dataset.img; pk.classList.add('on'); });
+    r.addEventListener('mouseleave', () => pk.classList.remove('on'));
+    r.addEventListener('mousemove', e => { pk.style.transform = `translate(${e.clientX + 28}px, ${e.clientY - 120}px) rotate(2deg)`; });
+  });
+})();
