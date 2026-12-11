@@ -555,6 +555,32 @@ document.querySelectorAll('img[referrerpolicy="no-referrer"]').forEach(i => {
   }));
 })();
 
+/* v7.1b: Kho tài nguyên - lọc bài học theo chủ đề + lời mời tư vấn đúng dịch vụ */
+(() => {
+  const box = document.querySelector('.hoc-f'); if (!box) return;
+  const chips = [...box.querySelectorAll('.pchip[data-t]')], cards = [...document.querySelectorAll('.kho-hoc .art-card[data-t]')];
+  const cta = document.querySelector('.hoc-cta'), ctaP = cta && cta.querySelector('p'), ctaA = cta && cta.querySelector('a');
+  const T = {
+    phim: ['Phim thương hiệu', 'Đang chuẩn bị làm phim doanh nghiệp, TVC hay phim kỷ niệm? Gửi nhu cầu, TAGENCY tư vấn miễn phí và gửi báo giá sơ bộ.'],
+    anim: ['Animation & Motion', 'Cần phim hoạt hình, motion graphics hay mascot cho thương hiệu? TAGENCY tư vấn định dạng phù hợp và báo giá sơ bộ.'],
+    tk: ['Thiết kế thương hiệu', 'Cần bộ nhận diện, hồ sơ năng lực hay key visual? Gửi nhu cầu để TAGENCY tư vấn và báo giá sơ bộ.'],
+    web: ['Thiết kế website', 'Cần website, landing page hoặc đưa AI vào marketing? TAGENCY tư vấn miễn phí buổi đầu.']
+  };
+  chips.forEach(c => c.addEventListener('click', () => {
+    const f = c.dataset.t;
+    chips.forEach(x => { const on = x === c; x.classList.toggle('active', on); x.setAttribute('aria-pressed', String(on)); });
+    cards.forEach(k => k.classList.toggle('hide', f !== 'all' && k.dataset.t !== f));
+    if (cta) { const t = T[f]; cta.hidden = !t; if (t) { ctaP.textContent = t[1]; ctaA.dataset.hocWant = t[0]; } }
+  }));
+  ctaA && ctaA.addEventListener('click', () => {
+    const f = document.querySelector('#dat-lich form'); if (!f) return;
+    const sel = f.querySelector('select[name=service]'), msg = f.querySelector('textarea[name=message]'), sv = ctaA.dataset.hocWant;
+    if (sel) [...sel.options].forEach(o => { if (o.text === sv) sel.value = o.value; });
+    if (msg && !msg.value) msg.value = 'Tôi đọc bài trong Kho tài nguyên, cần tư vấn ' + sv.toLowerCase() + ': ';
+    setTimeout(() => { const n = f.querySelector('input[name=name]'); n && n.focus({ preventScroll: true }); }, 700);
+  });
+})();
+
 /* v7.2: mở toàn bộ khách hàng */
 document.querySelectorAll('[data-cl-all]').forEach(b => b.addEventListener('click', () => {
   const g = b.closest('.wrap').querySelector('.cl-all'); if (!g) return;
@@ -669,7 +695,7 @@ document.querySelectorAll('[data-cl-all]').forEach(b => b.addEventListener('clic
   });
 })();
 
-/* Đếm lượt xem trang + bấm gọi/Zalo/email/gửi form (gửi về /api/t, không cookie, không lưu IP) */
+/* Đếm lượt xem trang + bấm gọi/Zalo/email/tải tài liệu/gửi form (gửi về /api/t, không cookie, không lưu IP) */
 (() => {
   try {
     if (navigator.webdriver || /\.pages\.dev$/.test(location.hostname) || location.protocol === 'file:') return;
@@ -684,6 +710,7 @@ document.querySelectorAll('[data-cl-all]').forEach(b => b.addEventListener('clic
       const h = a.getAttribute('href');
       const n = /^tel:/.test(h) ? 'goi' : /zalo\.me/.test(h) ? 'zalo' : /^mailto:/.test(h) ? 'email' : /facebook\.com|m\.me|messenger/.test(h) ? 'facebook' : null;
       if (n) send({ e: n, l: h });
+      else if (a.closest('.rs-dl')) send({ e: 'tai', l: h.split('/').pop() }); // bấm nút tải tài liệu (trước ô xin số điện thoại)
     }, true);
     document.addEventListener('submit', e => { const f = e.target; send({ e: 'form', l: (f.id || f.className || f.getAttribute('action') || '').toString() }); }, true);
   } catch (x) {}
