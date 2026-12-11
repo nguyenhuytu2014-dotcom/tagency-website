@@ -160,8 +160,10 @@
   const drawA = () => { const fit = al.filter(li => ag === 'all' || li.dataset.g.split(' ').includes(ag)); al.forEach(li => li.hidden = true); fit.slice(0, shown).forEach(li => li.hidden = false); const r = fit.length - shown; $('a-m').hidden = r <= 0; $('a-m').textContent = `Xem thêm ${r} bài`; };
   $('a-ch').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; ag = b.dataset.g; shown = PER; $$('#a-ch button').forEach(x => x.setAttribute('aria-pressed', x === b)); drawA(); });
   $('a-m').addEventListener('click', () => { shown += 100; drawA(); }); drawA();
-  const sl = $$('#s-l2 li');
-  $('s-ch').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $$('#s-ch button').forEach(x => x.setAttribute('aria-pressed', x === b)); sl.forEach(li => li.hidden = !(b.dataset.g === 'all' || li.dataset.g === b.dataset.g)); });
+  const sl = $$('#s-l2 li'), SPER = 9; let sg = 'all', sshown = SPER;
+  const drawS = () => { const fit = sl.filter(li => sg === 'all' || li.dataset.g === sg); sl.forEach(li => li.hidden = true); fit.slice(0, sshown).forEach(li => li.hidden = false); const r = fit.length - sshown; $('s-m').hidden = r <= 0; $('s-m').textContent = `Xem thêm ${r} nguồn`; };
+  $('s-ch').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; sg = b.dataset.g; sshown = SPER; $$('#s-ch button').forEach(x => x.setAttribute('aria-pressed', x === b)); drawS(); });
+  $('s-m').addEventListener('click', () => { sshown += 100; drawS(); }); drawS();
 
   /* ---------- được tải nhiều: số thật từ bộ đếm, chỉ hiện số khi đủ lớn ---------- */
   fetch('/api/hot').then(r => r.ok ? r.json() : null).then(d => {
