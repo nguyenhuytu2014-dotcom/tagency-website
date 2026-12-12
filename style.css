@@ -470,6 +470,12 @@ a:hover>.media .m-fg,a:hover .media .m-fg{transform:scale(1.045)}
 .art-cta h3{font-size:24px;margin-bottom:8px}
 .art-cta p{color:rgba(255,255,255,.8)!important}
 .art-cta .btn{margin-top:6px}
+/* bảng trong bài viết */
+.prose .tbl{overflow-x:auto;margin:20px 0 8px}
+.prose table{width:100%;border-collapse:collapse;font-size:15px;min-width:520px}
+.prose th,.prose td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.prose th{font-weight:600;color:var(--deep);background:var(--tint)}
+.prose .note{font-size:14.5px;color:var(--muted);border-left:3px solid var(--sun);padding-left:14px}
 
 /* ---------- contact */
 .contact-in{display:grid;grid-template-columns:1fr 1.25fr;gap:64px;align-items:start}
