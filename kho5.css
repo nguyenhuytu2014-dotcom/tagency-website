@@ -458,3 +458,9 @@
 .k5 .hot li b{font-size:14.5px;line-height:1.38}
 .k5 .sl-l .sd{line-height:1.55}
 .k5 .qa p{line-height:1.7}
+/* Khung "Cần làm phim": ảnh ghép hậu trường (12/2026) */
+.k5 .svc .ph .clg{position:absolute;inset:14px 14px 14px 0;display:grid;grid-template-columns:1.45fr 1fr;grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.k5 .svc .ph .clg img{position:static;inset:auto;width:100%;height:100%;min-height:0;object-fit:cover;border-radius:20px;box-shadow:0 14px 30px -14px #050c40aa}
+.k5 .svc .ph .clg .c1{grid-row:1/3;border-radius:20px}
+.k5 .svc .ph .clg .c3{object-position:30% 50%}
+@media(max-width:980px){.k5 .svc .ph{height:260px}.k5 .svc .ph .clg{inset:14px 14px 0}}
