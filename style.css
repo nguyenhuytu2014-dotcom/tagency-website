@@ -2086,3 +2086,27 @@ img,video{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
 .dl-name{font-weight:600;opacity:1!important;color:#0b4a1f}
 .dl-hint{font-size:12.5px;color:#5d6b61}
 .sec.lib{padding-top:64px}
+
+/* o dong y chinh sach bao mat trong form brief */
+.brief label.consent{display:flex;gap:9px;align-items:flex-start;font-size:13.5px;line-height:1.55;font-weight:400;margin:4px 0 14px;cursor:pointer}
+.brief label.consent input[type="checkbox"]{width:17px;height:17px;flex:0 0 auto;margin-top:2px;accent-color:var(--green,#1d7a3a)}
+.brief label.consent a{text-decoration:underline;text-underline-offset:2px}
+.brief label.consent input.invalid{outline:2px solid #c0392b;outline-offset:2px}
+.ft-bottom a{text-decoration:underline;text-underline-offset:3px}
+
+/* Khung Báo giá nhanh 24 giờ cuối bài viết */
+.quote-frame{background:#0d3b2e;color:#fff;border-radius:18px;padding:28px;max-width:760px;margin:0 auto}
+.quote-frame h2{margin:0 0 8px;color:#fff}
+.quote-frame p{opacity:.92}
+.quote-form{display:grid;gap:12px;margin-top:16px}
+.quote-form label{display:grid;gap:6px;font-weight:600}
+.quote-form input,.quote-form textarea{padding:11px 13px;border-radius:10px;border:1px solid rgba(255,255,255,.35);background:#fff;color:#111;font:inherit}
+.quote-form label.consent{display:flex;gap:9px;align-items:flex-start;font-size:13.5px;line-height:1.55;font-weight:400;cursor:pointer}
+.quote-form label.consent input[type="checkbox"]{width:17px;height:17px;flex:0 0 auto;margin-top:2px;accent-color:#ffc400}
+.quote-form label.consent a{color:#ffc400;text-decoration:underline;text-underline-offset:2px}
+.quote-form .invalid{outline:2px solid #ff6b5e;outline-offset:2px}
+.quote-form .f-err{color:#ffb3ab;margin:0}
+.quote-form .f-ok{color:#b7f0c9;margin:0}
+.quote-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.quote-actions button{background:#ffc400;color:#111;border:0;border-radius:999px;padding:12px 22px;font:inherit;font-weight:700;cursor:pointer}
+.quote-zalo{color:#fff;text-decoration:underline;text-underline-offset:3px}
