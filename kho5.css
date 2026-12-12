@@ -434,3 +434,27 @@
 .k5 ul,.k5 ol{margin:0;padding:0;list-style:none}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes bl{50%{opacity:0}}
+
+/* Tinh chỉnh chữ (12/2026): nới dãn dòng cho dấu tiếng Việt, bỏ in hoa ở tiêu đề thẻ, bỏ số phút đọc */
+.k5 h1,.k5 h2,.k5 h3,.k5 h4{line-height:1.12}
+.k5 .big{line-height:1.07;letter-spacing:-.028em}
+.k5 .kh h2,.k5 .bl-h h2,.k5 .kfaq h2,.k5 .ask-h h2{line-height:1.08;letter-spacing:-.022em}
+.k5 .kh h2 em,.k5 .bl-h h2 em{display:inline-block;margin-top:.04em}
+.k5 .svc h3,.k5 .svc .svc-h{line-height:1.02;letter-spacing:.01em}
+.k5 .src h2{line-height:1.08}
+.k5 .bx .t{text-transform:none;font-size:clamp(19px,1.75vw,27px);line-height:1.14;letter-spacing:-.012em;max-width:min(15ch,58%)!important}
+.k5 .bx .t small{font-size:14px;line-height:1.45;margin-top:8px}
+.k5 .bx .m{display:none}
+.k5 .bl-h h2{max-width:none}
+.k5 .bl-h h2 em{display:block}
+@media(max-width:700px){.k5 .bx .t{max-width:60%!important;font-size:19px}.k5 .bx img.sp,.k5 .bx.tall img.sp{width:32%;top:auto;bottom:14px}}
+.k5 .kh p,.k5 .find p,.k5 .klead p{line-height:1.6}
+.k5 .it .h4{line-height:1.3;letter-spacing:-.005em}
+.k5 .it p{font-size:14.5px;line-height:1.5}
+.k5 .rd{font-size:15px;line-height:1.38}
+.k5 .rd small{display:block;margin-bottom:3px;font-weight:500;letter-spacing:.01em}
+.k5 .al-l b{font-size:15px;line-height:1.4}
+.k5 .al-l small{display:block;margin-bottom:4px;letter-spacing:.01em}
+.k5 .hot li b{font-size:14.5px;line-height:1.38}
+.k5 .sl-l .sd{line-height:1.55}
+.k5 .qa p{line-height:1.7}
