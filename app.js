@@ -175,9 +175,9 @@
     form.addEventListener('submit', e => {
       e.preventDefault();
       const err = $('.f-err', form), ok = $('.f-ok', form), btn = $('button[type=submit]', form); let bad = [];
-      $$('[required]', form).forEach(el => { const good = el.value.trim() !== ''; el.classList.toggle('invalid', !good); if (!good) bad.push(el); });
+      $$('[required]', form).forEach(el => { const good = el.type === 'checkbox' ? el.checked : el.value.trim() !== ''; el.classList.toggle('invalid', !good); if (!good) bad.push(el); });
       if (form.email && form.email.value && !form.email.checkValidity()) { form.email.classList.add('invalid'); bad.push(form.email); }
-      if (bad.length) { err.hidden = false; err.textContent = 'Vui lòng điền đủ các mục có dấu * và kiểm tra email.'; bad[0].focus(); return; }
+      if (bad.length) { err.hidden = false; err.textContent = bad.some(el => el.type === 'checkbox') ? 'Bạn tick vào ô đồng ý để TAGENCY liên hệ tư vấn nhé.' : 'Vui lòng điền đủ các mục có dấu * và kiểm tra email.'; bad[0].focus(); return; }
       err.hidden = true;
       const d = Object.fromEntries(new FormData(form));
       d.page = location.pathname.split('/').pop() || 'index.html'; d.time = new Date().toISOString();
@@ -730,4 +730,46 @@ document.querySelectorAll('[data-cl-all]').forEach(b => b.addEventListener('clic
     }, true);
     document.addEventListener('submit', e => { const f = e.target; send({ e: 'form', l: (f.id || f.className || f.getAttribute('action') || '').toString() }); }, true);
   } catch (x) {}
+})();
+
+/* Khung Báo giá nhanh 24 giờ cuối bài viết (PR #5, bổ sung ô đồng ý 12/12/2026) */
+(() => {
+  const page = location.pathname.split('/').pop() || '';
+  if (!/^goc-sang-tao-.+/.test(page)) return;
+  const related = [...document.querySelectorAll('section.sec')].find(s => s.textContent.includes('Bài viết liên quan'));
+  if (!related || document.querySelector('.quote-frame')) return;
+  const box = document.createElement('section');
+  box.className = 'sec quote-frame-sec';
+  box.innerHTML = `<div class="wrap"><div class="quote-frame">
+    <h2>Báo giá nhanh trong 24 giờ</h2>
+    <p>Để lại họ tên và số điện thoại, TAGENCY gọi lại tư vấn và gửi báo giá theo đúng nhu cầu của bạn.</p>
+    <form class="brief quote-form" novalidate>
+      <input type="hidden" name="service" value="Báo giá nhanh 24 giờ">
+      <label>Họ tên *<input name="name" required autocomplete="name" placeholder="Họ tên của bạn"></label>
+      <label>Điện thoại / Zalo *<input name="phone" required autocomplete="tel" inputmode="tel" placeholder="Số điện thoại hoặc Zalo"></label>
+      <label>Nhu cầu của bạn<textarea name="message" rows="2" placeholder="Ví dụ: phim tổng kết cuối năm, khoảng 3 phút (không bắt buộc)"></textarea></label>
+      <label class="consent"><input type="checkbox" name="consent" required> <span>Tôi đồng ý để TAGENCY liên hệ tư vấn và xử lý thông tin tôi cung cấp theo <a href="chinh-sach-bao-mat" target="_blank" rel="noopener">Chính sách bảo mật</a>. *</span></label>
+      <p class="f-err" hidden></p><p class="f-ok" hidden></p>
+      <div class="quote-actions"><button type="submit">Nhận báo giá</button>
+      <a class="quote-zalo" href="https://zalo.me/0369222331" target="_blank" rel="noopener">Nhắn Zalo 0369 222 331</a></div>
+    </form></div></div>`;
+  related.parentNode.insertBefore(box, related);
+  const form = box.querySelector('form');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const err = form.querySelector('.f-err'), ok = form.querySelector('.f-ok'), btn = form.querySelector('button[type=submit]');
+    const bad = [...form.querySelectorAll('[required]')].filter(el => !(el.type === 'checkbox' ? el.checked : el.value.trim() !== ''));
+    bad.forEach(el => el.classList.add('invalid'));
+    [...form.querySelectorAll('[required]')].forEach(el => { if (!bad.includes(el)) el.classList.remove('invalid'); });
+    if (bad.length) { err.hidden = false; err.textContent = bad.some(el => el.type === 'checkbox') ? 'Bạn tick vào ô đồng ý để TAGENCY liên hệ tư vấn nhé.' : 'Vui lòng điền đủ các mục có dấu *.'; bad[0].focus(); return; }
+    err.hidden = true;
+    const d = Object.fromEntries(new FormData(form));
+    d.page = page; d.time = new Date().toISOString(); d.type = 'lead'; d.source = 'bao-gia-nhanh';
+    const mail = () => { location.href = `mailto:agencymedia.t@gmail.com?subject=${encodeURIComponent('[Báo giá nhanh] ' + d.name)}&body=${encodeURIComponent(`Họ tên: ${d.name}\nĐiện thoại: ${d.phone}\nTrang: ${d.page}\n\n${d.message || ''}`)}`; ok.hidden = false; ok.textContent = 'Đã mở ứng dụng email với nội dung bạn điền - hãy bấm Gửi để hoàn tất.'; };
+    if (!window.TG_API) return mail();
+    btn.disabled = true;
+    fetch(window.TG_API, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(d) })
+      .then(() => { form.reset(); ok.hidden = false; ok.textContent = 'Đã nhận thông tin. TAGENCY sẽ liên hệ với bạn sớm.'; })
+      .catch(mail).finally(() => { btn.disabled = false; });
+  });
 })();
