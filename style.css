@@ -317,6 +317,18 @@ a:hover>.media .m-fg,a:hover .media .m-fg{transform:scale(1.045)}
 .rail a:hover,.rail button:hover{background:var(--sun);color:var(--ink)}
 .rail span{position:absolute;right:56px;white-space:nowrap;background:var(--ink);color:#fff;font-size:13.5px;font-weight:500;padding:8px 12px;border-radius:8px;opacity:0;pointer-events:none;transform:translateX(6px);transition:.25s}
 .rail a:hover span{opacity:1;transform:none}
+/* thanh liên hệ dính đáy trên điện thoại (app.js) */
+.mbar{display:none}
+@media (max-width:680px){
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:110;display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(4,25,10,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid rgba(255,255,255,.12)}
+.mbar a{display:grid;place-items:center;height:44px;border-radius:10px;font-weight:600;font-size:14.5px;color:#fff;background:rgba(255,255,255,.1)}
+.mbar a.mb-q{background:var(--sun);color:var(--ink)}
+.has-mbar{padding-bottom:64px}
+.has-mbar .rail{display:none!important}
+.has-mbar .tagi-fab{bottom:76px}
+.has-mbar .totop{bottom:76px}
+body:has(.site-header.menu-open) .mbar{display:none}
+}
 .totop{opacity:0;pointer-events:none;transition:opacity .3s}
 .totop.show{opacity:1;pointer-events:auto}
 
