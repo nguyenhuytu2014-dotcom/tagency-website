@@ -688,6 +688,8 @@ document.querySelectorAll('[data-cl-all]').forEach(b => b.addEventListener('clic
     '<p class="dl-name"></p><p>Chọn một cách nhận file. TAGENCY chỉ liên hệ khi bạn cần tư vấn, không spam.</p>' +
     '<label for="dl-phone">Số điện thoại / Zalo</label><input id="dl-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="09xx xxx xxx" required>' +
     '<input name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">' +
+    '<label for="dl-role">Bạn là (không bắt buộc)</label><select id="dl-role" name="role"><option value="">Chưa muốn chia sẻ</option><option>Chủ doanh nghiệp</option><option>Marketer</option><option>Nhân sự / hành chính</option><option>Freelancer / người làm sáng tạo</option></select>' +
+    '<label class="consent"><input type="checkbox" name="call15"> <span>Gọi tư vấn 15 phút sau khi tôi tải file</span></label>' +
     '<small class="dl-err" role="alert" hidden>Số điện thoại chưa đúng (10 số, bắt đầu bằng 03, 05, 07, 08, 09).</small>' +
     '<button class="btn sun" type="submit">Tải ngay</button><span class="dl-or">hoặc</span>' +
     '<a class="btn line dl-ms" href="' + PAGE + '" target="_blank" rel="noopener">Nhận qua Messenger fanpage</a>' +
@@ -697,7 +699,7 @@ document.querySelectorAll('[data-cl-all]').forEach(b => b.addEventListener('clic
   const resName = a => { const c = a.closest('[data-res]'); if (c) return c.dataset.res; const h = a.closest('.rs-card') && a.closest('.rs-card').querySelector('h3'); return h ? h.textContent : 'Tài nguyên'; };
   const stem = a => (a.getAttribute('href') || '').split('/').pop().replace(/\.[a-z0-9]+$/i, '');
   const close = () => { m.hidden = true; pending = null; };
-  const go = a => { const x = document.createElement('a'); x.href = a.href; x.download = ''; document.body.appendChild(x); x.click(); x.remove(); };
+  const go = a => { if (window.__tgSend) window.__tgSend({ e: 'tai-file', l: (a.getAttribute('href')||'').split('/').pop() }); const x = document.createElement('a'); x.href = a.href; x.download = ''; document.body.appendChild(x); x.click(); x.remove(); };
   links.forEach(a => a.addEventListener('click', e => {
     if (get()) return;
     e.preventDefault(); pending = a; const n = resName(a), code = CODE[stem(a)] || 'TAILIEU';
@@ -714,7 +716,7 @@ document.querySelectorAll('[data-cl-all]').forEach(b => b.addEventListener('clic
     if (!ok(v)) { err.hidden = false; inp.focus(); return; }
     if (f.website.value) return close();
     const name = resName(pending);
-    if (window.TG_API) fetch(window.TG_API, { method: 'POST', mode: 'no-cors', body: new URLSearchParams({ type: 'lead', source: 'tai-ve', phone: v, name: 'Tải tài nguyên', service: name, page: location.pathname.slice(1) }) }).catch(() => {});
+    if (window.TG_API) fetch(window.TG_API, { method: 'POST', mode: 'no-cors', body: new URLSearchParams({ type: 'lead', source: 'tai-ve', phone: v, name: 'Tải tài nguyên', service: name + (f.role.value ? ' | ' + f.role.value : '') + (f.call15.checked ? ' | Gọi tư vấn 15 phút' : ''), page: location.pathname.slice(1) }) }).catch(() => {});
     try { localStorage.setItem(KEY, v); } catch (x) {}
     const a = pending; close(); go(a);
   });
@@ -727,7 +729,7 @@ document.querySelectorAll('[data-cl-all]').forEach(b => b.addEventListener('clic
     const ls = (k, f) => { try { let v = localStorage.getItem(k); if (!v) { v = f(); localStorage.setItem(k, v); } return v; } catch (x) { return f(); } };
     const vid = ls('tg-vid', () => Math.random().toString(36).slice(2) + Date.now().toString(36));
     let s = 0; try { if (!sessionStorage.getItem('tg-s')) { sessionStorage.setItem('tg-s', '1'); s = 1; } } catch (x) {}
-    const send = o => { const b = JSON.stringify({ v: vid, p: location.pathname, ...o }); if (!(navigator.sendBeacon && navigator.sendBeacon('/api/t', b))) fetch('/api/t', { method: 'POST', body: b, keepalive: true }).catch(() => {}); };
+    const send = o => { window.__tgSend = send; const b = JSON.stringify({ v: vid, p: location.pathname, ...o }); if (!(navigator.sendBeacon && navigator.sendBeacon('/api/t', b))) fetch('/api/t', { method: 'POST', body: b, keepalive: true }).catch(() => {}); };
     const q = new URLSearchParams(location.search);
     send({ r: document.referrer, s, us: q.get('utm_source'), um: q.get('utm_medium'), uc: q.get('utm_campaign') });
     document.addEventListener('click', e => {
@@ -735,7 +737,7 @@ document.querySelectorAll('[data-cl-all]').forEach(b => b.addEventListener('clic
       const h = a.getAttribute('href');
       const n = /^tel:/.test(h) ? 'goi' : /zalo\.me/.test(h) ? 'zalo' : /^mailto:/.test(h) ? 'email' : /facebook\.com|m\.me|messenger/.test(h) ? 'facebook' : null;
       if (n) send({ e: n, l: h });
-      else if (a.closest('.rs-dl')) send({ e: 'tai', l: h.split('/').pop() }); // bấm nút tải tài liệu (trước ô xin số điện thoại)
+      else if (a.closest('.rs-dl')) { send({ e: 'tai', l: h.split('/').pop() }); try { if (localStorage.getItem('tg_phone')) send({ e: 'tai-file', l: h.split('/').pop() }); } catch (x) {} } // bấm nút tải tài liệu (trước ô xin số điện thoại)
     }, true);
     document.addEventListener('submit', e => { const f = e.target; send({ e: 'form', l: (f.id || f.className || f.getAttribute('action') || '').toString() }); }, true);
   } catch (x) {}
