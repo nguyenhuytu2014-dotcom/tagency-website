@@ -2103,3 +2103,10 @@ img,video{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
 
 .tbl-hint{font-size:13px;color:var(--mut,#888);margin:4px 0 16px}
 @media(min-width:900px){.tbl-hint{display:none}}
+
+/* nút đổi ngôn ngữ VI/EN + bản tiếng Anh (14/12/2026) */
+.lang-sw{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:42px;height:42px;margin-right:10px;padding:0 10px;border:1px solid currentColor;border-radius:10px;font-weight:700;font-size:13.5px;letter-spacing:.04em;opacity:.85;transition:.2s}
+.lang-sw:hover{opacity:1;background:rgba(255,255,255,.12)}
+html[lang="en"] .main-nav>ul>li>a,html[lang="en"] .main-nav>ul>li>button{white-space:nowrap}
+html[lang="en"] .tagi-stand,html[lang="en"] [data-tagi-open],html[lang="en"] .tagi-bubble{display:none!important}
+@media (max-width:1024px){.lang-sw{margin-left:auto;height:46px}.lang-sw~.burger{margin-left:0}}
