@@ -91,3 +91,5 @@ a.ap-g{display:block}.ap-cover{display:grid;place-items:center}.ap-cover img{max
 
 .chk{list-style:none;margin:0;padding:0;display:grid;gap:10px}.chk label{display:flex;gap:12px;align-items:center;padding:14px 18px;border:1px solid var(--line);border-radius:12px;cursor:pointer}
 .chk input{width:18px;height:18px;accent-color:var(--green)}.chk input:checked+span{color:var(--muted);text-decoration:line-through}.chk-note{margin-top:18px;color:var(--muted);text-align:center}
+/* mô tả hero to, rõ hơn */
+.ap-hero .lead{font-size:clamp(19px,1.9vw,24px);line-height:1.55;color:#fff;font-weight:500;max-width:620px}
