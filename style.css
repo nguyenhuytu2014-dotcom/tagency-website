@@ -2103,3 +2103,11 @@ img,video{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
 
 .tbl-hint{font-size:13px;color:var(--mut,#888);margin:4px 0 16px}
 @media(min-width:900px){.tbl-hint{display:none}}
+
+/* Bảng giá trên trang chủ và điểm đến của nút báo giá */
+.tg-prices{display:flex;align-items:center;flex-wrap:wrap;gap:0 16px;margin-top:18px;font-size:15px}
+.tg-prices a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:900px){.tg-prices{justify-content:center}}
+@media(max-width:520px){.tg-price-hero .hero-in.split{padding-top:calc(var(--hd) + 16px);gap:12px}.tg-price-hero .hero-in.split .hero-mascot.fly{width:96px}.tg-price-hero .hero-in.split .hero-act .btn{padding:12px;font-size:14px}.tg-price-hero .hero-in.split .lead{margin-top:12px}.tg-price-hero .hero-in.split .tg-prices{margin-top:10px}.tg-prices{gap:0 12px;font-size:14px}.tg-prices strong{width:100%}.tg-price-hero .hero-in.split .hero-act{margin-top:20px;gap:10px}}
+@media(prefers-reduced-motion:reduce){.tg-price-hero .hw-row,.tg-price-hero .hero-mascot.fly,.tg-price-hero .hero-mascot.fly img{animation:none}}
+#bao-gia{scroll-margin-top:100px}
