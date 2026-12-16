@@ -206,6 +206,7 @@ window.__tgAttrText = () => { const a = window.__tgAttr(); const p = [a.utm_sour
       if (form.email && form.email.value && !form.email.checkValidity()) { form.email.classList.add('invalid'); bad.push(form.email); }
       if (bad.length) { err.hidden = false; err.textContent = bad.some(el => el.type === 'checkbox') ? 'Bạn tick vào ô đồng ý để TAGENCY liên hệ tư vấn nhé.' : 'Vui lòng điền đủ các mục có dấu * và kiểm tra email.'; bad[0].focus(); return; }
       err.hidden = true;
+      window.__tgSend?.({ e: 'brief_valid', l: form.classList.contains('quote-form') ? 'quote' : 'contact' });
       const d = Object.fromEntries(new FormData(form));
       d.page = location.pathname.split('/').pop() || 'index.html'; d.time = new Date().toISOString(); Object.assign(d, window.__tgAttr());
       const mail = () => {
@@ -218,7 +219,7 @@ window.__tgAttrText = () => { const a = window.__tgAttr(); const p = [a.utm_sour
       if (!ep) return mail();
       btn.disabled = true;
       fetch(ep, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(d) })
-        .then(() => { form.reset(); ok.hidden = false; ok.textContent = 'Đã nhận thông tin. TAGENCY sẽ liên hệ với bạn sớm.'; })
+        .then(() => { form.reset(); ok.hidden = false; ok.textContent = 'Đã gửi yêu cầu từ trình duyệt. Nếu cần xác nhận ngay, vui lòng gọi 0369 222 331.'; })
         .catch(mail).finally(() => { btn.disabled = false; });
     });
   });
@@ -753,10 +754,20 @@ document.querySelectorAll('[data-cl-all]').forEach(b => b.addEventListener('clic
     document.addEventListener('click', e => {
       const a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
       const h = a.getAttribute('href');
+      if (a.dataset.tgStep === 'price' || a.dataset.tgStep === 'brief') {
+        send({ e: a.dataset.tgStep, l: a.pathname + a.hash });
+      }
       const n = /^tel:/.test(h) ? 'goi' : /zalo\.me/.test(h) ? 'zalo' : /^mailto:/.test(h) ? 'email' : /facebook\.com|m\.me|messenger/.test(h) ? 'facebook' : null;
       if (n) send({ e: n, l: h });
       else if (a.closest('.rs-dl')) { send({ e: 'tai', l: h.split('/').pop() }); try { if (localStorage.getItem('tg_phone')) send({ e: 'tai-file', l: h.split('/').pop() }); } catch (x) {} } // bấm nút tải tài liệu (trước ô xin số điện thoại)
     }, true);
+    const started = new WeakSet();
+    document.addEventListener('input', e => {
+      const f = e.target.closest('form.brief');
+      if (!f || started.has(f)) return;
+      started.add(f);
+      send({ e: 'brief_start', l: f.classList.contains('quote-form') ? 'quote' : 'contact' });
+    });
     document.addEventListener('submit', e => { const f = e.target; send({ e: 'form', l: (f.id || f.className || f.getAttribute('action') || '').toString() }); }, true);
   } catch (x) {}
 })();
@@ -770,7 +781,7 @@ document.querySelectorAll('[data-cl-all]').forEach(b => b.addEventListener('clic
   const box = document.createElement('section');
   box.className = 'sec quote-frame-sec';
   box.innerHTML = `<div class="wrap"><div class="quote-frame">
-    <h2>Báo giá nhanh trong 24 giờ</h2>
+    <h2>Báo giá trong 24 giờ làm việc</h2>
     <p>Để lại họ tên và số điện thoại, TAGENCY gọi lại tư vấn và gửi báo giá theo đúng nhu cầu của bạn.</p>
     <form class="brief quote-form" novalidate>
       <input type="hidden" name="service" value="Báo giá nhanh 24 giờ">
@@ -782,8 +793,18 @@ document.querySelectorAll('[data-cl-all]').forEach(b => b.addEventListener('clic
       <div class="quote-actions"><button type="submit">Nhận báo giá</button>
       <a class="quote-zalo" href="https://zalo.me/0369222331" target="_blank" rel="noopener">Nhắn Zalo 0369 222 331</a></div>
     </form></div></div>`;
-  related.parentNode.insertBefore(box, related);
-  const form = box.querySelector('form');
+  const target = document.querySelector('.art-cta#bao-gia');
+  if (target) {
+    const film = page.includes('phim-doanh-nghiep');
+    box.querySelector('[name=service]').value = film ? 'Phim thương hiệu' : 'Animation & Motion';
+    box.querySelector('textarea').placeholder = film ? 'Thời lượng, tư liệu sẵn có, địa điểm quay và ngày cần phim' : 'Nội dung cần giải thích, thời lượng, phong cách và ngày bàn giao';
+    box.querySelector('p').textContent = 'Cho TAGENCY biết bạn cần làm gì và khi nào cần nhận sản phẩm để đội ngũ tư vấn chi phí.';
+    target.replaceChildren(box.querySelector('.quote-frame'));
+    target.className = 'quote-frame-sec';
+  } else {
+    related.parentNode.insertBefore(box, related);
+  }
+  const form = (target || box).querySelector('form');
   form.addEventListener('submit', e => {
     e.preventDefault();
     const err = form.querySelector('.f-err'), ok = form.querySelector('.f-ok'), btn = form.querySelector('button[type=submit]');
@@ -792,13 +813,14 @@ document.querySelectorAll('[data-cl-all]').forEach(b => b.addEventListener('clic
     [...form.querySelectorAll('[required]')].forEach(el => { if (!bad.includes(el)) el.classList.remove('invalid'); });
     if (bad.length) { err.hidden = false; err.textContent = bad.some(el => el.type === 'checkbox') ? 'Bạn tick vào ô đồng ý để TAGENCY liên hệ tư vấn nhé.' : 'Vui lòng điền đủ các mục có dấu *.'; bad[0].focus(); return; }
     err.hidden = true;
+    window.__tgSend?.({ e: 'brief_valid', l: form.classList.contains('quote-form') ? 'quote' : 'contact' });
     const d = Object.fromEntries(new FormData(form));
     d.page = page; d.time = new Date().toISOString(); d.type = 'lead'; d.source = 'bao-gia-nhanh'; Object.assign(d, window.__tgAttr()); d.message = (d.message || '') + '\n[' + window.__tgAttrText() + ']';
     const mail = () => { location.href = `mailto:agencymedia.t@gmail.com?subject=${encodeURIComponent('[Báo giá nhanh] ' + d.name)}&body=${encodeURIComponent(`Họ tên: ${d.name}\nĐiện thoại: ${d.phone}\nTrang: ${d.page}\n${window.__tgAttrText()}\n\n${d.message || ''}`)}`; ok.hidden = false; ok.textContent = 'Đã mở ứng dụng email với nội dung bạn điền - hãy bấm Gửi để hoàn tất.'; };
     if (!window.TG_API) return mail();
     btn.disabled = true;
     fetch(window.TG_API, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(d) })
-      .then(() => { form.reset(); ok.hidden = false; ok.textContent = 'Đã nhận thông tin. TAGENCY sẽ liên hệ với bạn sớm.'; })
+      .then(() => { form.reset(); ok.hidden = false; ok.textContent = 'Đã gửi yêu cầu từ trình duyệt. Nếu cần xác nhận ngay, vui lòng gọi 0369 222 331.'; })
       .catch(mail).finally(() => { btn.disabled = false; });
   });
 })();
