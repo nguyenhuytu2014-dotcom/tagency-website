@@ -491,6 +491,7 @@ document.querySelectorAll('img[referrerpolicy="no-referrer"]').forEach(i => {
     $$('.soc').forEach(w => {
       const s = stats[w.dataset.id]; if (!s) return;
       const l = $('.soc-like b', w), c = $('.soc-cmt b', w); if (l) l.textContent = fmt(s.likes); if (c) c.textContent = fmt(s.comments);
+    const lb = $('.soc-like', w), cb = $('.soc-cmt', w); if (lb) lb.hidden = !s.likes; if (cb) cb.hidden = !s.comments;
     });
   };
   const loadStats = () => jsonp({ type: 'stats', ids: ids.join(',') }).then(d => {
@@ -558,15 +559,24 @@ document.querySelectorAll('img[referrerpolicy="no-referrer"]').forEach(i => {
   paint();
 })();
 
-/* v7: lọc trang Tài nguyên */
+/* v7: lọc + tìm trang Tài nguyên */
 (() => {
   const chips = [...document.querySelectorAll('.pchip[data-rs]')]; if (!chips.length) return;
-  const items = [...document.querySelectorAll('.rs-card, .rs-fonts, .sk')];
+  const items = [...document.querySelectorAll('.rs-card[data-cat]')], q = document.getElementById('rs-q'), empty = document.querySelector('.rs-empty');
+  const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
+  items.forEach(k => k._t = norm(k.textContent));
+  let cur = 'all';
+  const apply = () => {
+    const words = q ? norm(q.value.trim()).split(/\s+/).filter(Boolean) : []; let n = 0;
+    items.forEach(k => { const show = (cur === 'all' || k.dataset.cat === cur) && words.every(w => k._t.includes(w)); k.classList.toggle('hide', !show); if (show) n++; });
+    if (empty) empty.hidden = n > 0;
+  };
   chips.forEach(c => c.addEventListener('click', () => {
-    const f = c.dataset.rs;
+    cur = c.dataset.rs;
     chips.forEach(x => { const on = x === c; x.classList.toggle('active', on); x.setAttribute('aria-pressed', String(on)); });
-    items.forEach(k => k.classList.toggle('hide', f !== 'all' && k.dataset.cat !== f));
+    apply();
   }));
+  q && q.addEventListener('input', apply);
 })();
 
 /* v8: Kho tài nguyên kiểu thư viện - lọc chuyên mục + tìm kiếm + lời mời tư vấn theo chuyên mục */
