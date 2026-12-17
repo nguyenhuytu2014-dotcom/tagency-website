@@ -698,7 +698,7 @@ document.querySelectorAll('[data-cl-all]').forEach(b => b.addEventListener('clic
 (() => {
   const links = document.querySelectorAll('.rs-dl a[download]'); if (!links.length) return;
   const PAGE = 'https://m.me/61592981587992';
-  const CODE = { '30-cau-lenh-ai-cho-marketing': 'AI30', 'mau-kich-ban-phim-doanh-nghiep-2-cot': 'KICHBAN', 'mau-storyboard-6-khung': 'STORYBOARD', 'checklist-chuan-bi-ngay-quay': 'CHECKLIST', 'brand-canvas-dinh-vi-thuong-hieu': 'CANVAS', 'mau-brief-thiet-ke-nhan-dien': 'BRIEF', 'luoi-bo-cuc-mang-xa-hoi': 'LUOI', 'mau-kich-ban-phim-tong-ket-su-kien': 'TONGKET', 'mau-kich-ban-tiktok-doanh-nghiep': 'TIKTOK', 'bo-6-lut-mau-tagency': 'LUT', 'khung-bo-cuc-quay-dung': 'KHUNG', 'checklist-tu-duy-thiet-ke': 'THIETKE' };
+  const CODE = { '30-cau-lenh-ai-cho-marketing': 'AI30', 'mau-kich-ban-phim-doanh-nghiep-2-cot': 'KICHBAN', 'mau-storyboard-6-khung': 'STORYBOARD', 'checklist-chuan-bi-ngay-quay': 'CHECKLIST', 'brand-canvas-dinh-vi-thuong-hieu': 'CANVAS', 'mau-brief-thiet-ke-nhan-dien': 'BRIEF', 'luoi-bo-cuc-mang-xa-hoi': 'LUOI', 'mau-kich-ban-phim-tong-ket-su-kien': 'TONGKET', 'mau-kich-ban-tiktok-doanh-nghiep': 'TIKTOK', 'bo-6-lut-mau-tagency': 'LUT', 'khung-bo-cuc-quay-dung': 'KHUNG', 'checklist-tu-duy-thiet-ke': 'THIETKE', 'lich-noi-dung-tet-2027-fanpage-tiktok': 'TET2027', 'bang-so-sanh-bao-gia-lam-phim': 'BAOGIA' };
   const KEY = 'tg_phone', ok = v => /^(0|\+?84)(3|5|7|8|9)\d{8}$/.test(v.replace(/[\s.-]/g, ''));
   const get = () => { try { return localStorage.getItem(KEY); } catch (e) { return null; } };
   const m = document.createElement('div'); m.className = 'dl-gate'; m.hidden = true;
