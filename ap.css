@@ -93,3 +93,5 @@ a.ap-g{display:block}.ap-cover{display:grid;place-items:center}.ap-cover img{max
 .chk input{width:18px;height:18px;accent-color:var(--green)}.chk input:checked+span{color:var(--muted);text-decoration:line-through}.chk-note{margin-top:18px;color:var(--muted);text-align:center}
 /* mô tả hero to, rõ hơn */
 .ap-hero .lead{font-size:clamp(19px,1.9vw,24px);line-height:1.55;color:#fff;font-weight:500;max-width:620px}
+
+.ap-hero h1{font-size:clamp(32px,4.4vw,60px);line-height:1.12}
