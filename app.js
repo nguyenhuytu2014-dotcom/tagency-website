@@ -487,6 +487,7 @@ document.querySelectorAll('img[referrerpolicy="no-referrer"]').forEach(i => {
       const s = stats[el.dataset.socId]; if (!s) return;
       let m = $('.soc-mini', el); if (!m) { m = document.createElement('span'); m.className = 'soc-mini'; (el.querySelector('.nx-tx, .rs-body, .dg-tx') || el).append(m); }
       m.innerHTML = `<i class="${liked(el.dataset.socId) ? 'on' : ''}">${HEART}${fmt(s.likes)}</i><i>${BUBBLE}${fmt(s.comments)}</i>`;
+      m.hidden = !s.likes && !s.comments && !liked(el.dataset.socId);  // 0 tim, 0 bình luận thì ẩn, tránh bằng chứng xã hội ngược
     });
     $$('.soc').forEach(w => {
       const s = stats[w.dataset.id]; if (!s) return;
