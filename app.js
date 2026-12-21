@@ -736,7 +736,7 @@ document.querySelectorAll('[data-cl-all]').forEach(b => b.addEventListener('clic
     ms.href = PAGE + '?ref=tai-' + code.toLowerCase() + '&text=' + encodeURIComponent('Gửi mình file ' + n + ' (mã ' + code + ')');
     m.hidden = false; err.hidden = true; inp.focus();
   }));
-  ms.addEventListener('click', () => setTimeout(close, 300));
+  ms.addEventListener('click', () => { if (pending && window.__tgSend) window.__tgSend({ e: 'tai-messenger', l: stem(pending) }); setTimeout(close, 300); });
   m.querySelector('.dl-x').onclick = close;
   m.addEventListener('click', e => { if (e.target === m) close(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !m.hidden) close(); });
@@ -747,6 +747,7 @@ document.querySelectorAll('[data-cl-all]').forEach(b => b.addEventListener('clic
     const name = resName(pending);
     if (window.TG_API) fetch(window.TG_API, { method: 'POST', mode: 'no-cors', body: new URLSearchParams({ type: 'lead', source: 'tai-ve', phone: v, name: 'Tải tài nguyên', service: name + (f.role.value ? ' | ' + f.role.value : '') + (f.call15.checked ? ' | Gọi tư vấn 15 phút' : ''), page: location.pathname.slice(1), message: '[' + window.__tgAttrText() + ']', ...window.__tgAttr() }) }).catch(() => {});
     try { localStorage.setItem(KEY, v); } catch (x) {}
+    if (window.__tgSend) window.__tgSend({ e: 'lead', l: stem(pending) });
     const a = pending; close(); go(a);
   });
 })();
@@ -767,7 +768,7 @@ document.querySelectorAll('[data-cl-all]').forEach(b => b.addEventListener('clic
       const n = /^tel:/.test(h) ? 'goi' : /zalo\.me/.test(h) ? 'zalo' : /^mailto:/.test(h) ? 'email' : /facebook\.com|m\.me|messenger/.test(h) ? 'facebook' : null;
       if (n) send({ e: n, l: h });
       else if (a.hasAttribute('download') && a.closest('.rs-dl')) send({ e: 'tai', l: h.split('/').pop() }); // bấm nút file; tai-file chỉ ghi khi file thật bắt đầu tải
-      else if (a.closest('.rs-card') && /^\/?tai-nguyen\/[a-z0-9-]+$/.test(h)) send({ e: 'tai-xem', l: h.split('/').pop() }); // bấm thẻ xem mẫu
+      else if (a.closest('.rs-card') && /^\/(tai-nguyen\/[a-z0-9-]+|goc-sang-tao-[a-z0-9-]+)$/.test(h)) send({ e: 'tai-xem', l: h.split('/').pop() }); // bấm thẻ xem mẫu hoặc đọc hướng dẫn
     }, true);
     document.addEventListener('submit', e => { const f = e.target; send({ e: 'form', l: (f.id || f.className || f.getAttribute('action') || '').toString() }); }, true);
   } catch (x) {}
