@@ -2171,3 +2171,8 @@ img,video{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
   .rs-page .consult-copy p{display:none}
   .rs-page .consult-phone{margin-top:16px}
 }
+
+/* Menu máy tính 1025-1320px: giữ mỗi mục trên một dòng (rà soát 17/12: laptop 1280px bị gãy 2 dòng) */
+@media (min-width:1025px){.main-nav .nav-link{white-space:nowrap}}
+@media (min-width:1025px) and (max-width:1320px){.hd-inner{gap:12px}.main-nav>ul{gap:0}.main-nav .nav-link{padding:10px 6px;font-size:14px;gap:3px}.nav-link .chev{width:13px;height:13px}.hd-cta{padding:10px 13px;font-size:14px;white-space:nowrap}.brand img{height:40px}}
+.soc-mini[hidden]{display:none!important}
