@@ -17,6 +17,20 @@ window.__tgAttr = (() => {
 })();
 window.__tgAttrText = () => { const a = window.__tgAttr(); const p = [a.utm_source, a.utm_medium, a.utm_campaign].filter(Boolean).join(' / ');
   return 'Nguồn: ' + (p || 'trực tiếp hoặc tìm kiếm tự nhiên') + (a.landing_page ? ' | Trang vào đầu tiên: ' + a.landing_page : '') + (a.referrer ? ' | Từ: ' + a.referrer : ''); };
+/* Bản tiếng Anh (/en/, 14/12/2026): nút đổi ngôn ngữ + chữ giao diện theo html lang */
+window.TG_EN = document.documentElement.lang === 'en';
+(() => {
+  const VI2EN = { '/': '/en/', '/dich-vu': '/en/services', '/gioi-thieu': '/en/about', '/lien-he': '/en/contact' };
+  const path = location.pathname.replace(/\.html$/, '').replace(/\/index$/, '/') || '/';
+  let href, label, hl;
+  if (window.TG_EN) { const back = Object.keys(VI2EN).find(k => VI2EN[k] === path || VI2EN[k] === path + '/'); href = back || '/'; label = 'VI'; hl = 'vi'; }
+  else { href = VI2EN[path] || '/en/'; label = 'EN'; hl = 'en'; }
+  if (document.querySelector('.lang-sw')) return;
+  const cta = document.querySelector('.site-header .hd-cta'); if (!cta) return;
+  const a = document.createElement('a'); a.className = 'lang-sw'; a.href = href; a.hreflang = hl; a.lang = hl; a.textContent = label;
+  a.setAttribute('aria-label', window.TG_EN ? 'Xem bản tiếng Việt' : 'English version');
+  cta.parentNode.insertBefore(a, cta);
+})();
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -112,6 +126,7 @@ window.__tgAttrText = () => { const a = window.__tgAttr(); const p = [a.utm_sour
   $$('time[datetime]').forEach(t => {
     const d = new Date(t.getAttribute('datetime')); if (isNaN(d)) return;
     const m = Math.max(1, Math.round((Date.now() - d) / 60000));
+    if (window.TG_EN) { t.textContent = m < 60 ? `${m} min ago` : m < 1440 ? `${Math.round(m / 60)} h ago` : m < 43200 ? `${Math.round(m / 1440)} days ago` : d.toLocaleDateString('en-GB'); return; }
     t.textContent = m < 60 ? `${m} phút trước` : m < 1440 ? `${Math.round(m / 60)} giờ trước` : m < 43200 ? `${Math.round(m / 1440)} ngày trước` : d.toLocaleDateString('vi-VN');
   });
 
@@ -135,10 +150,12 @@ window.__tgAttrText = () => { const a = window.__tgAttr(); const p = [a.utm_sour
 
   // thanh liên hệ dính đáy màn hình điện thoại: Gọi · Zalo · Báo giá
   if (!document.querySelector('.mbar')) {
-    const bq = document.querySelector('#dat-lich') ? '#dat-lich' : (document.querySelector('article .art-cta') ? '#bao-gia' : 'lien-he');
+    const bq = document.querySelector('#dat-lich') ? '#dat-lich' : (document.querySelector('article .art-cta') ? '#bao-gia' : (window.TG_EN ? '/en/contact' : 'lien-he'));
     const cta = document.querySelector('article .art-cta'); if (cta && bq === '#bao-gia') cta.id = 'bao-gia';
-    const mb = document.createElement('nav'); mb.className = 'mbar'; mb.setAttribute('aria-label', 'Liên hệ nhanh');
-    mb.innerHTML = '<a href="tel:0369222331">Gọi ngay</a><a href="https://zalo.me/0369222331" target="_blank" rel="noopener">Nhắn Zalo</a><a class="mb-q" href="' + bq + '">Báo giá 24h</a>';
+    const mb = document.createElement('nav'); mb.className = 'mbar'; mb.setAttribute('aria-label', window.TG_EN ? 'Quick contact' : 'Liên hệ nhanh');
+    mb.innerHTML = window.TG_EN
+      ? '<a href="tel:+84369222331">Call</a><a href="https://zalo.me/0369222331" target="_blank" rel="noopener">Zalo</a><a class="mb-q" href="' + bq + '">Get a quote</a>'
+      : '<a href="tel:0369222331">Gọi ngay</a><a href="https://zalo.me/0369222331" target="_blank" rel="noopener">Nhắn Zalo</a><a class="mb-q" href="' + bq + '">Báo giá 24h</a>';
     document.body.appendChild(mb); document.body.classList.add('has-mbar');
   }
 
@@ -204,21 +221,21 @@ window.__tgAttrText = () => { const a = window.__tgAttr(); const p = [a.utm_sour
       const err = $('.f-err', form), ok = $('.f-ok', form), btn = $('button[type=submit]', form); let bad = [];
       $$('[required]', form).forEach(el => { const good = el.type === 'checkbox' ? el.checked : el.value.trim() !== ''; el.classList.toggle('invalid', !good); if (!good) bad.push(el); });
       if (form.email && form.email.value && !form.email.checkValidity()) { form.email.classList.add('invalid'); bad.push(form.email); }
-      if (bad.length) { err.hidden = false; err.textContent = bad.some(el => el.type === 'checkbox') ? 'Bạn tick vào ô đồng ý để TAGENCY liên hệ tư vấn nhé.' : 'Vui lòng điền đủ các mục có dấu * và kiểm tra email.'; bad[0].focus(); return; }
+      if (bad.length) { err.hidden = false; err.textContent = bad.some(el => el.type === 'checkbox') ? (window.TG_EN ? 'Please tick the consent box so TAGENCY can contact you.' : 'Bạn tick vào ô đồng ý để TAGENCY liên hệ tư vấn nhé.') : (window.TG_EN ? 'Please fill in all fields marked * and check your email.' : 'Vui lòng điền đủ các mục có dấu * và kiểm tra email.'); bad[0].focus(); return; }
       err.hidden = true;
       const d = Object.fromEntries(new FormData(form));
-      d.page = location.pathname.split('/').pop() || 'index.html'; d.time = new Date().toISOString(); Object.assign(d, window.__tgAttr());
+      d.page = window.TG_EN ? location.pathname : (location.pathname.split('/').pop() || 'index.html'); if (window.TG_EN) d.lang = 'en'; d.time = new Date().toISOString(); Object.assign(d, window.__tgAttr());
       const mail = () => {
         const subject = `[Đặt lịch] ${d.service} - ${d.company || d.name}`;
         const body = `Họ tên: ${d.name}\nCông ty: ${d.company || ''}\nĐiện thoại: ${d.phone}\nEmail: ${d.email || ''}\nDịch vụ: ${d.service}\nTrang: ${d.page}\n${window.__tgAttrText()}\n\n${d.message}`;
         location.href = `mailto:agencymedia.t@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-        ok.hidden = false; ok.textContent = 'Đã mở ứng dụng email với nội dung bạn điền - hãy bấm Gửi để hoàn tất.';
+        ok.hidden = false; ok.textContent = window.TG_EN ? 'Your email app is open with your details - press Send to finish.' : 'Đã mở ứng dụng email với nội dung bạn điền - hãy bấm Gửi để hoàn tất.';
       };
       const ep = form.dataset.endpoint || window.TG_API; d.type = 'lead'; d.source = 'form'; d.message = (d.message || '') + '\n[' + window.__tgAttrText() + ']';
       if (!ep) return mail();
       btn.disabled = true;
       fetch(ep, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(d) })
-        .then(() => { form.reset(); ok.hidden = false; ok.textContent = 'Đã nhận thông tin. TAGENCY sẽ liên hệ với bạn sớm.'; })
+        .then(() => { form.reset(); ok.hidden = false; ok.textContent = window.TG_EN ? 'Thank you - TAGENCY will be in touch soon.' : 'Đã nhận thông tin. TAGENCY sẽ liên hệ với bạn sớm.'; })
         .catch(mail).finally(() => { btn.disabled = false; });
     });
   });
@@ -323,6 +340,7 @@ window.__tgAttrText = () => { const a = window.__tgAttr(); const p = [a.utm_sour
 
 /* v6.3: Tagi AI - trợ lý tư vấn tự động (kịch bản, chạy trên trình duyệt) */
 (() => {
+  if (window.TG_EN) return; // Tagi chỉ nói tiếng Việt: không bật trên bản tiếng Anh
   const PHONE = '0369 222 331', TEL = 'tel:0369222331', ZALO = 'https://zalo.me/0369222331', MAIL = 'agencymedia.t@gmail.com';
   const AV = '/assets/tagi-avatar.webp';
   const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd');
@@ -487,6 +505,7 @@ document.querySelectorAll('img[referrerpolicy="no-referrer"]').forEach(i => {
       const s = stats[el.dataset.socId]; if (!s) return;
       let m = $('.soc-mini', el); if (!m) { m = document.createElement('span'); m.className = 'soc-mini'; (el.querySelector('.nx-tx, .rs-body, .dg-tx') || el).append(m); }
       m.innerHTML = `<i class="${liked(el.dataset.socId) ? 'on' : ''}">${HEART}${fmt(s.likes)}</i><i>${BUBBLE}${fmt(s.comments)}</i>`;
+      m.hidden = !s.likes && !s.comments && !liked(el.dataset.socId);  // 0 tim, 0 bình luận thì ẩn, tránh bằng chứng xã hội ngược
     });
     $$('.soc').forEach(w => {
       const s = stats[w.dataset.id]; if (!s) return;
@@ -735,7 +754,7 @@ document.querySelectorAll('[data-cl-all]').forEach(b => b.addEventListener('clic
     ms.href = PAGE + '?ref=tai-' + code.toLowerCase() + '&text=' + encodeURIComponent('Gửi mình file ' + n + ' (mã ' + code + ')');
     m.hidden = false; err.hidden = true; inp.focus();
   }));
-  ms.addEventListener('click', () => setTimeout(close, 300));
+  ms.addEventListener('click', () => { if (pending && window.__tgSend) window.__tgSend({ e: 'tai-messenger', l: stem(pending) }); setTimeout(close, 300); });
   m.querySelector('.dl-x').onclick = close;
   m.addEventListener('click', e => { if (e.target === m) close(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !m.hidden) close(); });
@@ -746,6 +765,7 @@ document.querySelectorAll('[data-cl-all]').forEach(b => b.addEventListener('clic
     const name = resName(pending);
     if (window.TG_API) fetch(window.TG_API, { method: 'POST', mode: 'no-cors', body: new URLSearchParams({ type: 'lead', source: 'tai-ve', phone: v, name: 'Tải tài nguyên', service: name + (f.role.value ? ' | ' + f.role.value : '') + (f.call15.checked ? ' | Gọi tư vấn 15 phút' : ''), page: location.pathname.slice(1), message: '[' + window.__tgAttrText() + ']', ...window.__tgAttr() }) }).catch(() => {});
     try { localStorage.setItem(KEY, v); } catch (x) {}
+    if (window.__tgSend) window.__tgSend({ e: 'lead', l: stem(pending) });
     const a = pending; close(); go(a);
   });
 })();
@@ -766,7 +786,7 @@ document.querySelectorAll('[data-cl-all]').forEach(b => b.addEventListener('clic
       const n = /^tel:/.test(h) ? 'goi' : /zalo\.me/.test(h) ? 'zalo' : /^mailto:/.test(h) ? 'email' : /facebook\.com|m\.me|messenger/.test(h) ? 'facebook' : null;
       if (n) send({ e: n, l: h });
       else if (a.hasAttribute('download') && a.closest('.rs-dl')) send({ e: 'tai', l: h.split('/').pop() }); // bấm nút file; tai-file chỉ ghi khi file thật bắt đầu tải
-      else if (a.closest('.rs-card') && /^\/?tai-nguyen\/[a-z0-9-]+$/.test(h)) send({ e: 'tai-xem', l: h.split('/').pop() }); // bấm thẻ xem mẫu
+      else if (a.closest('.rs-card') && /^\/(tai-nguyen\/[a-z0-9-]+|goc-sang-tao-[a-z0-9-]+)$/.test(h)) send({ e: 'tai-xem', l: h.split('/').pop() }); // bấm thẻ xem mẫu hoặc đọc hướng dẫn
     }, true);
     document.addEventListener('submit', e => { const f = e.target; send({ e: 'form', l: (f.id || f.className || f.getAttribute('action') || '').toString() }); }, true);
   } catch (x) {}
@@ -809,7 +829,7 @@ document.querySelectorAll('[data-cl-all]').forEach(b => b.addEventListener('clic
     if (!window.TG_API) return mail();
     btn.disabled = true;
     fetch(window.TG_API, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(d) })
-      .then(() => { form.reset(); ok.hidden = false; ok.textContent = 'Đã nhận thông tin. TAGENCY sẽ liên hệ với bạn sớm.'; })
+      .then(() => { form.reset(); ok.hidden = false; ok.textContent = window.TG_EN ? 'Thank you - TAGENCY will be in touch soon.' : 'Đã nhận thông tin. TAGENCY sẽ liên hệ với bạn sớm.'; })
       .catch(mail).finally(() => { btn.disabled = false; });
   });
 })();
