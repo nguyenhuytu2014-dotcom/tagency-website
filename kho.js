@@ -6,7 +6,7 @@
   const main = document.getElementById('main'); if (!main) return;
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const live = !(/\.pages\.dev$/.test(location.hostname) || location.protocol === 'file:' || navigator.webdriver);
-  const track = (o) => { if (!live) return; try { let v = localStorage.getItem('tg-vid'); if (!v) return; const b = JSON.stringify({ v, ...o }); navigator.sendBeacon ? navigator.sendBeacon('/api/t', b) : fetch('/api/t', { method: 'POST', body: b, keepalive: true }); } catch (x) {} };
+  const track = (o) => { if (!live) return; try { let v = localStorage.getItem('tg-vid'); if (!v) return; const b = JSON.stringify({ v, p: location.pathname, ...o }); navigator.sendBeacon ? navigator.sendBeacon('/api/t', b) : fetch('/api/t', { method: 'POST', body: b, keepalive: true }); } catch (x) {} };
   const origLink = href => [...document.querySelectorAll('.rs-dl a[download]')].find(a => a.getAttribute('href') === href && !a.closest('.kx'));
   const dlClick = e => { const a = e.target.closest('.kx .rs-dl a[download]'); if (!a) return; const o = origLink(a.getAttribute('href')); if (o) { e.preventDefault(); o.click(); } };
 
