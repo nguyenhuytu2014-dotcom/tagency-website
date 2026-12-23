@@ -2188,3 +2188,12 @@ img,video{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
 
 /* Thêm mục Profile (23/12): khoảng 1025-1090px thu chữ menu để nút Đặt lịch không tràn */
 @media (min-width:1025px) and (max-width:1090px){.hd-inner{gap:8px;width:calc(100% - 24px)}.main-nav .nav-link{padding:10px 4px;font-size:13.5px}.nav-link .chev{display:none}}
+
+/* nút đổi ngôn ngữ VI/EN + bản tiếng Anh (14/12/2026) */
+.lang-sw{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:42px;height:42px;margin-right:10px;padding:0 10px;border:1px solid currentColor;border-radius:10px;font-weight:700;font-size:13.5px;letter-spacing:.04em;opacity:.85;transition:.2s}
+.lang-sw:hover{opacity:1;background:rgba(255,255,255,.12)}
+html[lang="en"] .main-nav>ul>li>a,html[lang="en"] .main-nav>ul>li>button{white-space:nowrap}
+html[lang="en"] .tagi-stand,html[lang="en"] [data-tagi-open],html[lang="en"] .tagi-bubble{display:none!important}
+@media (max-width:1024px){.lang-sw{margin-left:auto;height:46px}.lang-sw~.burger{margin-left:0}}
+@media (min-width:1025px) and (max-width:1320px){.lang-sw{min-width:36px;height:36px;margin-right:6px;padding:0 6px;font-size:12.5px}}
+@media (min-width:1025px) and (max-width:1120px){.main-nav .nav-link{padding:10px 4px;font-size:13.5px}.hd-cta{padding:9px 11px;font-size:13.5px}.brand img{height:34px}}
