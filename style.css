@@ -2176,3 +2176,6 @@ img,video{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
 @media (min-width:1025px){.main-nav .nav-link{white-space:nowrap}}
 @media (min-width:1025px) and (max-width:1320px){.hd-inner{gap:12px}.main-nav>ul{gap:0}.main-nav .nav-link{padding:10px 6px;font-size:14px;gap:3px}.nav-link .chev{width:13px;height:13px}.hd-cta{padding:10px 13px;font-size:14px;white-space:nowrap}.brand img{height:40px}}
 .soc-mini[hidden]{display:none!important}
+
+/* Thêm mục Profile (23/12): khoảng 1025-1090px thu chữ menu để nút Đặt lịch không tràn */
+@media (min-width:1025px) and (max-width:1090px){.hd-inner{gap:8px;width:calc(100% - 24px)}.main-nav .nav-link{padding:10px 4px;font-size:13.5px}.nav-link .chev{display:none}}
