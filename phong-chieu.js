@@ -37,6 +37,10 @@
     cv.setAttribute('aria-hidden', 'true');
     const gl = cv.getContext('webgl2', { antialias: true, alpha: false, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: !debug, preserveDrawingBuffer: !!debug });
     if (!gl) return sang();
+    // không có card đồ họa (trình duyệt tự vẽ bằng CPU) thì cảnh 3D sẽ làm đơ trang
+    const inf = gl.getExtension('WEBGL_debug_renderer_info');
+    const may = String(gl.getParameter(inf ? inf.UNMASKED_RENDERER_WEBGL : gl.RENDERER));
+    if (!debug && /swiftshader|llvmpipe|softpipe|software|basic render/i.test(may)) return sang();
     const small = innerWidth < 760;
 
     const HEAD = '#version 300 es\nprecision highp float;\n';
