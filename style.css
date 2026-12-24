@@ -2212,6 +2212,9 @@ img,video{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
 /* Menu máy tính 1025-1320px: giữ mỗi mục trên một dòng (rà soát 17/12: laptop 1280px bị gãy 2 dòng) */
 @media (min-width:1025px){.main-nav .nav-link{white-space:nowrap}}
 @media (min-width:1025px) and (max-width:1320px){.hd-inner{gap:12px}.main-nav>ul{gap:0}.main-nav .nav-link{padding:10px 6px;font-size:14px;gap:3px}.nav-link .chev{width:13px;height:13px}.hd-cta{padding:10px 13px;font-size:14px;white-space:nowrap}.brand img{height:40px}}
+/* Màn 1321-1460px (24/12): menu đủ mục cần tới 1421px nên laptop 1366, 1400 bị cắt nút Đặt lịch, thu gọn thêm một bậc.
+   Bắt đầu từ 1320.02 để không hở ở bề rộng lẻ khi phóng to trình duyệt (vd 1320.9px ở 110%) */
+@media (min-width:1320.02px) and (max-width:1460px){.hd-inner{gap:14px}.main-nav>ul{gap:0}.main-nav .nav-link{padding:10px 8px;font-size:14.5px;gap:3px}.nav-link .chev{width:13px;height:13px}.hd-cta{padding:10px 14px;font-size:14px;white-space:nowrap}}
 .soc-mini[hidden]{display:none!important}
 
 /* Thêm mục Profile (23/12): khoảng 1025-1090px thu chữ menu để nút Đặt lịch không tràn */
