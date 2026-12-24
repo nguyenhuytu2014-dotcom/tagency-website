@@ -259,7 +259,7 @@
 .sk-l{margin-top:22px}
 .v11 .sk{display:block;padding:12px 0;border:0;border-top:1px solid #cfccb6;border-radius:0}
 .v11 .sk small{display:block;font-size:14px;font-weight:400;letter-spacing:0;text-transform:none;color:var(--phu)}
-.v11 .sk b{text-wrap:balance;font-size:17px;font-weight:600;color:var(--rung)}
+.v11 .sk b{display:block;text-wrap:balance;font-size:17px;font-weight:600;color:var(--rung)}
 .v11 .tx .soc{margin:0;border:0;border-top:1px solid #cfccb6;border-radius:0;background:none}
 .v11 .tx .soc-bar{padding:10px 0;border:0}
 .v11 .tx .soc-bar>button:first-child{margin-left:-14px}
@@ -296,7 +296,7 @@
 .v11 .consult::after{background:none}
 .v11 .consult .kicker{display:none}
 .v11 main .consult h2{color:#fff}
-.v11 main .consult h2 em{background:none;-webkit-text-fill-color:currentColor;color:var(--troi)}
+.v11 main .consult h2 em{background:none;-webkit-text-fill-color:currentColor;color:inherit}
 .v11 main .consult-form h3{color:#fff;font-size:24px;letter-spacing:-.02em;margin-bottom:18px}
 .v11 .consult-form{background:rgba(6,34,2,.72);border-radius:8px}
 .v11 .consult .f-note{font-size:14px}
