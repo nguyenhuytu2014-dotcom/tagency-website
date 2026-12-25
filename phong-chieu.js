@@ -190,13 +190,27 @@
       if (!full3d) bands();
     };
 
+    // rê vào tên dự án trong lời giới thiệu: mặt trời đi tới cạnh khung của dự án đó
+    let aim = '', aimP = null, capT = -9;
+    const nham = slug => {
+      aim = slug || ''; aimP = null; if (!aim) return;
+      let best = 9;
+      for (const p of panels) {
+        if (!p.work || WORKS[p.t][2] !== aim) continue;
+        const q = ndc([p.x, p.y, p.z]), x = (q[0] + 1) / 2, y = (1 - q[1]) / 2, d = Math.hypot((x - .78) * asp, y - .4);
+        if (x > .56 && x < .96 && y > .12 && y < .66 && d < best) { best = d; aimP = { p, x, y }; }
+      }
+      capT = -9;
+    };
+
     const step = (t, dt) => {
       // 1. mặt trời đi đâu: theo con trỏ nếu có, không thì tự trôi chậm
       const free = !ptr || t - ptrT > 6, land = asp > 1.25;
       let gx = base[0] + Math.sin(t * .21) * (land ? .075 : .16), gy = base[1] + Math.sin(t * .33 + 1.1) * .035;
       if (!free) { gx = land ? .63 + ptr[0] * .29 : .28 + ptr[0] * .5; gy = base[1] - .13 + ptr[1] * .24; }
+      if (aimP) { gx = aimP.x + (aimP.x < .76 ? .125 : -.125); gy = aimP.y; }
       if (t < .001) { cur = [base[0], base[1] + Math.sin(1.1) * .035]; }
-      const k = 1 - Math.exp(-dt * (free ? .9 : 2.4));
+      const k = 1 - Math.exp(-dt * (aimP ? 3 : free ? .9 : 2.4));
       cur[0] += (gx - cur[0]) * k; cur[1] += (gy - cur[1]) * k;
       sway += (((cur[0] - base[0]) * 3.2) - sway) * (1 - Math.exp(-dt * 1.6));
       camera(scroll, sway); sun = place(cur[0], cur[1] + scroll * .1, -5.2); sun[1] = Math.max(sun[1], SR * .98);
@@ -207,6 +221,7 @@
         const p = panels[i], dx = p.x - sun[0], dy = p.y - sun[1], dz = (p.z - sun[2]) * .55, d = Math.sqrt(dx * dx + dy * dy + dz * dz);
         let g = p.work ? Math.min(1, Math.max(0, 1.42 - d / (3.3 + p.bias * 3.4))) : Math.max(0, .62 - d / 6);
         if (p.work && p.bias > .86) g = Math.max(g, .34);
+        if (aim) g = p.work && WORKS[p.t][2] === aim ? 1 : g * .4;
         g *= muot(d - .8, d + .8, wave);
         if (t < 3.2) g = Math.max(g, (p.work ? .9 : .3) * Math.exp(-Math.pow((d - wave) / 1.2, 2)) * muot(1.2, 1.4, t));
         const r = t < .001 ? 1 : 1 - Math.exp(-dt * (g > p.lit ? 4.2 : 1.15));
@@ -233,10 +248,10 @@
     };
 
     // nhãn "đang sáng": tên dự án gần mặt trời nhất, đứng đủ lâu mới đổi
-    let shown = '', capT = -9;
+    let shown = '';
     const label = t => {
       if (!cap || t < 2.4 || t - capT < 2.6) return;
-      let b = null; for (const p of panels) if (p.work && p.y > 1 && (!b || p.d < b.d)) b = p;
+      let b = aimP && aimP.p; if (!b) for (const p of panels) if (p.work && p.y > 1 && (!b || p.d < b.d)) b = p;
       const w = b && WORKS[b.t]; if (!w || w[0] + w[1] === shown) return;
       shown = w[0] + w[1]; capT = t; cap.classList.add('doi');
       setTimeout(() => { cap.href = w[2]; cap.querySelector('b').textContent = w[0]; cap.querySelector('span').textContent = w[1]; cap.classList.remove('doi'); }, 260);
@@ -252,6 +267,7 @@
       if (debug) { // dùng để chụp ảnh nền tĩnh và kiểm tra từng mốc
         const T = +debug[1] || 0; for (let t = .033; t < T; t += .033) step(t, .033); draw(T); label(99); cv.classList.add('san-sang'); document.documentElement.dataset.canh = 'xong';
         window.__canh = (px, py, T2) => { ptr = [px, py]; for (let i = 0; i < T2 * 30; i++) { ptrT = T + i / 30; step(T + i / 30, 1 / 30); } draw(T + T2); label(999); };
+        window.__nham = (s, T2) => { nham(s); for (let i = 0; i < T2 * 30; i++) step(T + i / 30, 1 / 30); draw(T + T2); label(999); return aimP && [aimP.x, aimP.y]; };
         return;
       }
       requestAnimationFrame(() => cv.classList.add('san-sang'));
@@ -271,6 +287,11 @@
       new IntersectionObserver(e => { seen = e[0].isIntersecting; if (seen) go(); }).observe(box);
       document.addEventListener('visibilitychange', go);
       const hero = box.parentElement;
+      hero.querySelectorAll('[data-chieu]').forEach(a => {
+        const vao = () => nham(a.getAttribute('href')), ra = () => { nham(''); ptrT = t0 - 5; };
+        a.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') vao(); }); a.addEventListener('pointerleave', ra);
+        a.addEventListener('focus', vao); a.addEventListener('blur', ra);
+      });
       hero.addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; const b = box.getBoundingClientRect(); ptr = [(e.clientX - b.left) / b.width, (e.clientY - b.top) / b.height]; ptrT = t0; }, { passive: true });
       hero.addEventListener('pointerleave', () => { ptrT = t0 - 5; });
       addEventListener('scroll', () => { scroll = Math.min(1, Math.max(0, scrollY / innerHeight)); }, { passive: true });

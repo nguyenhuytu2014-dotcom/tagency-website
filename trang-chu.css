@@ -228,3 +228,14 @@
   .ck-khung li{grid-template-columns:1fr}
 }
 .pc-tai{margin:clamp(28px,4vw,48px) 0 0;position:relative;z-index:1}
+
+/* tên dự án trong lời giới thiệu */
+.pc-chu .lead a{color:#fff;text-decoration:underline;text-decoration-color:var(--sun);text-decoration-thickness:2px;text-underline-offset:5px;transition:color .2s}
+.pc-chu .lead a:hover,.pc-chu .lead a:focus-visible{color:var(--sun)}
+.pc-dau p a{color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+/* ảnh thật cho từng gói */
+.gp-anh{display:block;aspect-ratio:16/9;overflow:hidden;border-radius:10px;margin-bottom:20px;background:var(--line)}
+.gp-anh img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.gp a:hover .gp-anh img{transform:scale(1.04)}
+@media (prefers-reduced-motion:reduce){.gp-anh img{transition:none}}
+.pc-chu .lead{text-wrap:pretty}
