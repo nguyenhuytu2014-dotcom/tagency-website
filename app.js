@@ -221,7 +221,7 @@ window.TG_EN = document.documentElement.lang === 'en';
       const err = $('.f-err', form), ok = $('.f-ok', form), btn = $('button[type=submit]', form); let bad = [];
       $$('[required]', form).forEach(el => { const good = el.type === 'checkbox' ? el.checked : el.value.trim() !== ''; el.classList.toggle('invalid', !good); if (!good) bad.push(el); });
       if (form.email && form.email.value && !form.email.checkValidity()) { form.email.classList.add('invalid'); bad.push(form.email); }
-      if (bad.length) { err.hidden = false; err.textContent = bad.some(el => el.type === 'checkbox') ? (window.TG_EN ? 'Please tick the consent box so TAGENCY can contact you.' : 'Bạn tick vào ô đồng ý để TAGENCY liên hệ tư vấn nhé.') : (window.TG_EN ? 'Please fill in all fields marked * and check your email.' : 'Vui lòng điền đủ các mục có dấu * và kiểm tra email.'); bad[0].focus(); return; }
+      if (bad.length) { err.hidden = true; void err.offsetWidth; err.hidden = false; err.textContent = bad.some(el => el.type === 'checkbox') ? (window.TG_EN ? 'Please tick the consent box so TAGENCY can contact you.' : 'Bạn tick vào ô đồng ý để TAGENCY liên hệ tư vấn nhé.') : (window.TG_EN ? 'Please fill in all fields marked * and check your email.' : 'Vui lòng điền đủ các mục có dấu * và kiểm tra email.'); bad[0].focus(); return; }
       err.hidden = true;
       const d = Object.fromEntries(new FormData(form));
       d.page = window.TG_EN ? location.pathname : (location.pathname.split('/').pop() || 'index.html'); if (window.TG_EN) d.lang = 'en'; d.time = new Date().toISOString(); Object.assign(d, window.__tgAttr());
@@ -821,7 +821,7 @@ document.querySelectorAll('[data-cl-all]').forEach(b => b.addEventListener('clic
     const bad = [...form.querySelectorAll('[required]')].filter(el => !(el.type === 'checkbox' ? el.checked : el.value.trim() !== ''));
     bad.forEach(el => el.classList.add('invalid'));
     [...form.querySelectorAll('[required]')].forEach(el => { if (!bad.includes(el)) el.classList.remove('invalid'); });
-    if (bad.length) { err.hidden = false; err.textContent = bad.some(el => el.type === 'checkbox') ? 'Bạn tick vào ô đồng ý để TAGENCY liên hệ tư vấn nhé.' : 'Vui lòng điền đủ các mục có dấu *.'; bad[0].focus(); return; }
+    if (bad.length) { err.hidden = true; void err.offsetWidth; err.hidden = false; err.textContent = bad.some(el => el.type === 'checkbox') ? 'Bạn tick vào ô đồng ý để TAGENCY liên hệ tư vấn nhé.' : 'Vui lòng điền đủ các mục có dấu *.'; bad[0].focus(); return; }
     err.hidden = true;
     const d = Object.fromEntries(new FormData(form));
     d.page = page; d.time = new Date().toISOString(); d.type = 'lead'; d.source = 'bao-gia-nhanh'; Object.assign(d, window.__tgAttr()); d.message = (d.message || '') + '\n[' + window.__tgAttrText() + ']';
@@ -879,3 +879,97 @@ document.querySelectorAll('[data-cl-all]').forEach(b => b.addEventListener('clic
     document.head.append(s);
   }
 })();
+
+/* Menu dịch vụ: nền trượt theo mục đang chọn. Trang dự án: bấm ảnh để xem lớn, phím mũi tên để chuyển, Esc để đóng */
+(() => {
+  document.querySelectorAll('.svm-tabs').forEach(b => {
+    const dat = () => { const o = b.querySelector('.svm-tab.on'); if (!o || !o.offsetHeight) return; b.style.setProperty('--y', o.offsetTop + 'px'); b.style.setProperty('--h', o.offsetHeight + 'px'); if (!b.classList.contains('truot')) b.classList.add('truot'); };
+    new MutationObserver(dat).observe(b, { subtree: true, attributes: true, attributeFilter: ['class'] });
+    if ('ResizeObserver' in window) new ResizeObserver(dat).observe(b);
+  });
+
+  const ds = [...document.querySelectorAll('.case-gallery img')].filter(i => !i.closest('a,button'));
+  if (!ds.length || !window.HTMLDialogElement) return;
+  const en = document.documentElement.lang === 'en', T = en ? ['View larger', 'Close', 'Previous image', 'Next image', 'Image viewer'] : ['Xem ảnh lớn', 'Đóng', 'Ảnh trước', 'Ảnh sau', 'Xem ảnh dự án'];
+  const ve = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+  const goc = i => i.getAttribute('src');
+  let h, anh, chu, k = 0;
+  const xem = (n, huong = 0) => {
+    k = (n + ds.length) % ds.length;
+    const i = ds[k], cu = anh; anh = new Image(); anh.alt = i.alt; anh.style.setProperty('--tu', huong * 28 + 'px'); anh.src = goc(i); cu.replaceWith(anh);
+    const c = i.closest('figure') && i.closest('figure').querySelector('figcaption');
+    chu.textContent = (c ? c.textContent.trim() + ' · ' : '') + (k + 1) + '/' + ds.length;
+    if (ds.length > 1) new Image().src = goc(ds[(k + 1) % ds.length]);
+  };
+  const dung = () => {
+    h = document.createElement('dialog'); h.className = 'xa'; h.setAttribute('aria-label', T[4]);
+    h.innerHTML = `<button type="button" class="xa-dong" aria-label="${T[1]}">${ve('M6 6l12 12M18 6L6 18')}</button><div class="xa-anh"><img alt=""></div><div class="xa-duoi"><p aria-live="polite"></p><div class="xa-nut"${ds.length < 2 ? ' hidden' : ''}><button type="button" aria-label="${T[2]}">${ve('M15 5l-7 7 7 7')}</button><button type="button" aria-label="${T[3]}">${ve('M9 5l7 7-7 7')}</button></div></div>`;
+    document.body.append(h); anh = h.querySelector('img'); chu = h.querySelector('p');
+    const [truoc, sau] = h.querySelectorAll('.xa-nut button'), khung = h.querySelector('.xa-anh');
+    h.querySelector('.xa-dong').onclick = () => h.close(); truoc.onclick = () => xem(k - 1, -1); sau.onclick = () => xem(k + 1, 1);
+    khung.addEventListener('click', e => { if (e.target === khung) h.close(); });
+    h.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') xem(k - 1, -1); if (e.key === 'ArrowRight') xem(k + 1, 1); });
+    let x = null; khung.addEventListener('pointerdown', e => { x = e.isPrimary && e.pointerType !== 'mouse' ? e.clientX : null; });
+    khung.addEventListener('pointerup', e => { if (x === null) return; const d = e.clientX - x; x = null; if (Math.abs(d) > 45) xem(k + (d < 0 ? 1 : -1), d < 0 ? 1 : -1); });
+    h.addEventListener('close', () => { document.documentElement.style.overflow = ''; ds[k].focus({ preventScroll: true }); ds[k].scrollIntoView({ block: 'nearest' }); });
+  };
+  // Ảnh lớn dần từ đúng chỗ đang nằm trên trang, để mắt không mất dấu
+  const lon = async n => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !anh.animate) return;
+    const moi = anh, a = ds[n].getBoundingClientRect(); moi.style.animation = 'none';
+    try { await moi.decode(); } catch { return; }
+    const b = moi.getBoundingClientRect(); if (!b.width || moi !== anh || !h.open) return;
+    const ti = Math.max(a.width / b.width, a.height / b.height);
+    moi.animate([{ transform: `translate(${a.left + a.width / 2 - b.left - b.width / 2}px,${a.top + a.height / 2 - b.top - b.height / 2}px) scale(${ti})` }, { transform: 'none' }], { duration: 400, easing: 'cubic-bezier(.22,1,.36,1)' });
+  };
+  const mo = n => { if (!h) dung(); xem(n); document.documentElement.style.overflow = 'hidden'; h.showModal(); lon(n); };
+  ds.forEach((i, n) => {
+    i.dataset.phong = ''; i.tabIndex = 0; i.setAttribute('role', 'button'); i.setAttribute('aria-label', T[0] + ': ' + i.alt);
+    i.addEventListener('click', () => mo(n)); i.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); mo(n); } });
+  });
+})();
+
+/* Số liệu (100+ dự án, 50+ khách hàng...) hiện lên một lần khi cuộn tới */
+(() => {
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    io.unobserve(e.target); e.target.classList.remove('so-cho'); e.target.classList.add('so-hien');
+  }), { rootMargin: '0px 0px -6% 0px' });
+  document.querySelectorAll('.kh-so,.ve-so,.hs-stats').forEach(g => [...g.querySelectorAll('dd,b')].forEach((s, i) => {
+    if (s.getBoundingClientRect().top < innerHeight) return; // đang thấy rồi thì để yên
+    s.style.setProperty('--i', i); s.classList.add('so-cho'); io.observe(s);
+  }));
+})();
+
+/* Phạm vi dịch vụ: chọn hạng mục nào thì hiện việc đã làm của hạng mục đó */
+document.querySelectorAll('.pv').forEach(u => {
+  const li = [...u.children], hep = matchMedia('(max-width:820px)');
+  const chon = (l, dong) => li.forEach(x => {
+    const bat = x === l && !(dong && x.classList.contains('on'));
+    x.classList.toggle('on', bat); x.firstElementChild.setAttribute('aria-expanded', bat);
+  });
+  li.forEach(l => {
+    const b = l.firstElementChild;
+    b.addEventListener('click', () => chon(l, hep.matches));
+    b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && !hep.matches) chon(l); });
+  });
+});
+
+/* So sánh hai ảnh: mặt trời là tay kéo. Bàn phím dùng phím mũi tên. */
+document.querySelectorAll('[data-so-sanh]').forEach(function(o){
+  var r=o.querySelector('input'),chay=0;
+  function dat(v){o.style.setProperty('--p',v);o.dataset.gan=v<14?'t':v>86?'s':'';r.setAttribute('aria-valuetext',Math.round(100-v)+'% thành phẩm')}
+  function dung(){cancelAnimationFrame(chay);chay=0}
+  r.addEventListener('input',function(){dung();dat(+r.value)});
+  r.addEventListener('pointerdown',dung);r.addEventListener('keydown',dung);
+  dat(50);
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver' in window))return;
+  /* Lần đầu hiện ra: mặt trời đi từ phải vào giữa một lần để gợi ý kéo được. */
+  dat(92);r.value=92;
+  var io=new IntersectionObserver(function(e){if(!e[0].isIntersecting)return;io.disconnect();
+    if(+r.value!==92)return;var t0=0;
+    chay=requestAnimationFrame(function b(t){t0=t0||t;var u=Math.min(1,Math.max(0,(t-t0-250)/1100)),v=92-42*(1-Math.pow(1-u,4));
+      dat(v);r.value=v;if(u<1)chay=requestAnimationFrame(b)})},{threshold:.5});
+  io.observe(o);
+});
