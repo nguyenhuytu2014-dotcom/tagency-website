@@ -2273,6 +2273,7 @@ section.dark::before{background:repeating-radial-gradient(circle at 88% 0%,trans
 .page-hero:not(.art-hero):not(.case-hero)>.ph-shade{background:linear-gradient(180deg,rgba(5,36,9,.55),transparent 34%)}
 .page-hero:not(.art-hero):not(.case-hero) :is(h1,.lead){max-width:min(100%,12.5em)}
 .page-hero:not(.art-hero):not(.case-hero) .lead{max-width:34em}
+.page-hero.art-hero{padding-bottom:150px}
 .art-hero .ph-bg.blur{opacity:.3}
 .art-hero .ph-shade{background:linear-gradient(180deg,rgba(8,48,9,.4),rgba(6,42,8,.86))}
 
@@ -2334,3 +2335,43 @@ section.consult.dark::before{background:repeating-radial-gradient(circle at 76% 
 }
 @media (max-width:1024px){.sd-in>*{min-width:0}.sd-in .sd-media{width:100%;min-height:0}}
 @media (max-width:760px){.sd-copy .btn{max-width:100%;white-space:normal;text-align:left}}
+/* trang Dự án: mọi hàng đều kín, không còn ô lẻ cuối hàng */
+.pr-title h2{text-transform:none}
+.pr-client,.cc-tag,.bc-body>small{letter-spacing:0!important;text-transform:none!important;font-size:14px!important}
+.ab-di{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+@media (min-width:1025px){
+  .pr-tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .pr-tile{display:grid;grid-template-columns:148px 1fr;grid-template-rows:1fr auto auto 1fr;column-gap:18px;padding:10px;align-items:center}
+  .pr-tile-img{grid-row:1/5;margin:0;aspect-ratio:3/2}
+  .pr-tile b{grid-row:2;font-size:17px}.pr-tile small{grid-row:3;font-size:14.5px}
+  .pr-grid:has(>:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pr-grid:has(>:nth-child(2):last-child) .pr-img{aspect-ratio:16/9}
+  .pr-grid:has(>:nth-child(3):last-child),.pr-grid:has(>:nth-child(6):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
+  .pr-grid:has(>:nth-child(5):last-child)>:first-child{grid-column:span 2;grid-row:span 2}
+  .pr-grid:has(>:nth-child(5):last-child)>:first-child .pr-img{aspect-ratio:auto;flex:1;min-height:0;position:relative}
+  .pr-grid:has(>:nth-child(5):last-child)>:first-child img{position:absolute;inset:0}
+  .pr-grid:has(>:nth-child(5):last-child)>:first-child .pr-body{flex:none}
+  .pr-grid:has(>:nth-child(5):last-child)>:first-child b{font-size:21px}
+  #theo-du-an .case-grid.two{grid-template-columns:repeat(6,minmax(0,1fr));gap:48px 24px}
+  #theo-du-an .case-card{grid-column:span 2}
+  #theo-du-an .case-card:nth-child(-n+2){grid-column:span 3}
+  #theo-du-an .case-card:nth-child(n+3) h3{font-size:20px}
+  #theo-du-an .case-card:nth-child(n+3) .cc-body p{font-size:15.5px}
+}
+@media (max-width:360px){#main .btn{max-width:100%;white-space:normal}}
+
+/* luật xuống dòng: tiêu đề chia đều các dòng, đoạn văn không để chữ rơi lẻ; từ ghép xem cuối app.js */
+h4,figcaption{text-wrap:balance}
+main p,main li{text-wrap:pretty}
+/* Dự án: mười dòng sản phẩm, chú thích ảnh */
+@media(min-width:1024px){.pr-tiles{grid-template-columns:repeat(5,minmax(0,1fr))}.pr-tile{display:flex;align-items:stretch;padding:12px 12px 16px}.pr-tile b{margin-top:8px}.pr-bar .filters{gap:0 clamp(12px,1.5vw,22px)}.pr-bar .pchip{padding-inline:0;font-size:14px}}
+.pr-them{margin-top:28px}
+.case-gallery.co-chu figure{background:none;border-radius:0;overflow:visible;margin-bottom:28px}
+.case-gallery.co-chu img{border-radius:var(--r);background:var(--tint)}
+.case-gallery figcaption{margin-top:10px;font-size:15px;line-height:1.5;color:#4b584e}
+.page-hero h1 br{display:inline}@media(min-width:1024px){.page-hero h1:has(br){max-width:20em}}
+
+/* chạy mượt: chuyển động lặp nghỉ khi ra khỏi màn hình, chuyển trang mờ nhẹ */
+.nghi,.nghi::before,.nghi::after{animation-play-state:paused!important}
+.mbar{-webkit-backdrop-filter:none;backdrop-filter:none}
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.2s}}
