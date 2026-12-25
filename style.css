@@ -2328,3 +2328,5 @@ section.consult.dark::before{background:repeating-radial-gradient(circle at 76% 
   .case-hero.page-hero{padding-top:calc(clamp(250px,44vw,420px) + 10px)}
   .ab-hero .ab-shade{background:linear-gradient(0deg,rgba(6,42,8,.96) 45%,rgba(6,42,8,.62))}
 }
+@media (max-width:1024px){.sd-in>*{min-width:0}.sd-in .sd-media{width:100%;min-height:0}}
+@media (max-width:760px){.sd-copy .btn{max-width:100%;white-space:normal;text-align:left}}
