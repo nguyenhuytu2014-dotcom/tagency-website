@@ -2269,6 +2269,7 @@ section.dark::before{background:repeating-radial-gradient(circle at 88% 0%,trans
 .page-hero:not(.art-hero):not(.case-hero)>.ph-shade{background:linear-gradient(180deg,rgba(5,36,9,.55),transparent 34%)}
 .page-hero:not(.art-hero):not(.case-hero) :is(h1,.lead){max-width:min(100%,12.5em)}
 .page-hero:not(.art-hero):not(.case-hero) .lead{max-width:34em}
+.page-hero.art-hero{padding-bottom:150px}
 .art-hero .ph-bg.blur{opacity:.3}
 .art-hero .ph-shade{background:linear-gradient(180deg,rgba(8,48,9,.4),rgba(6,42,8,.86))}
 
