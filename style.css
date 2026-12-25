@@ -2374,3 +2374,35 @@ main p,main li{text-wrap:pretty}
 .nghi,.nghi::before,.nghi::after{animation-play-state:paused!important}
 .mbar{-webkit-backdrop-filter:none;backdrop-filter:none}
 @media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.2s}}
+
+/* Nhịp chung cho thao tác (25/12/2026): phản hồi nhỏ .15s, bảng và tab .25s, mảng lớn .4s */
+:root{--n1:.15s;--n2:.25s;--n3:.4s;--e2:cubic-bezier(.22,1,.36,1)}
+@media (min-width:1025px){
+  .svm-tabs{position:relative}
+  .svm-tabs.truot::before{content:"";position:absolute;left:0;right:22px;top:0;height:var(--h);transform:translateY(var(--y));border-radius:12px;background:var(--tint);transition:transform var(--n2) var(--e2),height var(--n2) var(--e2)}
+  .svm-tabs.truot .svm-tab.on{background:none}
+}
+/* biểu mẫu: báo lỗi lắc nhẹ, gửi xong vẽ dấu tích */
+.f-err:not([hidden]){animation:f-lac var(--n3) var(--e2)}
+@keyframes f-lac{20%{transform:translateX(-6px)}45%{transform:translateX(5px)}70%{transform:translateX(-3px)}}
+.f-ok:not([hidden])::before{content:"";display:inline-block;width:20px;height:20px;margin-right:9px;vertical-align:-4px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 10.5l4.6 4.7L17 5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 10.5l4.6 4.7L17 5'/%3E%3C/svg%3E") center/contain no-repeat;animation:f-ve .5s var(--e2) both}
+@keyframes f-ve{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+/* xem ảnh dự án phóng to tại chỗ */
+.case-gallery [data-phong]{cursor:zoom-in}
+.case-gallery [data-phong]:focus-visible{outline:3px solid var(--green);outline-offset:4px}
+.xa{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#030d04;color:#fff;overflow:hidden}
+.xa[open]{display:grid;grid-template-rows:1fr auto;animation:xa-mo var(--n2) var(--e2)}
+.xa::backdrop{background:#030d04}
+@keyframes xa-mo{from{opacity:0;transform:scale(.97)}}
+.xa-anh{display:grid;place-items:center;min-height:0;padding:72px clamp(12px,6vw,96px) 16px;touch-action:pan-y pinch-zoom}
+.xa-anh img{max-width:100%;max-height:100%;min-height:0;width:auto;height:auto;object-fit:contain;border-radius:6px;animation:xa-anh var(--n2) var(--e2)}
+@keyframes xa-anh{from{opacity:0;transform:translateX(var(--tu,0))}}
+.xa-duoi{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px clamp(16px,6vw,96px) calc(18px + env(safe-area-inset-bottom))}
+.xa p{margin:0;font-size:15px;line-height:1.45;color:rgba(255,255,255,.85)}
+.xa button{display:grid;place-items:center;width:48px;height:48px;border:0;border-radius:12px;background:rgba(255,255,255,.12);color:#fff;cursor:pointer;transition:background var(--n1)}
+.xa button:hover{background:var(--sun);color:var(--ink)}
+.xa button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.xa svg{width:22px;height:22px}
+.xa-dong{position:absolute;top:14px;right:clamp(12px,2vw,28px);z-index:1}
+.xa-nut{display:flex;gap:10px;flex:none}
+@media (prefers-reduced-motion:reduce){.xa[open],.xa-anh img,.f-err:not([hidden]),.f-ok:not([hidden])::before{animation:none}.svm-tabs.truot::before{transition:none}}
