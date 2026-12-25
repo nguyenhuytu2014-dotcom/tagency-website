@@ -1,3 +1,11 @@
+// Phim đặt ngay trên web: màn hình nhỏ hoặc mạng tiết kiệm thì dùng bản 720p
+function tgVideo(goc, ten) {
+  const c = navigator.connection || {}, nho = innerWidth < 900 || c.saveData || /2g|3g/.test(c.effectiveType || '');
+  const v = document.createElement('video');
+  v.controls = v.playsInline = v.autoplay = true; v.setAttribute('aria-label', ten); v.src = goc + (nho ? '-720' : '-1080') + '.mp4';
+  const p = v.play(); if (p) p.catch(() => {});
+  return v;
+}
 /* TAGENCY website v3 */
 /* Nguồn lead (14/12/2026, chặng 78): ghi UTM + trang đích đầu tiên + referrer vào máy người xem (first-touch,
    có UTM mới thì cập nhật), gắn kèm mọi lead để tách nguồn theo kênh và trang. Không cookie, không IP. */
@@ -132,7 +140,21 @@ window.TG_EN = document.documentElement.lang === 'en';
 
   // showreel
   const rb = $('.reel-play'), rv = $('#reel-video');
+  // Máy tính: đoạn ngắn không tiếng chạy nền khi khung showreel vào màn hình
+  if (rv && rv.dataset.xem && innerWidth > 900 && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches && !(navigator.connection || {}).saveData) {
+    let n; new IntersectionObserver(e => {
+      if (rb.classList.contains('gone')) { if (n) n.remove(); return; }
+      if (!e[0].isIntersecting) { if (n) n.pause(); return; }
+      if (!n) { n = document.createElement('video'); n.className = 'reel-nen'; n.muted = n.loop = n.playsInline = true; n.setAttribute('aria-hidden', 'true'); n.tabIndex = -1; n.src = rv.dataset.xem; n.addEventListener('playing', () => n.classList.add('chay'), { once: true }); rv.before(n); }
+      n.play().catch(() => {});
+    }, { threshold: .25 }).observe(rb.parentElement);
+  }
   if (rb && rv) rb.addEventListener('click', () => {
+    if (rv.dataset.mp4) {
+      const v = tgVideo(rv.dataset.mp4, 'Showreel TAGENCY 2026'); rb.classList.add('gone'); rb.parentElement.classList.add('playing');
+      const n = rb.parentElement.querySelector('.reel-nen'); if (n) n.remove();
+      rv.append(v); rv.classList.add('on'); $$('.reel-poster').forEach(ps => ps.classList.add('gone')); v.focus(); return;
+    }
     const id = (rv.dataset.src || '').match(/embed\/([\w-]{11})/), watch = id ? 'https://www.youtube.com/watch?v=' + id[1] : '';
     // Lỗi 153: YouTube cần biết trang nhúng (Referer). Trang chạy trong khung xem trước hoặc file cục bộ thì mở thẳng YouTube.
     let framed = false; try { framed = window.self !== window.top; } catch (e) { framed = true; }
@@ -703,6 +725,10 @@ document.querySelectorAll('[data-cl-all]').forEach(b => b.addEventListener('clic
     g.hidden = !g.hidden; b.textContent = g.hidden ? 'Xem thêm ' + g.children.length + ' ' + (b.dataset.word || 'phim') : 'Thu gọn';
   }));
   const p = document.querySelector('.fm-player'); if (!p) return;
+  if (p.dataset.mp4) {
+    p.querySelector('.fm-play').addEventListener('click', e => { const v = tgVideo(p.dataset.mp4, p.querySelector('img').alt); p.append(v); e.currentTarget.remove(); v.focus(); });
+    return;
+  }
   // luôn phát ngay trên trang; kèm link dự phòng nếu trình duyệt chặn trình phát nhúng
   if (!p.nextElementSibling || !p.nextElementSibling.classList.contains('fm-alt')) {
     const alt = document.createElement('p'); alt.className = 'fm-alt';
@@ -973,3 +999,19 @@ document.querySelectorAll('[data-so-sanh]').forEach(function(o){
       dat(v);r.value=v;if(u<1)chay=requestAnimationFrame(b)})},{threshold:.5});
   io.observe(o);
 });
+
+/* Trang dự án dựng riêng: thẻ nghiêng và vật thể lệch nhẹ theo con trỏ */
+(() => {
+  const g = document.querySelector('[data-nghieng],[data-chuot]');
+  if (!g || !matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches) return;
+  const khung = g.closest('.dm-mo'); let cho = 0, x = 0, y = 0;
+  khung.addEventListener('pointermove', e => {
+    const r = khung.getBoundingClientRect(); x = (e.clientX - r.left) / r.width - .5; y = (e.clientY - r.top) / r.height - .5;
+    if (cho) return;
+    cho = requestAnimationFrame(() => {
+      cho = 0;
+      if (g.hasAttribute('data-nghieng')) { g.style.setProperty('--ry', x * 34 + 'deg'); g.style.setProperty('--rx', -y * 24 + 'deg'); }
+      else { g.style.setProperty('--mx', x.toFixed(3)); g.style.setProperty('--my', y.toFixed(3)); }
+    });
+  });
+})();
