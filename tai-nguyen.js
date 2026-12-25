@@ -12,6 +12,27 @@
   q.addEventListener('input', loc); chips.forEach(c => c.addEventListener('click', loc));
   addEventListener('scroll', () => bar.classList.toggle('dinh', scrollY > topOf() + 1), { passive: true });
 
+  /* dải sổ gấp: kéo bằng chuột, vuốt, phím mũi tên hoặc hai nút */
+  const gd = $('.gd-c'), nutGd = $$('.gd-b button');
+  if (gd) {
+    const muc = () => { nutGd[0].disabled = gd.scrollLeft < 8; nutGd[1].disabled = gd.scrollLeft > gd.scrollWidth - gd.clientWidth - 8; };
+    nutGd.forEach((b, i) => b.addEventListener('click', () => {
+      const ks = $$('.gd-k p').map(p => p.parentNode.offsetLeft + p.offsetLeft - $('.gd-k p').offsetLeft), x = gd.scrollLeft;
+      const t = i ? ks.find(k => k > x + 24) : ks.reverse().find(k => k < x - 24);
+      gd.scrollTo({ left: t === undefined ? (i ? gd.scrollWidth : 0) : t, behavior: still ? 'instant' : 'smooth' });
+    }));
+    gd.addEventListener('scroll', muc, { passive: true }); addEventListener('load', muc);
+    let x0 = null, s0 = 0, keo = false;
+    gd.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button) return; x0 = e.clientX; s0 = gd.scrollLeft; keo = false; });
+    addEventListener('pointermove', e => { if (x0 === null) return; if (!keo && Math.abs(e.clientX - x0) > 6) { keo = true; gd.classList.add('keo'); } if (keo) gd.scrollLeft = s0 - (e.clientX - x0); });
+    addEventListener('pointerup', () => { x0 = null; gd.classList.remove('keo'); setTimeout(() => { keo = false; }); });
+    gd.addEventListener('dragstart', e => e.preventDefault());
+    gd.addEventListener('click', e => {
+      const a = e.target.closest('[data-mo]'); if (!a) return; if (keo) { e.preventDefault(); return; }
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); open($(`.rs-card[data-s="${a.dataset.mo}"]`));
+    });
+  }
+
   /* một dòng kịch bản, một khung hình */
   const rows = $('.ts-r'), shots = $$('.ts-f img');
   pick($$('button', rows), (b, i) => { rows.style.setProperty('--i', i); shots.forEach((m, k) => { m.classList.toggle('on', k === i); k === i ? m.removeAttribute('aria-hidden') : m.setAttribute('aria-hidden', 'true'); }); });
@@ -58,11 +79,12 @@
   let card = null;
   const shut = () => box.close();
   const open = c => {
-    card = c; const ten = $('h3', c).textContent, id = c.dataset.socId.slice(11), link = $('h3 + p .tl-a', c);
+    card = c; const ten = $('h3', c).textContent, id = c.dataset.s, link = $('h3 + p .tl-a', c);
     $('#xt-h', box).textContent = ten; $('.xt-m', box).textContent = $('h3 + p', c).textContent.replace(link ? link.textContent : '', '').trim(); $('.mt', box).textContent = $('.mt', c).textContent;
     $('.xt-p', box).innerHTML = Array.from({ length: +c.dataset.trang }, (_, i) => `<img src="${T + id}-${i + 1}.webp" alt="${ten}, trang ${i + 1}">`).join('');
     const d = $('.xt-d', box); d.textContent = '';
     $$('.rs-dl a[download]', c).forEach((a, i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn ' + (i ? 'line' : 'sun'); b.innerHTML = a.innerHTML.replace(/<\/?span>/g, ''); b.addEventListener('click', () => { shut(); a.click(); }); d.append(b); });
+    const tr = $('.rs-dl a[href^="/tai-nguyen/"]', c); if (tr) { const a = tr.cloneNode(true); a.className = 'btn sun'; a.textContent = 'Mở trang tải file'; d.append(a); }
     const soc = $('.soc', c); if (soc) $('.xt-i', box).append(soc);
     box.showModal(); $('.xt-p', box).scrollTop = 0; document.documentElement.style.overflow = 'hidden';
   };

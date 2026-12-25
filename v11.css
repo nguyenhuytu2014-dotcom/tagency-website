@@ -1,0 +1,135 @@
+/* Khung chung cho các trang theo Bộ não tư duy thiết kế (V11): màu, chữ, đầu trang, thanh tìm, cửa sổ xem trước, cổng tải, đặt lịch, chân trang.
+   Dùng cho /tai-nguyen (tai-nguyen.css) và /goc-sang-tao (kho-v11.css). Mọi luật nằm trong .v11 để không ảnh hưởng trang khác. */
+.v11{--g:24px;--giay:#f6f4ea;--rung:#0c4205;--la:#2f8f2b;--troi:#ffd91a;--muc:#142313;--phu:#4e5b49;--ke:#d9d8c6;--nhat:#e9efd8;
+  --sun:#ffd91a;--deep:#0c4205;--green:#2f8f2b;background:var(--giay);color:var(--muc)}
+.v11 main h1,.v11 main h2,.v11 main h3{text-transform:none;background:none;-webkit-text-fill-color:currentColor;padding-top:0}
+.v11 main h2{font-size:clamp(30px,3.7vw,52px);line-height:1.12;letter-spacing:-.035em;font-weight:600;color:var(--rung);text-wrap:balance}
+.v11 main h3{font-size:20px;line-height:1.32;letter-spacing:-.015em;font-weight:600;color:var(--rung);margin:0}
+.v11 main p{text-wrap:pretty}
+.kd{white-space:nowrap}
+.sg{display:inline-block}
+.v11 .btn{border-radius:8px}
+.v11 .btn.sun{box-shadow:none}
+.v11 .btn.line{background:transparent;border-color:currentColor;color:var(--rung)}
+.v11 .btn.line:hover{background:var(--rung);border-color:var(--rung);color:#fff}
+.v11 .btn.line:hover small{color:#fff}
+.tl-a{font:inherit;font-weight:600;color:var(--rung);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.tl-a:hover{color:var(--la)}
+.v11 :focus-visible{outline-color:var(--la)}
+.v11 .rung :focus-visible,.v11 .dark :focus-visible{outline-color:var(--troi)}
+.hd2{display:grid;grid-template-columns:7fr 5fr;gap:20px 64px;align-items:end;margin-bottom:48px}
+.hd2 p{font-size:18px;line-height:1.6;color:var(--phu);max-width:44ch}
+
+/* đầu trang nằm trên giấy */
+.v11 .site-header:not(.scrolled):not(.menu-open){color:var(--muc)}
+.v11 .site-header::before{opacity:0}
+/* khi cuộn, đầu trang và thanh tìm là một dải giấy liền nhau */
+.v11 .site-header.scrolled:not(.menu-open):not(:has(.has-mega:hover,.has-mega.open,.has-mega:focus-within)){background:var(--giay)}
+.v11:has(.tf.dinh) .site-header.scrolled{box-shadow:none}
+.v11 .site-header .lg-w{opacity:0}.v11 .site-header .lg-t{opacity:1}
+.v11 .site-header .hd-cta{background:var(--rung);border-color:var(--rung);color:#fff}
+.v11 .site-header .lang-sw,.v11 .site-header .burger{color:var(--rung);border-color:var(--rung);background:transparent}
+
+.v11 .crumbs,.v11 .crumbs a{color:var(--phu)}.v11 .crumbs span{color:var(--rung)}
+
+/* tìm và lọc: luôn trong tầm tay */
+.tf{position:sticky;top:var(--hd);z-index:20;padding:14px 0;background:var(--giay)}
+.tf::after{content:"";position:absolute;inset:auto 0 0;height:1px;background:var(--ke);opacity:0;transition:opacity .2s}
+.tf.dinh::after{opacity:1}
+.tf .wrap{display:flex;align-items:center;gap:12px 24px}
+.tf-q{flex:0 1 330px;position:relative}
+.tf-q::before{content:"";position:absolute;left:16px;top:50%;width:18px;height:18px;margin-top:-9px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230c4205' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M21 21l-4.5-4.5'/%3E%3C/svg%3E")}
+.tf-q input{width:100%;height:48px;padding:0 14px 0 44px;font:inherit;font-size:16px;color:var(--muc);background:#fff;border:1px solid #b9bda5;border-radius:8px}
+.tf-q input::placeholder{color:#5f6b59}
+.tf-q input:focus{outline:3px solid var(--troi);outline-offset:0;border-color:var(--rung)}
+.tf .filters{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-right:calc(-1*var(--g));padding:3px var(--g) 3px 3px}
+.tf .pchip{padding:10px 14px;border-radius:8px;font-size:16px;font-weight:500;color:var(--phu)}
+.tf .pchip::after{display:none}
+.tf .pchip sup{font-size:13px;vertical-align:baseline;top:0;margin-left:3px;font-weight:500}
+.tf .pchip:hover{color:var(--rung);background:var(--nhat)}
+.tf .pchip.active{background:var(--rung);color:#fff}
+
+/* rừng: nền trầm có họa tiết chìm từ dải cong và mặt trời của logo */
+.rung{position:relative;isolation:isolate;overflow:hidden;background:var(--rung);color:#eef3e4}
+.rung::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(90deg,rgba(12,66,5,.94),rgba(12,66,5,.72) 55%,rgba(12,66,5,.42)),url(/assets/kho/vach-rung.webp) 100% 0/max(100%,1500px) auto no-repeat}
+@media (max-width:900px){.rung::before{background:linear-gradient(rgba(12,66,5,.7),rgba(12,66,5,.7)),url(/assets/kho/vach-rung.webp) 100% 0/1300px auto no-repeat}}
+.v11 main .rung h2,.v11 main .rung h3{color:#fff}
+.v11 .rung .hd2 p,.v11 .rung .rs-body p{color:#cfdcc2}
+.v11 .rung .tl-a{color:#fff}.v11 .rung .tl-a:hover{color:var(--troi)}
+.v11 .rung .btn.line{color:#fff}.v11 .rung .btn.line:hover{background:#fff;border-color:#fff;color:var(--rung)}.v11 .rung .btn.line:hover small{color:var(--rung)}
+
+/* nút tải: mũi tên xuống thay chữ Tải, người dùng trình đọc màn hình vẫn nghe đủ */
+.ds a[download] span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.v11 .ds a[download]{position:relative;gap:7px}
+.v11 .ds a[download]::before{content:"";width:16px;height:16px;background:currentColor;-webkit-mask:var(--tai) center/contain no-repeat;mask:var(--tai) center/contain no-repeat;
+  --tai:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v12M7 11l5 5 5-5M5 20h14'/%3E%3C/svg%3E")}
+
+/* xem trước trang thật của file */
+.xt{width:min(1120px,100% - 32px);max-height:92vh;max-height:92dvh;margin:auto;padding:0;border:0;border-radius:4px;background:var(--giay);color:var(--muc);overflow:hidden}
+.xt::backdrop{background:rgba(6,34,2,.72)}
+.xt[open]{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr)}
+.xt-p{overflow:auto;max-height:92vh;max-height:92dvh;padding:28px;background:#dfe5cd;display:grid;gap:20px;align-content:start}
+.xt-p img{width:100%;height:auto;background:#fff;box-shadow:0 14px 30px -20px rgba(20,35,19,.6)}
+.xt-i{overflow:auto;max-height:92vh;max-height:92dvh;padding:28px 28px 32px}
+.xt-x{float:right;width:44px;height:44px;margin:-8px -8px 8px 12px;font-size:26px;line-height:1;border:0;border-radius:8px;background:var(--nhat);color:var(--rung);cursor:pointer}
+.v11 .xt h2{font-size:26px;line-height:1.25;letter-spacing:-.025em;font-weight:600;color:var(--rung);margin:0}
+.xt p{margin:12px 0 0;color:var(--phu)}
+.xt .mt{font-size:14px}
+.xt-d{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}
+.v11 .xt-d .btn{padding:11px 16px;font-size:16px}
+.v11 .xt .soc{margin:0;border:0;border-top:1px solid var(--ke);border-radius:0;background:none}
+.v11 .xt .soc-bar{padding:12px 0;border:0}
+.v11 .xt .soc-share{margin:0 0 0 -14px}
+
+/* cổng để lại số điện thoại: chỉ chỉnh ô chọn và nút cho cùng cỡ với ô nhập */
+.v11 .dl-gate .btn{justify-content:center}
+.v11 .dl-gate select{width:100%;height:46px;padding:0 12px;font:inherit;font-size:15px;color:var(--muc);background:#fff;border:1px solid #b9bda5;border-radius:8px}
+
+/* đặt lịch, chân trang */
+.v11 .consult{background:var(--rung)}
+.v11 .consult::after{background:none}
+.v11 .consult .kicker{display:none}
+.v11 main .consult h2{color:#fff}
+.v11 main .consult h2 em{background:none;-webkit-text-fill-color:currentColor;color:inherit}
+.v11 main .consult-form h3{color:#fff;font-size:24px;letter-spacing:-.02em;margin-bottom:18px}
+.v11 .consult-form{background:rgba(6,34,2,.72);border-radius:8px}
+.v11 .consult .f-note{font-size:14px}
+.v11 .consult .f-note,.v11 .consult .brief input::placeholder,.v11 .consult .brief textarea::placeholder{color:rgba(255,255,255,.72)}
+.v11 .site-footer{background:#082d03;box-shadow:0 100px 0 #082d03}
+.v11 .ft-col h4,.v11 .ft-row small{text-transform:none;letter-spacing:0;font-size:15px}
+.v11 .ft-row small,.v11 .ft-col small,.v11 .fbx small{opacity:1}
+.v11 .ft-row small,.v11 .ft-col small{color:rgba(255,255,255,.72)}
+
+/* style.css chỉ thu gọn menu tới 1320px nên ở màn 1366 nút Đặt lịch bị cắt mép phải: trang này thu gọn tiếp tới 1460px */
+@media (min-width:1321px) and (max-width:1460px){
+  .v11 .hd-inner{gap:14px}.v11 .main-nav>ul{gap:0}
+  .v11 .main-nav .nav-link{padding:10px 8px;font-size:14.5px;gap:3px}.v11 .nav-link .chev{width:13px;height:13px}
+  .v11 .hd-cta{padding:10px 14px;font-size:14px;white-space:nowrap}
+}
+@media (max-width:1024px){
+  .hd2{grid-template-columns:1fr;margin-bottom:36px}
+}
+@media (max-width:680px){
+  .v11{--g:18px}
+  .tf{padding:10px 0}
+  .tf .wrap{gap:10px}
+  .tf-q{flex:0 0 48px;transition:flex-basis .25s}
+  .tf-q::before{left:15px}.tf-q input{padding:0 8px 0 42px}
+  .tf-q input:not(:focus)::placeholder{color:transparent}
+  .tf-q:has(input:not(:placeholder-shown)){flex-basis:45%}
+  .tf-q:focus-within{flex-basis:100%}
+  .tf-q:focus-within+.filters{display:none}
+  .hd2 p{font-size:16px}
+  /* tên file ở trên, trang giấy ở giữa, nút tải luôn nằm sát mép dưới */
+  .xt[open]{display:flex;flex-direction:column;overflow:auto;width:100%;max-width:none;height:100vh;height:100dvh;max-height:none;border-radius:0}
+  .xt-i{display:contents}
+  .v11 .xt h2{padding:20px 72px 16px var(--g);font-size:22px}
+  .xt-p{order:1;flex:none;max-height:none;overflow:visible;padding:var(--g)}
+  .xt .xt-m{order:2;margin:20px var(--g) 0}
+  .xt .mt{order:2;margin:8px var(--g) 18px}
+  .xt-d{order:3;position:sticky;bottom:0;z-index:1;margin:0;padding:12px var(--g);background:var(--giay);border-top:1px solid var(--ke)}
+  .v11 .xt .soc{order:4;margin:0 var(--g)}
+  .xt-x{position:fixed;right:12px;top:12px;z-index:2;margin:0;background:var(--rung);color:#fff}
+}
+@media (prefers-reduced-motion:reduce){.tf-q{transition:none}}
