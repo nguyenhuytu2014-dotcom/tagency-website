@@ -2369,3 +2369,8 @@ main p,main li{text-wrap:pretty}
 .case-gallery.co-chu img{border-radius:var(--r);background:var(--tint)}
 .case-gallery figcaption{margin-top:10px;font-size:15px;line-height:1.5;color:#4b584e}
 .page-hero h1 br{display:inline}@media(min-width:1024px){.page-hero h1:has(br){max-width:20em}}
+
+/* chạy mượt: chuyển động lặp nghỉ khi ra khỏi màn hình, chuyển trang mờ nhẹ */
+.nghi,.nghi::before,.nghi::after{animation-play-state:paused!important}
+.mbar{-webkit-backdrop-filter:none;backdrop-filter:none}
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.2s}}
