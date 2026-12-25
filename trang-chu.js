@@ -21,15 +21,11 @@
   const goi = () => { if (!cho) cho = requestAnimationFrame(chay); };
   addEventListener('scroll', goi, { passive: true }); addEventListener('resize', goi);
 
-  // mặt trời ở chân tường logo: càng lên cao, logo càng sáng, gần sáng trước
-  const moc = $('[data-moc]'), logos = $$('[data-logo] li');
+  // mặt trời nhô lên ở chân phần khách hàng
+  const moc = $('[data-moc]');
   if (moc) nhip.push(() => {
     const r = moc.getBoundingClientRect(); if (r.top > innerHeight * 1.6 || r.bottom < -900) return;
-    const p = still ? 1 : kep((innerHeight * 1.25 - r.top) / (innerHeight * .95));
-    moc.style.setProperty('--len', 62 - p * 56 + '%');
-    const cx = innerWidth / 2, cy = r.top + 60, reach = 180 + p * 900;
-    const pos = logos.map(l => l.getBoundingClientRect());
-    logos.forEach((l, i) => { const b = pos[i], d = Math.hypot(b.left + b.width / 2 - cx, (b.top + b.height / 2 - cy) * 1.1); l.style.setProperty('--s', (.3 + .7 * kep(1.5 - d / reach)).toFixed(3)); });
+    moc.style.setProperty('--len', 62 - (still ? 1 : kep((innerHeight * 1.25 - r.top) / (innerHeight * .95))) * 56 + '%');
   });
 
   // mặt trời mọc sau khung đặt lịch
@@ -71,55 +67,44 @@
     ve(); new ResizeObserver(() => { ve(); dat(); }).observe(qt); nhip.push(dat);
   }
 
-  // ---- bình phong: các tấm gấp khúc, tấm ở giữa mở phẳng và đủ sáng
-  const bp = $('[data-binh-phong]');
-  if (bp && !still) {
-    const ul = $('ul', bp), li = $$('li', ul), N = li.length, tin = $('.bp-tin'), san = document.createElement('div');
-    bp.classList.add('gap'); san.className = 'bp-san'; li.forEach(l => { l.style.width = ''; san.append(l); }); 
-    // giữ đúng cấu trúc danh sách cho trình đọc màn hình
-    san.setAttribute('role', 'list'); li.forEach(l => l.setAttribute('role', 'listitem')); ul.setAttribute('role', 'presentation'); ul.append(san);
-    let w, buocPx, vw, nay = -1;
-    const do_ = () => { vw = bp.clientWidth; san.style.width = vw + 'px'; w = li.map(l => l.offsetWidth); buocPx = Math.min(vw * .62, 560); ul.style.width = vw + buocPx * (N - 1) + 'px'; };
+  // ---- hai hàng logo: nút dừng cho người không muốn thấy chuyển động
+  const dung = $('[data-dung]');
+  if (dung) dung.addEventListener('click', () => {
+    const d = $('[data-truot]').classList.toggle('dung'); dung.setAttribute('aria-pressed', d); dung.textContent = d ? 'Cho chạy tiếp' : 'Dừng trượt';
+  });
+
+  // ---- dự án tiêu biểu: trang sau phủ lên trang trước. --k: phần của trang đang xem, --phu: đã bị trang sau che bao nhiêu
+  const chong = $('[data-chong]');
+  if (chong && !still && innerHeight >= 560) {
+    chong.classList.add('chay');
+    const ray = $$('.tb-ray', chong), tb = ray.map(r => $('.tb', r)), muc = $$('.tb-muc a', chong), so = $('.cs-70', chong);
+    const kt = tb.map(() => ({ k: 0, p: 0, a: -1, b: -1 })); let H, hd, tops, raf = 0;
+    const do_ = () => { const c = tb[0].offsetHeight; hd = parseFloat(getComputedStyle(tb[0]).top); H = c; tops = ray.map(r => r.offsetTop); };
     const ve = () => {
-      const c = bp.scrollLeft / buocPx, i0 = kep(Math.floor(c), 0, N - 1), f = c - i0;
-      // độ sâu mép tấm: mép chẵn sát trước, mép lẻ lùi sau; càng xa giữa càng gấp
-      const sau = e => { const d = Math.abs(e - .5 - c), m = kep((d - .35) / 1.15); return (e % 2 ? -1 : 0) * m * m * (3 - 2 * m) * Math.min(330, vw * .3); };
-      const rong = i => { const a = sau(i), b = sau(i + 1), z = b - a; return { a, z, x: Math.sqrt(Math.max(1, w[i] * w[i] - z * z)) }; };
-      const g = li.map((_, i) => rong(i));
-      // tâm tấm thứ c nằm giữa màn hình, các tấm khác nối mép nhau sang hai bên
-      const giua = i => g[i].x / 2; let x = -giua(i0) - f * (giua(i0) + (g[i0 + 1] ? giua(i0 + 1) : giua(i0)));
-      const X = []; X[i0] = x; for (let i = i0 + 1; i < N; i++) X[i] = X[i - 1] + g[i - 1].x; for (let i = i0 - 1; i >= 0; i--) X[i] = X[i + 1] - g[i].x;
-      li.forEach((l, i) => {
-        const an = X[i] > vw * 1.1 || X[i] + g[i].x < -vw * 1.1; l.style.visibility = an ? 'hidden' : ''; if (an) return;
-        const goc = -Math.atan2(g[i].z, g[i].x), d = Math.abs(i - c);
-        l.style.transform = `translate3d(${X[i].toFixed(1)}px,0,${g[i].a.toFixed(1)}px) rotateY(${goc.toFixed(4)}rad)`;
-        l.style.setProperty('--toi', kep((d - .3) * .5, 0, goc > 0 ? .62 : .44).toFixed(3));
+      raf = 0; const y = -chong.getBoundingClientRect().top; let con = false, xem = 0;
+      kt.forEach((s, i) => {
+        const vao = y + hd - tops[i], k = kep((vao + H * .55) / (H * .95)), p = i < tb.length - 1 ? kep((y + hd - tops[i + 1] + H) / H) : 0;
+        if (vao > -H * .5) xem = i;
+        s.k += (k - s.k) * .2; s.p = p; if (Math.abs(k - s.k) < .002) s.k = k; else con = true;
+        if (s.k !== s.a) { tb[i].style.setProperty('--k', s.k.toFixed(4)); s.a = s.k; if (so && i === tb.length - 1) so.textContent = Math.round(kep(s.k / .7) * 70); }
+        if (s.p !== s.b) { tb[i].style.setProperty('--phu', s.p.toFixed(3)); s.b = s.p; tb[i].style.visibility = s.p >= 1 ? 'hidden' : ''; }
       });
-      const m = kep(Math.round(c), 0, N - 1);
-      if (m !== nay) {
-        const dau = nay < 0; nay = m; const d = li[m].dataset, a = $('a', li[m]);
-        const ghi = () => { const t = $('h3 a', tin); t.textContent = d.ten; t.href = a.getAttribute('href'); $('p b', tin).textContent = d.viec + '.'; $('p span', tin).textContent = d.ta; tin.classList.remove('doi'); };
-        if (dau) ghi(); else { tin.classList.add('doi'); clearTimeout(ve.t); ve.t = setTimeout(ghi, 150); }
-      }
+      muc.forEach((m, i) => i === xem ? m.setAttribute('aria-current', 'true') : m.removeAttribute('aria-current'));
+      if (con) raf = requestAnimationFrame(ve);
     };
-    let r = 0; const xin = () => { if (!r) r = requestAnimationFrame(() => { r = 0; ve(); }); };
-    const toi = (i, muot = true) => bp.scrollTo({ left: kep(i, 0, N - 1) * buocPx, behavior: muot ? 'smooth' : 'instant' });
-    do_(); toi(1, false); ve();
-    bp.addEventListener('scroll', xin, { passive: true });
-    new ResizeObserver(() => { const g = Math.max(0, nay); do_(); toi(g, false); ve(); }).observe(bp);
-    $$('.bp-nut button').forEach(b => b.addEventListener('click', () => toi((nay + +b.dataset.di + N) % N)));
-    bp.addEventListener('keydown', e => { if (e.target !== bp) return; const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (k) { e.preventDefault(); toi(nay + k); } });
-    li.forEach((l, i) => $('a', l).addEventListener('focus', () => { if (l.matches(':focus-within') && $('a', l).matches(':focus-visible')) toi(i); }));
-    // kéo bằng chuột, có đà; cảm ứng dùng cuộn ngang sẵn có
-    let keo = null;
-    bp.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button) return; keo = { x: e.clientX, s: bp.scrollLeft, v: 0, px: e.clientX, di: false }; });
-    addEventListener('pointermove', e => { if (!keo) return; const dx = e.clientX - keo.x; if (Math.abs(dx) > 5) { keo.di = true; bp.classList.add('keo'); } keo.v = e.clientX - keo.px; keo.px = e.clientX; bp.scrollLeft = keo.s - dx * 1.3; });
-    addEventListener('pointerup', () => { if (!keo) return; bp.classList.remove('keo'); if (keo.di) { const v = keo.v; toi(Math.round((bp.scrollLeft - v * 12) / buocPx)); } const di = keo.di; keo = null; if (di) bp.dataset.vuaKeo = 1, setTimeout(() => delete bp.dataset.vuaKeo, 30); });
-    bp.addEventListener('click', e => { if (bp.dataset.vuaKeo) e.preventDefault(); }, true);
-    // cuộn dọc đẩy nhẹ bình phong, chỉ khi người xem chưa tự chạm vào
-    let cham = false; ['pointerdown', 'keydown', 'wheel'].forEach(t => bp.addEventListener(t, e => { if (t !== 'wheel' || Math.abs(e.deltaX) > Math.abs(e.deltaY)) cham = true; }, { passive: true }));
-    $('.bp-nut').addEventListener('click', () => { cham = true; });
-    nhip.push(() => { if (cham) return; const b = bp.getBoundingClientRect(); if (b.top > innerHeight || b.bottom < 0) return; bp.scrollLeft = buocPx * (.35 + 2.1 * kep((innerHeight - b.top) / (innerHeight + b.height))); });
+    do_(); new ResizeObserver(() => { do_(); ve(); }).observe(chong);
+    nhip.push(() => { const r = chong.getBoundingClientRect(); if (r.top < innerHeight * 1.5 && r.bottom > -innerHeight && !raf) raf = requestAnimationFrame(ve); });
+    // bấm nhãn màu hoặc đi bằng phím Tab: tới đúng lúc trang đó mở đủ
+    const den = (i, muot) => scrollTo({ top: scrollY + chong.getBoundingClientRect().top + tops[i] - hd + H * .45, behavior: muot ? 'smooth' : 'instant' });
+    muc.forEach((m, i) => m.addEventListener('click', e => { e.preventDefault(); den(i, false); }));
+    tb.forEach((t, i) => $('.tb-link', t).addEventListener('focus', e => { if (e.target.matches(':focus-visible')) den(i, false); }));
+  }
+
+  // ---- phong cách: dải đang rê vào thì mở rộng
+  const pt = $('[data-pt]');
+  if (pt) {
+    const li = $$('li', pt), mo = l => li.forEach(x => x.classList.toggle('mo', x === l)); mo(li[0]);
+    li.forEach(l => { l.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') mo(l); }); l.addEventListener('focusin', () => mo(l)); });
   }
 
   // ---- dịch vụ: ảnh mở ra như vòng sáng, bám theo con trỏ
