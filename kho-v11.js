@@ -12,7 +12,7 @@
   /* ---------- dữ liệu lấy từ chính trang ---------- */
   const T = '/assets/tai-nguyen/thu/';
   const files = $$('.kw').map(el => ({ el, s: el.dataset.s, t: $('h3', el).textContent, d: $('h3+p', el).textContent, m: $('.mt span', el).textContent, v: el.closest('.kv').dataset.v, k: el.dataset.k, dl: $$('.rs-dl a[download]', el) }));
-  const bai = $$('.kb-l li').map(el => ({ el, h: $('a', el).getAttribute('href'), t: $('b', el).textContent, k: $('small', el).textContent, i: $('img', el).getAttribute('src') }));
+  const bai = $$('.kb-l li').map(el => ({ el, h: $('a', el).getAttribute('href'), t: $('b', el).textContent, k: $('small span', el).textContent, i: $('img', el).getAttribute('src') }));
   const nguon = $$('.kn-n li').map(el => ({ el, h: $('a', el).href, t: $('b', el).firstChild.textContent, d: $('p', el).textContent, k: $('h3', el.closest('.kn-n')).textContent }));
   const byS = s => files.find(f => f.s === s);
   [...files, ...bai, ...nguon].forEach(x => { x.nt = ' ' + norm(x.t) + ' '; x.nk = ' ' + norm(x.el.dataset.b ? x.k : '') + ' '; x.n = ' ' + norm([x.t, x.d, x.k, x.m, ...(x.dl || []).map(a => a.textContent)].filter(Boolean).join(' ')) + ' '; });
@@ -195,14 +195,14 @@
   if (tet && con > 0 && con < 120) { tet.textContent = ` Còn ${con} ngày.`; tet.hidden = false; }
   fetch('/api/hot').then(r => r.ok ? r.json() : null).then(d => { if (d && d.c) files.forEach(f => { const n = d.c[f.s]; if (n >= 20) $('.mt span', f.el).append(`, ${n} lượt tải trong 30 ngày qua`); }); }).catch(() => {});
 
-  /* ---------- xem trước trang thật của file ---------- */
+  /* ---------- xem trước: ảnh bìa (nếu có), rồi trang thật của file ---------- */
   const box = document.createElement('dialog'); box.className = 'xt'; box.setAttribute('aria-labelledby', 'xt-h');
   box.innerHTML = '<div class="xt-p" role="group" tabindex="0" aria-label="Trang trong file"></div><div class="xt-i"><button type="button" class="xt-x" aria-label="Đóng"><span aria-hidden="true">×</span></button><h2 id="xt-h"></h2><p class="xt-m"></p><p class="mt"></p><div class="xt-d"></div><p class="xt-n">Để lại số điện thoại hoặc Zalo một lần là tải được cả kho.</p><div class="xt-g"></div></div>';
   document.body.append(box);
   const mo = s => {
     const f = byS(s); if (!f) return; const el = f.el, d = $('.xt-d', box), g = $('.xt-g', box), n = +el.dataset.n;
     $('#xt-h', box).textContent = f.t; $('.xt-m', box).textContent = f.d; $('.mt', box).textContent = f.dl.map(a => a.lastChild.textContent).join(', ') + ', ' + $('.mt span', el).textContent;
-    $('.xt-p', box).innerHTML = Array.from({ length: n }, (_, i) => `<img src="${T + s}-${i + 1}.webp" alt="${esc(f.t)}, trang xem trước ${i + 1}">`).join('');
+    $('.xt-p', box).innerHTML = (el.dataset.bia ? `<img src="${el.dataset.bia}" alt="Ảnh bìa ${esc(f.t)}" width="900" height="720">` : '') + Array.from({ length: n }, (_, i) => `<img src="${T + s}-${i + 1}.webp" alt="${esc(f.t)}, trang xem trước ${i + 1}">`).join('');
     d.textContent = ''; f.dl.forEach((a, i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn ' + (i ? 'line' : 'sun'); b.textContent = 'Tải ' + a.lastChild.textContent; b.addEventListener('click', () => { box.close(); a.click(); }); d.append(b); });
     const bd = el.dataset.gd && bai.find(b => b.h === el.dataset.gd);
     g.innerHTML = (bd ? `<a class="tl-a" href="${bd.h}">${esc(bd.t)}</a>` : '') + (el.dataset.ct ? `<a class="tl-a" href="${el.dataset.ct}">Trang chi tiết của file này</a>` : ''); g.hidden = !g.innerHTML;
