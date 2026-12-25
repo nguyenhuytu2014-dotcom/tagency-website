@@ -123,13 +123,13 @@
   const open = s => {
     const i = F.findIndex(f => f.s === s); if (i < 0) return; qi = i; const f = F[i];
     if (qv.hidden) lastFocus = document.activeElement;
-    $('q-cv').src = `assets/tai-nguyen/bia/${s}-m6.webp`; $('q-cv').alt = 'Các trang của ' + f.t;
+    $('q-cv').src = `assets/tai-nguyen/bia/${s}-k6.webp`; $('q-cv').alt = 'Các trang của ' + f.t;
     $('q-img').src = `assets/tai-nguyen/${s}.webp`; $('q-img').alt = 'Trang đầu ' + f.t;
     $('q-c').textContent = f.cat; $('q-t').textContent = f.t; $('q-d').textContent = f.d; $('q-f').textContent = f.n + ' · ' + f.f;
     $('q-l').href = f.g; $('q-l').textContent = artTitle(f.g);
     renderGate($('q-g'), { f });
     const rel = F.filter(x => x.kit === f.kit && x.s !== s); const more = (rel.length >= 2 ? rel : rel.concat(F.filter(x => x.kit !== f.kit))).slice(0, 3);
-    $('q-rel').innerHTML = more.map(x => `<button type="button" data-s="${x.s}"><img src="assets/tai-nguyen/bia/${x.s}-m5.webp" alt="" width="600" height="480" loading="lazy">${esc(x.t)}</button>`).join('');
+    $('q-rel').innerHTML = more.map(x => `<button type="button" data-s="${x.s}"><img src="assets/tai-nguyen/bia/${x.s}-k5.webp" alt="" width="600" height="480" loading="lazy">${esc(x.t)}</button>`).join('');
     qv.hidden = false; document.documentElement.style.overflow = 'hidden'; qv.querySelector('.qbox').scrollTop = 0; $('q-x').focus({ preventScroll: true });
     history.replaceState(null, '', '#xem-' + s); track({ e: 'xem', l: 'tn-' + s });
   };
@@ -171,7 +171,7 @@
     const ol = $('hot'), lis = $$('li', ol), all = F.map(f => f.s).filter(s => n(s) >= MIN).sort((a, b) => n(b) - n(a));
     if (all.length >= 3) {
       $('hot-s').textContent = '30 ngày qua';
-      const top = all.slice(0, 6); ol.innerHTML = top.map(s => { const f = byS(s); return `<li data-s="${s}"><a href="#xem-${s}"><img src="assets/tai-nguyen/bia/${s}-m5.webp" alt="" width="600" height="480" loading="lazy"><span><b>${esc(f.t)}</b><small class="hc">↓ ${n(s).toLocaleString('vi-VN')} lượt tải</small></span></a></li>`; }).join('');
+      const top = all.slice(0, 6); ol.innerHTML = top.map(s => { const f = byS(s); return `<li data-s="${s}"><a href="#xem-${s}"><img src="assets/tai-nguyen/bia/${s}-k5.webp" alt="" width="600" height="480" loading="lazy"><span><b>${esc(f.t)}</b><small class="hc">↓ ${n(s).toLocaleString('vi-VN')} lượt tải</small></span></a></li>`; }).join('');
     }
     $$('.dlc[data-c]').forEach(x => { const v = n(x.dataset.c); if (v >= MIN) x.textContent = '↓ ' + v.toLocaleString('vi-VN') + ' lượt tải'; });
   }).catch(() => {});
