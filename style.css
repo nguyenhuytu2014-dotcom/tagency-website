@@ -2357,3 +2357,7 @@ section.consult.dark::before{background:repeating-radial-gradient(circle at 76% 
   #theo-du-an .case-card:nth-child(n+3) .cc-body p{font-size:15.5px}
 }
 @media (max-width:360px){#main .btn{max-width:100%;white-space:normal}}
+
+/* luật xuống dòng: tiêu đề chia đều các dòng, đoạn văn không để chữ rơi lẻ; từ ghép xem cuối app.js */
+h4,figcaption{text-wrap:balance}
+main p,main li{text-wrap:pretty}

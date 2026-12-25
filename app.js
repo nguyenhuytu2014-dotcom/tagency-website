@@ -833,3 +833,33 @@ document.querySelectorAll('[data-cl-all]').forEach(b => b.addEventListener('clic
       .catch(mail).finally(() => { btn.disabled = false; });
   });
 })();
+
+/* Luật xuống dòng tiếng Việt (25/12/2026): từ ghép, tên riêng, số đi với đơn vị luôn nằm cùng một dòng;
+   tiêu đề không để một chữ rơi lẻ xuống dòng cuối. Thấy cặp chữ nào còn bị tách thì thêm vào TU. */
+(() => {
+  if (window.TG_EN) return;
+  const TU = `thương hiệu|doanh nghiệp|dự án|đội ngũ|hình ảnh|ấn phẩm|giải thích|giải pháp|giao dịch|sản phẩm|sản xuất|thiết kế|nhận diện|sự kiện|hoạt hình|nhân vật|truyền thông|văn hóa|nội bộ|kỷ niệm|thành lập|tổng kết|cuối năm|năng lực|hồ sơ|kỷ yếu|sổ tay|quy trình|quy chuẩn|kịch bản|phân cảnh|bàn giao|báo giá|chi phí|ngân sách|khách hàng|khách mời|đối tác|nhân viên|nhân sự|lãnh đạo|công ty|tập đoàn|tổ chức|cơ quan|nhà nước|cộng đồng|hiệp hội|ngân hàng|tài chính|bảo hiểm|bất động sản|xây dựng|công nghiệp|công nghệ|giáo dục|đào tạo|y tế|dược phẩm|bán lẻ|tiêu dùng|dịch vụ|sân khấu|ánh sáng|âm thanh|âm nhạc|màn hình|màn hình LED|màn LED|hậu trường|hậu kỳ|hiện trường|trường quay|phim trường|ghi hình|quay phim|quay dựng|chụp ảnh|dựng phim|phỏng vấn|đạo diễn|biên tập|mỹ thuật|đồ họa|chuyển động|diễn hoạt|diễn họa|kiến trúc|kỹ xảo|hiệu ứng|tài liệu|tư liệu|quảng cáo|tiếp thị|mạng xã hội|nội dung|ý tưởng|sáng tạo|thông điệp|định vị|chiến lược|chiến dịch|mục tiêu|tầm nhìn|sứ mệnh|giá trị|cốt lõi|cam kết|trao đổi|tư vấn|liên hệ|đặt lịch|anh chị|chúng tôi|người xem|người đọc|người duyệt|người phụ trách|phụ trách|đầu mối|hạng mục|phạm vi|tiến độ|thời gian|thời điểm|thời lượng|kinh nghiệm|kiến thức|hướng dẫn|câu chuyện|câu hỏi|thường gặp|trả lời|tham khảo|tìm hiểu|tìm kiếm|bài viết|bài học|tin tức|liên quan|hành trình|phát triển|bắt đầu|bắt tay|thực hiện|hoàn thành|hoàn thiện|chuẩn bị|lắng nghe|thấu hiểu|chỉnh sửa|chỉnh màu|lồng tiếng|phục dựng|tự động|trợ lý|phân tích|báo cáo|thường niên|số liệu|dữ liệu|công cụ|câu lệnh|giọng nói|kênh|trang phục|đồng phục|công trường|nhà máy|văn phòng|chi nhánh|không gian|khu công nghiệp|khởi công|khánh thành|ra mắt|khai trương|hội nghị|hội thảo|hội trường|hội họp|cổng chào|giải đấu|đại hội|tiệc|chương trình|vinh danh|xuất sắc|tiêu biểu|đồng hành|tận tình|chuyên nghiệp|chất lượng|hiệu quả|bản sắc|nhất quán|cảm xúc|trải nghiệm|tương tác|minh họa|minh bạch|bảng màu|màu sắc|bố cục|phong cách|xu hướng|truyện tranh|linh vật|gương mặt|gia đình|cha mẹ|con người|phụ nữ|trẻ em|học sinh|học tập|luyện tập|trường học|du lịch|nghỉ dưỡng|khách sạn|nhà hàng|ẩm thực|thực phẩm|sức khỏe|bệnh viện|vận tải|hàng không|chuyến bay|giao hàng|vận hành|quản lý|quản trị|hệ thống|phần mềm|ứng dụng|bảo mật|bảo vệ|an toàn|website|trang web|trang chủ|giao diện|người dùng|cảnh sát|kinh tế|chính sách|xã hội|môi trường|bền vững|Việt Nam|Hà Nội|Hạ Long|Hội An|Hải Phòng|Điện Biên|Nha Trang|Bắc Giang|miền Bắc|quốc tế|toàn cầu|thị trường|cạnh tranh|cơ hội|vấn đề|bài toán|nhu cầu|lựa chọn|quyết định|so sánh|khác biệt|đơn giản|phức tạp|cụ thể|chi tiết|tổng quan|thông tin|giới thiệu|ứng viên|tuyển dụng|tờ gấp|tờ rơi|bao bì|bìa|poster|bản đồ|quả địa cầu|địa cầu|con tàu|căn hộ|mô hình|bản vẽ|bản làng|vùng núi|ngoài cảnh|giấy tờ|từng cảnh|từng bước|từng mốc|làm việc|làm phim|làm được|ngày chiếu|nguồn sáng|mặt trời|nổi bật|ấn tượng|truyền tải|thể hiện|xuất hiện|sử dụng|nhỏ và vừa|vừa và nhỏ|tất cả|bao nhiêu|như thế nào|thế nào|là gì|tại sao|vì sao|ví dụ|đầu tiên|cuối cùng|tiếp theo|hằng ngày|hằng tuần|mỗi ngày|cùng lúc|cùng nhau|với nhau|hai bên|trước khi|sau khi|trong khi|bộ nhận diện|miễn phí|tải về|đăng ký|yêu cầu|đề xuất|đánh giá|nhận xét|góp ý|sai lầm|lưu ý|mẹo|kỹ năng|nghề nghiệp|việc làm|tương lai|hiện đại|truyền thống|lịch sử|di sản|lễ hội|giáng sinh|năm mới|mở màn|mở đầu|kết thúc|đếm ngược|bản quyền|chuyển đổi|bán hàng|mua hàng|người mua|cửa kính|softbox|cách làm|cách nói|biển hiệu|tờ bán hàng|văn bản|nghệ thuật|thủ công|chính xác|rõ ràng|lâu dài|nhất thời|sức hút|tài sản|sản lượng|năng lượng|vật liệu|đang cần|cần gì|thang máy|sơ đồ|điện thoại|lặp lại|hỗ trợ|tình huống|sân bay|kích thước|motion graphics|landing page|key visual|giải quyết|tri ân|chia sẻ|phục vụ|chủ đề|đầu tư|ngọn sóng|thịnh vượng|vang dấu|Landmark 35|ngôn ngữ|dự kiến|tốn kém|chinh phục|quy mô|khu vực|thứ bậc|xuất nhập khẩu|xuất khẩu|nhập khẩu|địa điểm|đại sứ|đề bài|từ khóa|bài đăng|thương mại|điện tử|công bố|trình duyệt|học liệu|ấp ủ|đồng nghiệp|đồng bộ|đồng hồ|thần thái|tinh thần|yếu tố|ê-kíp|trưởng thành|bàn tiệc|trên giấy|bậc thầy|Tiếng Việt|Trạng Nguyên|khán phòng|khai thác|mặt bằng|phối cảnh|bộ quy chuẩn|dùng chung|điểm chạm|đối chiếu|soạn sẵn|hợp tác|hợp đồng|thanh toán|chỉ số|đo lường|tối ưu`;
+  const ds = [...new Set(TU.split('|'))].filter(t => t.includes(' ')).sort((a, b) => b.length - a.length);
+  let ghep, ten, so;
+  try {
+    ghep = new RegExp('(?<![\\p{L}\\d])(?:' + ds.join('|') + ')(?![\\p{L}\\d])', 'giu');
+    ten = /(?<![\p{L}\d\u00a0])\p{Lu}\p{Ll}+(?: \p{Lu}\p{Ll}+){1,2}(?![\p{L}\d\u00a0])/gu;
+    so = /(\d[\d.,/]*[+%]?) (?=\p{L})/gu;
+  } catch (e) { return; } // trình duyệt cũ: giữ cách xuống dòng mặc định
+  const noi = s => s.replace(/ /g, '\u00a0'), DAI = 18;
+  const sua = goc => {
+    const w = document.createTreeWalker(goc, NodeFilter.SHOW_TEXT, { acceptNode: n => n.data.trim().includes(' ') && !n.parentElement.closest('script,style,textarea,pre,code,svg,select,[contenteditable]') ? 1 : 2 });
+    const ds = []; while (w.nextNode()) ds.push(w.currentNode);
+    ds.forEach(n => {
+      const s = n.data.replace(ghep, noi).replace(ten, m => m.length <= DAI ? noi(m) : m).replace(so, '$1\u00a0').replace(/ ([-–·]) /g, '\u00a0$1 ').replace(/([&×]) /g, '$1\u00a0');
+      if (s !== n.data) n.data = s;
+    });
+    // tiêu đề và đoạn ngắn: hai chữ cuối đi cùng nhau
+    goc.querySelectorAll('h1,h2,h3,h4,p,figcaption,b,strong,a,li,dt,dd,small').forEach(e => {
+      const n = e.lastChild; if (!n || n.nodeType !== 3 || e.textContent.trim().split(/\s+/).length < 5) return;
+      const s = n.data.replace(/ (\S{1,9})\s*$/u, '\u00a0$1'); if (s !== n.data && !/\S{22,}$/u.test(s)) n.data = s;
+    });
+  };
+  const chay = () => document.querySelectorAll('main,footer,.mega').forEach(sua);
+  chay();
+})();
