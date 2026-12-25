@@ -2272,6 +2272,7 @@ section.dark::before{background:repeating-radial-gradient(circle at 88% 0%,trans
 .page-hero:not(.art-hero):not(.case-hero)>.ph-shade{background:linear-gradient(180deg,rgba(5,36,9,.55),transparent 34%)}
 .page-hero:not(.art-hero):not(.case-hero) :is(h1,.lead){max-width:min(100%,12.5em)}
 .page-hero:not(.art-hero):not(.case-hero) .lead{max-width:34em}
+.page-hero.art-hero{padding-bottom:150px}
 .art-hero .ph-bg.blur{opacity:.3}
 .art-hero .ph-shade{background:linear-gradient(180deg,rgba(8,48,9,.4),rgba(6,42,8,.86))}
 
@@ -2361,3 +2362,10 @@ section.consult.dark::before{background:repeating-radial-gradient(circle at 76% 
 /* luật xuống dòng: tiêu đề chia đều các dòng, đoạn văn không để chữ rơi lẻ; từ ghép xem cuối app.js */
 h4,figcaption{text-wrap:balance}
 main p,main li{text-wrap:pretty}
+/* Dự án: mười dòng sản phẩm, chú thích ảnh */
+@media(min-width:1024px){.pr-tiles{grid-template-columns:repeat(5,minmax(0,1fr))}.pr-tile{display:flex;align-items:stretch;padding:12px 12px 16px}.pr-tile b{margin-top:8px}.pr-bar .filters{gap:0 clamp(12px,1.5vw,22px)}.pr-bar .pchip{padding-inline:0;font-size:14px}}
+.pr-them{margin-top:28px}
+.case-gallery.co-chu figure{background:none;border-radius:0;overflow:visible;margin-bottom:28px}
+.case-gallery.co-chu img{border-radius:var(--r);background:var(--tint)}
+.case-gallery figcaption{margin-top:10px;font-size:15px;line-height:1.5;color:#4b584e}
+.page-hero h1 br{display:inline}@media(min-width:1024px){.page-hero h1:has(br){max-width:20em}}
