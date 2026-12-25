@@ -100,12 +100,6 @@
     tb.forEach((t, i) => $('.tb-link', t).addEventListener('focus', e => { if (e.target.matches(':focus-visible')) den(i, false); }));
   }
 
-  // ---- phong cách: dải đang rê vào thì mở rộng
-  const pt = $('[data-pt]');
-  if (pt) {
-    const li = $$('li', pt), mo = l => li.forEach(x => x.classList.toggle('mo', x === l)); mo(li[0]);
-    li.forEach(l => { l.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') mo(l); }); l.addEventListener('focusin', () => mo(l)); });
-  }
 
   // ---- dịch vụ: ảnh mở ra như vòng sáng, bám theo con trỏ
   const dv = $('[data-dich-vu]');

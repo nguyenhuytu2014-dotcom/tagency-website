@@ -1,4 +1,4 @@
-/* Hai trang: Về chúng tôi, Phong cách thiết kế. Đầu trang, chân trang, khung đặt lịch dùng chung style.css. */
+/* Trang Về chúng tôi. Đầu trang, chân trang, khung đặt lịch dùng chung style.css. */
 .cx{--le:clamp(72px,9vw,140px);--pad:max(24px,calc((100vw - var(--wrap))/2))}
 .cx .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .cx img{max-width:none}
@@ -130,67 +130,9 @@
 .dn-ht a:hover h3{text-decoration:underline;text-underline-offset:5px}
 .dn-ht p{font-size:16px;color:var(--muted);line-height:1.5}
 
-/* ---------- phong cách */
-.ps-dau{padding-bottom:36px}
-.ps-in{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;min-height:min(62svh,600px);padding-block:20px 30px}
-.ps-troi{position:relative;justify-self:center;width:min(100%,540px,62svh);aspect-ratio:1}
-.ps-troi i{position:absolute;inset:9%;border-radius:50%;background:var(--mat-troi)}
-.ps-troi img{position:absolute;height:auto;filter:drop-shadow(0 18px 18px rgba(4,24,6,.35));transform:translate(calc(var(--x,0)*var(--d,20px)),calc(var(--y,0)*var(--d,20px)))}
-.ps-troi .n1{width:92%;left:4%;bottom:2%;--d:-50px}.ps-troi .n2{width:42%;left:0;top:14%;--d:26px}.ps-troi .n3{width:34%;right:2%;top:27%;--d:-24px}.ps-troi .n4{width:30%;left:39%;top:0;--d:44px}
-.ps-nav{display:flex;flex-wrap:wrap;gap:8px}
-.ps-nav a{padding:10px 16px;border-radius:10px;border:1px solid rgba(255,255,255,.32);font-size:16px;font-weight:560;color:#fff}
-.ps-nav a:hover{background:var(--sun);color:#12200f;border-color:var(--sun)}
-.ps{position:relative;min-height:min(92svh,860px);overflow:hidden;display:grid;align-items:center;scroll-margin-top:var(--hd);--v:0;isolation:isolate}
-.ps-chu.wrap{position:relative;z-index:3;margin:0;padding:72px 0 72px var(--pad);width:calc(var(--pad) + min(39vw,470px));max-width:none}
-.ps:nth-of-type(odd) .ps-chu{justify-self:end;padding:72px var(--pad) 72px 0}
-#main .ps h2{font-size:clamp(38px,4.9vw,76px);line-height:1.05;letter-spacing:-.035em;color:inherit;margin-bottom:20px}
-.ps-chu p{font-size:18px;line-height:1.6}
-.ps-hop{margin-top:14px}.ps-hop b{font-weight:680}
-.ps-mau{display:flex;list-style:none;margin:26px 0 0;padding:0;width:min(100%,300px)}
-.ps-mau li{flex:1;height:52px}
-.ps-mau li:first-child{border-radius:8px 0 0 8px}.ps-mau li:last-child{border-radius:0 8px 8px 0}
-.ps-mau{box-shadow:0 0 0 1px rgba(128,128,128,.4);border-radius:8px}
-.ps-link{display:flex;width:max-content;align-items:center;gap:10px;margin-top:26px;padding:13px 20px;border-radius:12px;background:var(--sun);color:#12200f;font-weight:640;font-size:16px}
-.ps-link .i{width:18px;height:18px;transition:transform .2s}.ps-link:hover .i{transform:translateX(5px)}
-.ps-canh{position:absolute;inset:0;z-index:1}
-.ps-canh img{position:absolute;height:auto}
-.ps-canh .o{transform:translateY(calc(var(--v)*var(--sau,0)*1px)) rotate(var(--g,0deg))}
 /* chẵn: chữ trái, hình phải; lẻ: ngược lại (section đầu trang tính là số một) */
-.ps-dien-anh{background:#12060a;color:#fff}
-.ps-dien-anh .a{inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;transform:scale(1.12) translateY(calc(var(--v)*30px))}
-.ps-dien-anh .ps-canh::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,6,10,.94) 0,rgba(18,6,10,.82) 34%,transparent 66%)}
-.ps-dien-anh .b{width:min(20vw,280px);right:7vw;bottom:8%;z-index:2}.ps-dien-anh .c{width:min(38vw,560px);right:22vw;bottom:-2%;z-index:2}
-.ps-tai-lieu{background:#1c2720;color:#fff}
-.ps-tai-lieu .a{inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.1) translateY(calc(var(--v)*26px))}
-.ps-tai-lieu .ps-canh::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(20,30,24,.95) 0,rgba(20,30,24,.84) 36%,transparent 68%)}
-.ps-tai-lieu .b{z-index:2;width:min(23vw,330px);left:4vw;bottom:5%;--g:-4deg}.ps-tai-lieu .c{z-index:2;width:min(20vw,290px);left:25vw;bottom:2%;--g:5deg}
-.ps-hoat-hinh{background:#dff3ee;color:#0c3b38}
-.ps-hoat-hinh .a{right:0;top:0;width:52%;height:66%;object-fit:cover;object-position:50% 30%}
-.ps-hoat-hinh .b{right:25%;bottom:7%;width:30%}.ps-hoat-hinh .c{right:var(--pad);bottom:12%;width:21%}
-.ps-truyen-tranh{background:#fdf3e6;color:#33180c}
-.ps-truyen-tranh .a{left:0;top:0;width:46%;height:100%;object-fit:cover;object-position:50% 20%}
-.ps-truyen-tranh .b{left:22%;bottom:3%;width:min(38vw,580px)}.ps-truyen-tranh .c{display:none}
-.ps-toi-gian{color:#fff;background:linear-gradient(180deg,#38356b 0,#4a5c96 38%,#7f9cc4 58%,#33507f 74%,#16264a)}
-.ps-toi-gian img{filter:drop-shadow(0 30px 34px rgba(8,14,40,.45))}
-.ps-toi-gian .a{right:4vw;top:16%;width:min(32vw,500px)}.ps-toi-gian .b{right:26vw;bottom:7%;width:min(28vw,440px)}.ps-toi-gian .c{right:35vw;top:9%;width:min(13vw,200px)}
-.ps-viet-xua{background:#f0dcae;color:#3a2413}
-.ps-viet-xua::before{content:"";position:absolute;left:0;top:0;bottom:0;width:48%;background:#0f6a3b}
-.ps-viet-xua .a{left:9%;top:9%;width:min(28vw,400px)}.ps-viet-xua .b{left:2%;bottom:5%;width:min(48vw,720px);filter:drop-shadow(0 22px 20px rgba(30,16,4,.35))}
-.ps-khoi-mau{background:#0a4fd0;color:#fff}
-.ps-khoi-mau::before{content:"";position:absolute;right:-12vw;top:-8vw;width:58vw;height:58vw;border-radius:50%;background:#f59a1b;box-shadow:-6vw 22vw 0 -13vw #35b6f2}
-.ps-khoi-mau .a{right:0;top:9%;width:min(47vw,740px)}.ps-khoi-mau .b{right:28vw;bottom:8%;width:min(26vw,400px)}.ps-khoi-mau .c{right:8vw;bottom:5%;width:min(17vw,250px)}
-.ps-san-khau{background:#0a0718;color:#fff}
-.ps-san-khau .a{inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.1) translateY(calc(var(--v)*30px))}
-.ps-san-khau .ps-canh::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(10,7,24,.94) 0,rgba(10,7,24,.8) 36%,transparent 66%)}
-.ps-san-khau .b{z-index:2;left:var(--pad);bottom:7%;width:min(27vw,400px);border:5px solid #fff}.ps-san-khau .c{z-index:2;left:33vw;bottom:4%;width:min(18vw,270px);border:5px solid #fff}
-.ps-chu-hinh{background:#f2ead6;color:#0d3a1d}
-.ps-chu-hinh .a{right:7vw;top:7%;width:min(38vw,590px)}
-.ps-chu-hinh .b{z-index:2;right:2vw;bottom:9%;width:min(40vw,620px);transform:translateX(calc(var(--v)*46vw))}
-.ps-duong{position:absolute;left:0;right:0;bottom:0;height:13%;background:linear-gradient(#2f7d43,#2f7d43)}
-.ps-duong::after{content:"";position:absolute;left:0;right:0;top:46%;height:5px;background:repeating-linear-gradient(90deg,#f2ead6 0 46px,transparent 46px 84px)}
 
 @media (max-width:1024px){
-  .ps-in{grid-template-columns:1fr;gap:20px}
   .dn-tuong{grid-template-columns:repeat(4,1fr)}
   .dn-ht ul{grid-template-columns:1fr 1fr}
 }
@@ -202,21 +144,6 @@
   .dn-chu{padding-bottom:104px}
   .dn-tu-anh{width:74%;margin:20px 0 0 10%}
   .dn-ht ul{gap:26px 12px}.dn-ht span{height:220px}
-  .ps-troi{width:min(84vw,40svh)}
-  .ps{min-height:0;display:block}
-  .ps:nth-of-type(n) .ps-chu.wrap{padding:56px 20px 24px;width:100%}
-  .ps-canh{position:relative;inset:auto;height:76vw}
-  .ps-dien-anh .ps-canh::after,.ps-tai-lieu .ps-canh::after,.ps-san-khau .ps-canh::after{display:none}
-  .ps-dien-anh .b{width:30vw;right:4vw}.ps-dien-anh .c{width:62vw;right:32vw}
-  .ps-tai-lieu .b{width:44vw}.ps-tai-lieu .c{width:38vw;left:52vw}
-  .ps-hoat-hinh .a{width:100%;height:62%}.ps-hoat-hinh .b{width:54%;right:42%;bottom:4%}.ps-hoat-hinh .c{width:42%;right:4%}
-  .ps-truyen-tranh .ps-canh,.ps-toi-gian .ps-canh,.ps-chu-hinh .ps-canh{height:100vw}
-  .ps-truyen-tranh .a{width:100%}.ps-truyen-tranh .b{width:92vw;left:4vw}
-  .ps-toi-gian .a{width:58vw;top:2%}.ps-toi-gian .b{width:54vw;right:40vw}.ps-toi-gian .c{width:28vw;right:66vw;top:4%}
-  .ps-viet-xua::before{width:100%;top:auto;height:58%}.ps-viet-xua .ps-canh{height:104vw}.ps-viet-xua .a{width:46vw;left:27vw;top:2%}.ps-viet-xua .b{width:92vw;left:4vw}
-  .ps-khoi-mau .a{width:86vw}.ps-khoi-mau .b{width:54vw;right:42vw}.ps-khoi-mau .c{width:32vw;right:5vw}
-  .ps-san-khau .b{width:52vw;left:4vw}.ps-san-khau .c{width:36vw;left:60vw}
-  .ps-chu-hinh .a{width:72vw;right:14vw;top:0}.ps-chu-hinh .b{width:84vw}
 }
 @media (max-width:1024px){
   .ve-vai ul{grid-template-columns:1fr 1fr}

@@ -160,25 +160,9 @@
 .cs-anh figure{position:relative;height:100%}
 .cs-anh figcaption{position:absolute;left:0;bottom:0;background:#a30f18;padding:7px 12px;font-size:14px;font-weight:600}
 
-/* ---- 3b. phong cách thiết kế: tám dải đứng, rê vào thì dải đó mở rộng */
-.pc-pt{background:var(--giay);padding:var(--le) 0 0}
-.pt{display:flex;height:clamp(420px,62svh,640px);margin:0;padding:0;list-style:none;overflow:hidden}
-.pt li{flex:1 1 0;min-width:0;transition:flex-grow .6s var(--ease)}
-.pt li.mo{flex-grow:4.6}
-.pt a{position:relative;display:block;height:100%;overflow:hidden;color:#fff;background:var(--n1,#222)}
-.pt img{position:absolute;left:50%;top:0;width:max(100%,min(44vw,640px));height:100%;transform:translateX(-50%);object-fit:cover;max-width:none}
-.pt a::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(4,14,6,.86),rgba(4,14,6,.1) 46%)}
-.pt span{position:absolute;z-index:1;left:0;bottom:0;padding:22px;width:min(44vw,460px)}
-.pt b{display:block;font-family:var(--disp);font-weight:680;font-size:clamp(22px,2vw,31px);line-height:1.15;letter-spacing:-.02em}
-.pt small{display:block;font-size:16px;margin-top:6px;opacity:.92}
-.pt a:focus-visible{outline:4px solid var(--sun);outline-offset:-4px}
-.pt .pt-toi-gian{--n1:#4a5c96}.pt .pt-toi-gian img{object-fit:contain;padding:0 24px 40px}
-.pt .pt-viet-xua{--n1:#0f5a35}.pt .pt-viet-xua img{object-fit:contain;padding:24px 40px 70px}
-@media (min-width:901px){
-  .pt li:not(.mo) span{width:auto;padding:0;right:0;bottom:24px;display:flex;justify-content:center}
-  .pt li:not(.mo) b{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;font-size:22px}
-  .pt li:not(.mo) small{display:none}
-}
+
+
+/* câu định vị ở màn hình đầu, bốn việc nằm ở dòng dưới */
 
 /* ---- 4. màn chiếu */
 .home .pc-man{background:linear-gradient(180deg,#051a08,#04120a 70%,#062409);color:#fff;padding:var(--le) 0 clamp(72px,8vw,120px);overflow:hidden}
@@ -337,7 +321,7 @@
 .gp a:hover .gp-anh img{transform:scale(1.04)}
 @media (prefers-reduced-motion:reduce){.gp-anh img{transition:none}}
 .pc-chu .lead{text-wrap:pretty}
-/* hai hàng logo, dự án tiêu biểu, phong cách trên màn nhỏ */
+/* hai hàng logo, dự án tiêu biểu trên màn nhỏ */
 @media (max-width:900px){
   .kh-so{grid-template-columns:1fr 1fr;gap:26px 20px;justify-content:stretch}
   .kh-so dt{font-size:15px}
@@ -373,15 +357,11 @@
   .cs-70{font-size:clamp(96px,30vw,150px)}
   .tb-cs h3{font-size:25px!important}.tb-cs .tb-sub{margin-top:12px}
   .cs-anh{width:100%;top:auto;height:47%}
-  .pt{height:min(58svh,460px);overflow-x:auto;scroll-snap-type:x mandatory;gap:6px;padding:0 20px;scroll-padding:20px;scrollbar-width:none}
-  .pt li,.pt li.mo{flex:0 0 74vw;max-width:340px;scroll-snap-align:start}
-  .pt img{width:100%}
 }
 @media (max-height:560px) and (min-width:901px){.tb{height:560px}}
 @media (prefers-reduced-motion:reduce){
   .kh-hang{animation:none;width:auto;overflow-x:auto;scrollbar-width:thin}
   .kh-hang ul[aria-hidden],.kh-dung{display:none}
-  .pt li{transition:none}
   .dn-ve{--x:.5}.dn-vach{--x:.5}
 }
 @media (max-width:760px){.pc-chu h1{font-size:min(9.2vw,48px)}.pc-chu h1 span{white-space:nowrap}.pc-chu .lead{text-wrap:balance}}

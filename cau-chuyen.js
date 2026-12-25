@@ -1,17 +1,10 @@
-/* Chuyển động cho hai trang: Về chúng tôi, Phong cách thiết kế. */
+/* Chuyển động cho trang Về chúng tôi. */
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches, kep = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
   const nhip = []; let cho = 0;
   const goi = () => { if (!cho) cho = requestAnimationFrame(() => { cho = 0; nhip.forEach(f => f()); }); };
   addEventListener('scroll', goi, { passive: true }); addEventListener('resize', goi);
-
-  // vật thể trong từng phong cách trôi ở độ sâu khác nhau khi cuộn
-  const sx = $$('[data-sx]');
-  if (!still) nhip.push(() => sx.forEach(s => {
-    const r = s.getBoundingClientRect(); if (r.top > innerHeight * 1.2 || r.bottom < -innerHeight * .2) return;
-    s.style.setProperty('--v', kep((r.top + r.height / 2 - innerHeight / 2) / innerHeight, -1, 1).toFixed(3));
-  }));
 
   // ảnh mở dần khi vào màn hình; ảnh đã thấy sẵn thì để yên
   if (!still) {
@@ -57,12 +50,6 @@
   // hai hàng logo: nút dừng
   const dung = $('[data-dung]');
   if (dung) dung.addEventListener('click', () => { const d = $('[data-truot]').classList.toggle('dung'); dung.setAttribute('aria-pressed', d); dung.textContent = d ? 'Cho chạy tiếp' : 'Dừng trượt'; });
-
-  // chùm đồ vật ở trang Phong cách nghiêng theo con trỏ
-  $$('[data-nghieng]').forEach(n => {
-    if (still || !matchMedia('(hover:hover)').matches) return;
-    addEventListener('pointermove', e => { n.style.setProperty('--x', (e.clientX / innerWidth - .5).toFixed(3)); n.style.setProperty('--y', (e.clientY / innerHeight - .5).toFixed(3)); }, { passive: true });
-  });
 
   // tường ảnh đội ngũ: vùng nắng tự đi qua từng người, có con trỏ thì đi theo con trỏ
   const nang = $('[data-nang]');
