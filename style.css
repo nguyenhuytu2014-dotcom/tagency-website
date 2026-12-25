@@ -2375,3 +2375,6 @@ main p,main li{text-wrap:pretty}
 .nghi,.nghi::before,.nghi::after{animation-play-state:paused!important}
 .mbar{-webkit-backdrop-filter:none;backdrop-filter:none}
 @media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.2s}}
+
+.tnb .prose{padding:8px 0 32px;max-width:none}.tnb details+h2{margin-top:36px}
+@media(max-width:640px){.tnb .prose table{min-width:0;font-size:14px}.tnb .prose th,.tnb .prose td{padding:10px 8px 10px 0}.tnb .prose th:first-child,.tnb .prose td:first-child{padding-left:8px}}
