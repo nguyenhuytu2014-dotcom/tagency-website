@@ -181,7 +181,7 @@
   addEventListener('scroll', () => bar.classList.toggle('dinh', scrollY > dau() + 1), { passive: true });
   chips.forEach(c => c.addEventListener('click', () => { if (o2.value) { o2.value = ''; ve2(); } }));
 
-  /* ---------- 49 bài: lọc theo chủ đề ---------- */
+  /* ---------- bài hướng dẫn: lọc theo chủ đề ---------- */
   const lb = $('.kb-l'), cb = $$('.kb-c .pchip'), het = id('b-het');
   cb.forEach(c => c.addEventListener('click', () => { const g = c.dataset.b; cb.forEach(x => { x.classList.toggle('active', x === c); x.setAttribute('aria-pressed', String(x === c)); }); lb.classList.toggle('gon', g === 'all' && !het.hidden); if (g !== 'all') lb.classList.remove('gon'); bai.forEach(b => { b.el.hidden = g !== 'all' && !b.el.dataset.b.split(' ').includes(g); }); het.style.display = g === 'all' ? '' : 'none'; }));
   het.addEventListener('click', () => { const n = $('.dai a', lb); lb.classList.remove('gon'); het.hidden = true; n && n.focus({ preventScroll: true }); });

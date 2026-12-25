@@ -93,4 +93,6 @@
   box.addEventListener('close', () => { document.documentElement.style.overflow = ''; const soc = $('.soc', box); if (soc && card) card.append(soc); });
   box.addEventListener('click', e => { if (e.target === box || e.target.closest('.xt-x')) shut(); });
   $$('[data-xem]').forEach(b => b.addEventListener('click', () => open(b.closest('.rs-card'))));
+  // chưa có tim, chưa có bình luận thì không hiện số 0, kể cả khi mạng chậm
+  $$('.soc-like,.soc-cmt').forEach(b => { if ($('b', b)?.textContent === '0') b.hidden = true; });
 })();
