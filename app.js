@@ -919,3 +919,16 @@ document.querySelectorAll('[data-cl-all]').forEach(b => b.addEventListener('clic
     i.addEventListener('click', () => mo(n)); i.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); mo(n); } });
   });
 })();
+
+/* Số liệu (100+ dự án, 50+ khách hàng...) hiện lên một lần khi cuộn tới */
+(() => {
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    io.unobserve(e.target); e.target.classList.remove('so-cho'); e.target.classList.add('so-hien');
+  }), { rootMargin: '0px 0px -6% 0px' });
+  document.querySelectorAll('.kh-so,.ve-so,.hs-stats').forEach(g => [...g.querySelectorAll('dd,b')].forEach((s, i) => {
+    if (s.getBoundingClientRect().top < innerHeight) return; // đang thấy rồi thì để yên
+    s.style.setProperty('--i', i); s.classList.add('so-cho'); io.observe(s);
+  }));
+})();
