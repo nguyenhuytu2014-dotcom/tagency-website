@@ -999,3 +999,19 @@ document.querySelectorAll('[data-so-sanh]').forEach(function(o){
       dat(v);r.value=v;if(u<1)chay=requestAnimationFrame(b)})},{threshold:.5});
   io.observe(o);
 });
+
+/* Trang dự án dựng riêng: thẻ nghiêng và vật thể lệch nhẹ theo con trỏ */
+(() => {
+  const g = document.querySelector('[data-nghieng],[data-chuot]');
+  if (!g || !matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches) return;
+  const khung = g.closest('.dm-mo'); let cho = 0, x = 0, y = 0;
+  khung.addEventListener('pointermove', e => {
+    const r = khung.getBoundingClientRect(); x = (e.clientX - r.left) / r.width - .5; y = (e.clientY - r.top) / r.height - .5;
+    if (cho) return;
+    cho = requestAnimationFrame(() => {
+      cho = 0;
+      if (g.hasAttribute('data-nghieng')) { g.style.setProperty('--ry', x * 34 + 'deg'); g.style.setProperty('--rx', -y * 24 + 'deg'); }
+      else { g.style.setProperty('--mx', x.toFixed(3)); g.style.setProperty('--my', y.toFixed(3)); }
+    });
+  });
+})();
