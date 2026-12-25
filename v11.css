@@ -138,3 +138,4 @@
 .xt-g .tl-a{justify-self:start}
 @media (max-width:680px){.xt .xt-n{order:2;margin:-6px var(--g) 18px}.xt .xt-g{order:2;margin:0 var(--g) 20px}.xt .xt-g[hidden]{display:none}}
 .rs-dl a[hidden]{display:none!important}
+.xt-p:focus-visible{outline-offset:-3px}

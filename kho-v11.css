@@ -217,7 +217,6 @@
 .kq mark{padding:0 .08em;color:inherit;background:#ffe97a;border-radius:2px}
 .kq .khong{grid-column:1/-1;max-width:62ch}
 .kq .khong p{margin-top:14px;font-size:18px;color:var(--phu)}
-.xt-p:focus-visible{outline-offset:-3px}
 .kq .goi{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
 .kq .goi button{padding:11px 16px;font:inherit;font-size:16px;font-weight:500;color:var(--rung);background:#e2e9cf;border:0;border-radius:8px;cursor:pointer}
 .kq .goi button:hover{background:var(--troi)}
