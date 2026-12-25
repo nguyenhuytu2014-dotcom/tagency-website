@@ -74,7 +74,7 @@
 
   /* xem trước trang thật; thanh thích, bình luận, chia sẻ của từng file nằm trong cửa sổ này */
   const box = document.createElement('dialog'); box.className = 'xt'; box.setAttribute('aria-labelledby', 'xt-h');
-  box.innerHTML = '<div class="xt-p" role="group" tabindex="0" aria-label="Trang trong file"></div><div class="xt-i"><button type="button" class="xt-x" aria-label="Đóng"><span aria-hidden="true">×</span></button><h2 id="xt-h"></h2><p class="xt-m"></p><p class="mt"></p><div class="xt-d"></div></div>';
+  box.innerHTML = '<div class="xt-p" role="group" tabindex="0" aria-label="Trang trong file"></div><div class="xt-i"><button type="button" class="xt-x" aria-label="Đóng"><span aria-hidden="true">×</span></button><h2 id="xt-h"></h2><p class="xt-m"></p><p class="mt"></p><div class="xt-d"></div><p class="xt-n">Để lại số điện thoại hoặc Zalo một lần là tải được cả kho.</p><div class="xt-g"></div></div>';
   document.body.append(box);
   let card = null;
   const shut = () => box.close();
@@ -84,7 +84,9 @@
     $('.xt-p', box).innerHTML = Array.from({ length: +c.dataset.trang }, (_, i) => `<img src="${T + id}-${i + 1}.webp" alt="${ten}, trang ${i + 1}">`).join('');
     const d = $('.xt-d', box); d.textContent = '';
     $$('.rs-dl a[download]', c).forEach((a, i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn ' + (i ? 'line' : 'sun'); b.innerHTML = a.innerHTML.replace(/<\/?span>/g, ''); b.addEventListener('click', () => { shut(); a.click(); }); d.append(b); });
-    const tr = $('.rs-dl a[href^="/tai-nguyen/"]', c); if (tr) { const a = tr.cloneNode(true); a.className = 'btn sun'; a.textContent = 'Mở trang tải file'; d.append(a); }
+    const tr = $('.rs-dl a[href^="/tai-nguyen/"]', c), g = $('.xt-g', box); g.hidden = !tr && !link; g.textContent = '';
+    [link && [link.getAttribute('href'), 'Đọc bài hướng dẫn'], tr && [tr.getAttribute('href'), 'Trang chi tiết của file này']].forEach(x => { if (!x) return; const a = document.createElement('a'); a.className = 'tl-a'; a.href = x[0]; a.textContent = x[1]; g.append(a); });
+    let da; try { da = localStorage.getItem('tg_phone'); } catch (x) {} $('.xt-n', box).hidden = !!da;
     const soc = $('.soc', c); if (soc) $('.xt-i', box).append(soc);
     box.showModal(); $('.xt-p', box).scrollTop = 0; document.documentElement.style.overflow = 'hidden';
   };

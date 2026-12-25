@@ -133,3 +133,8 @@
   .xt-x{position:fixed;right:12px;top:12px;z-index:2;margin:0;background:var(--rung);color:#fff}
 }
 @media (prefers-reduced-motion:reduce){.tf-q{transition:none}}
+.xt .xt-n{margin:-8px 0 20px;font-size:15px;text-wrap:pretty}
+.xt .xt-g{display:grid;gap:8px;margin-top:4px;padding-top:18px;border-top:1px solid var(--ke);font-size:16px}
+.xt-g .tl-a{justify-self:start}
+@media (max-width:680px){.xt .xt-n{order:2;margin:-6px var(--g) 18px}.xt .xt-g{order:2;margin:0 var(--g) 20px}.xt .xt-g[hidden]{display:none}}
+.rs-dl a[hidden]{display:none!important}

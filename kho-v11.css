@@ -3,7 +3,9 @@
    Cảnh 3D dựng từ trang thật của 21 file và ảnh dự án TAGENCY. Vàng chỉ là mặt trời: nó đánh dấu việc đang chọn.
    Khung chung với trang Tài nguyên nằm ở v11.css. */
 .khov .neo{position:absolute;margin-top:-12px}
-.khov :is(section,li,.neo)[id]{scroll-margin-top:calc(var(--hd) + 68px)}
+/* style.css đã chừa sẵn chiều cao đầu trang + 16px; ở đây chỉ chừa thêm thanh tìm */
+.khov section[id]{scroll-margin-top:51px}
+.khov :is(li,.neo)[id]{scroll-margin-top:84px}
 .khov{--tai:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v12M7 11l5 5 5-5M5 20h14'/%3E%3C/svg%3E")}
 
 /* đầu trang nằm trên rừng, tới khi cuộn thì về giấy như các trang V11 */
@@ -19,7 +21,7 @@
   --l:max(calc(100vw - var(--w) + 14px),calc(var(--fx)*100vw - var(--w)*var(--sx)));
   --t:clamp(calc(var(--H) - var(--h) + 10px),calc(var(--H)*var(--fy) - var(--h)*var(--sy)),-10px);
   position:relative;isolation:isolate;overflow:hidden;height:var(--H);background:var(--rung);color:#fff}
-.kh::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(8,45,3,.78),transparent 170px),linear-gradient(90deg,#0c4205 30%,rgba(12,66,5,.88) 40%,rgba(12,66,5,.3) 52%,rgba(12,66,5,0) 62%)}
+.kh::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(8,45,3,.86),transparent 170px),linear-gradient(90deg,#0c4205 30%,rgba(12,66,5,.88) 40%,rgba(12,66,5,.3) 52%,rgba(12,66,5,0) 62%)}
 .kh-s,.kh-f{position:absolute;left:0;top:0;width:var(--w);height:var(--h);transform:translate3d(calc(var(--l) + var(--px)),calc(var(--t) + var(--py)),0);transition:transform 1.15s cubic-bezier(.35,.05,.1,1)}
 .kh-s{z-index:-1}
 .kh-s picture{position:absolute;inset:0;opacity:0;transition:opacity 0s .9s}
@@ -117,7 +119,7 @@
 .kv-p{margin:14px 0 0;font-size:18px;line-height:1.6;color:var(--phu);max-width:54ch}
 .kv-p .tet{font-weight:600;color:var(--rung)}
 .kw-l{margin:34px 0 0;padding:0;list-style:none}
-.kw{position:relative;display:grid;grid-template-columns:84px minmax(0,1fr) 132px;gap:0 24px;align-items:center;padding:17px 0;border-top:1px solid var(--ke)}
+.kw{position:relative;display:grid;grid-template-columns:84px minmax(0,1fr) 142px;gap:0 24px;align-items:center;padding:17px 0;border-top:1px solid var(--ke)}
 .kw-t{display:block;aspect-ratio:11/14;overflow:hidden;background:#fff;border-radius:2px;box-shadow:0 1px 0 rgba(20,35,19,.1),0 14px 24px -14px rgba(20,35,19,.6);transition:transform .4s var(--ease)}
 .kw-t img{display:block;width:100%;height:100%;object-fit:cover}
 .kw:hover .kw-t{transform:translateY(-4px) rotate(-1.6deg)}
@@ -221,10 +223,6 @@
 .kq .goi button:hover{background:var(--troi)}
 
 /* xem trước: thêm bài đọc kèm */
-.xt .xt-n{margin:-8px 0 20px;font-size:15px}
-.xt .xt-g{display:grid;gap:8px;margin-top:4px;padding-top:18px;border-top:1px solid var(--ke);font-size:16px}
-.xt-g .tl-a{justify-self:start}
-@media (max-width:680px){.xt .xt-n{order:2;margin:-6px var(--g) 18px}.xt .xt-g{order:2;margin:0 var(--g) 20px}.xt .xt-g[hidden]{display:none}}
 .v11 .xt-d .btn{position:relative;gap:9px}
 /* khung đọc bài tại chỗ */
 .v11 .kx .kicker{text-transform:none;letter-spacing:0}

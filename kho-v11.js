@@ -51,7 +51,7 @@
       const lech = b.getBoundingClientRect().top - cu; if (!wide.matches && Math.abs(lech) > 1) scrollBy({ top: lech, behavior: 'instant' }); /* việc mở trước đó gấp lại thì hàng vừa chạm vẫn ở nguyên dưới ngón tay */ });
     ['pointerenter', 'focus'].forEach(n => b.addEventListener(n, () => nap(b.dataset.v), { passive: true }));
   });
-  addEventListener('load', () => (window.requestIdleCallback || (f => setTimeout(f, 1200)))(() => { if (!(navigator.connection || {}).saveData) nut.forEach(b => nap(b.dataset.v)); }));
+  addEventListener('load', () => (window.requestIdleCallback || (f => setTimeout(f, 1200)))(() => { if (wide.matches && !(navigator.connection || {}).saveData) nut.forEach(b => nap(b.dataset.v)); /* điện thoại chỉ tải cảnh khi chạm vào việc, đỡ tốn dữ liệu */ }));
   const ve = JSON.parse(id('kh-o').textContent), hinh = {};
   ve.forEach(o => {
     const p = document.createElementNS('http://www.w3.org/2000/svg', 'polygon'), f = byS(o.s); p.setAttribute('points', o.g); svg.append(p); hinh[o.s] = p;
@@ -169,12 +169,12 @@
   if (SR) { mic.hidden = false; let r; mic.addEventListener('click', () => { if (r) { r.stop(); return; } r = new SR(); r.lang = 'vi-VN'; r.interimResults = true; mic.classList.add('nghe'); r.onresult = e => { o1.value = [...e.results].map(x => x[0].transcript).join(' ').replace(/[.?!]$/, ''); goiY(); }; r.onend = r.onerror = () => { r = null; mic.classList.remove('nghe'); o1.focus(); }; r.start(); }); }
 
   /* ---------- thanh tìm và cảnh cận đi theo phần đang đọc ---------- */
-  const chips = $$('.tf .pchip'), kv = $$('.kv'), can = $$('.ks-g img'), khu = [...kv, id('bai-huong-dan'), id('nguon-mien-phi')];
+  const chips = $$('.tf .pchip'), kv = $$('.kv'), can = $$('.ks-g img'), khu = [...kv, id('bai-huong-dan'), id('nguon-mien-phi'), id('hoi-dap')];
   let hien = '';
   const chip = v => chips.forEach(c => { const a = c.dataset.v === v; if (a !== c.classList.contains('active')) { c.classList.toggle('active', a); a ? c.setAttribute('aria-current', 'true') : c.removeAttribute('aria-current'); if (a && c.parentNode.scrollWidth > c.parentNode.clientWidth) c.parentNode.scrollTo({ left: c.offsetLeft - c.parentNode.offsetLeft - 40, behavior: lam() }); } });
   const napCan = i => { const m = can[i]; if (m && !m.getAttribute('src')) m.src = m.dataset.src; return m; };
   const soi = i => { const m = napCan(i), doi = () => { if (hien === m.dataset.v) can.forEach(x => x.classList.toggle('on', x === m)); }; m.complete && m.naturalWidth ? doi() : m.addEventListener('load', doi, { once: true }); napCan(i + 1); };
-  const theo = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const s = e.target, i = kv.indexOf(s); hien = i > -1 ? s.dataset.v : s.id === 'bai-huong-dan' ? 'bai' : 'nguon'; if (!main.classList.contains('tim')) chip(hien); if (i > -1 && split.matches) soi(i); }), { rootMargin: '-42% 0px -57% 0px' });
+  const theo = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const s = e.target, i = kv.indexOf(s); hien = i > -1 ? s.dataset.v : ({ 'bai-huong-dan': 'bai', 'nguon-mien-phi': 'nguon' })[s.id] || ''; if (!main.classList.contains('tim')) chip(hien); if (i > -1 && split.matches) soi(i); }), { rootMargin: '-42% 0px -57% 0px' });
   khu.forEach(s => theo.observe(s));
   new IntersectionObserver((e, o) => { if (e[0].isIntersecting && split.matches) { o.disconnect(); napCan(0); if (!hien) { hien = kv[0].dataset.v; } if (kv.some(k => k.dataset.v === hien) && !can.some(m => m.classList.contains('on'))) soi(kv.findIndex(k => k.dataset.v === hien)); } }, { rootMargin: '500px' }).observe($('.ks'));
   new IntersectionObserver(e => { if (e[0].isIntersecting) { hien = ''; chip(''); } }, { rootMargin: '0px 0px -70% 0px' }).observe(kh);
@@ -193,7 +193,7 @@
   /* ---------- còn mấy ngày tới Tết, lượt tải thật ---------- */
   const tet = $('.kv-p .tet'), con = Math.ceil((new Date(2027, 1, 6) - new Date().setHours(0, 0, 0, 0)) / 864e5);
   if (tet && con > 0 && con < 120) { tet.textContent = ` Còn ${con} ngày.`; tet.hidden = false; }
-  fetch('/api/hot').then(r => r.ok ? r.json() : null).then(d => { if (d && d.c) files.forEach(f => { const n = d.c[f.s]; if (n >= 20) $('.mt span', f.el).append(`, ${n} người tải trong 30 ngày qua`); }); }).catch(() => {});
+  fetch('/api/hot').then(r => r.ok ? r.json() : null).then(d => { if (d && d.c) files.forEach(f => { const n = d.c[f.s]; if (n >= 20) $('.mt span', f.el).append(`, ${n} lượt tải trong 30 ngày qua`); }); }).catch(() => {});
 
   /* ---------- xem trước trang thật của file ---------- */
   const box = document.createElement('dialog'); box.className = 'xt'; box.setAttribute('aria-labelledby', 'xt-h');
