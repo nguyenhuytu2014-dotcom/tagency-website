@@ -1015,3 +1015,39 @@ document.querySelectorAll('[data-so-sanh]').forEach(function(o){
     });
   });
 })();
+
+/* Bàn dựng ở trang Edit video bằng AI: đầu phát đi qua từng cảnh, lớp màu phim hiện dần theo nó */
+document.querySelectorAll('[data-ban-dung]').forEach(function (o) {
+  var thanh = o.querySelector('input'), canh = o.querySelectorAll('.ban-hinh > div'), n = canh.length;
+  function ve(v) {
+    var i = Math.min(n - 1, Math.floor(v / 100 * n)), trong = v / 100 * n - i;
+    o.style.setProperty('--x', v / 100);
+    o.style.setProperty('--w', Math.min(1, trong * 1.35));
+    canh.forEach(function (c, k) { c.classList.toggle('on', k === i); });
+    thanh.setAttribute('aria-valuetext', 'Cảnh ' + (i + 1) + ' trên ' + n);
+  }
+  thanh.step = 'any';
+  var chay = 0;
+  function dung() { cancelAnimationFrame(chay); chay = 0; }
+  thanh.addEventListener('input', function () { dung(); ve(+thanh.value); });
+  ['pointerdown', 'keydown'].forEach(function (s) { thanh.addEventListener(s, dung); });
+  thanh.addEventListener('keydown', function (e) {
+    var b = { ArrowRight: 5, ArrowUp: 5, ArrowLeft: -5, ArrowDown: -5 }[e.key];
+    if (!b) return;
+    e.preventDefault(); thanh.value = Math.max(0, Math.min(100, +thanh.value + b)); ve(+thanh.value);
+  });
+  ve(+thanh.value);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !window.IntersectionObserver) return;
+  /* tự chạy một lượt khi khung vào màn hình, rồi dừng ở cảnh đầu cho người xem kéo */
+  var xem = new IntersectionObserver(function (e) {
+    if (!e[0].isIntersecting) return;
+    xem.disconnect();
+    var t0 = performance.now(), dai = 14000;
+    (function buoc(t) {
+      var k = Math.min(1, Math.max(0, t - t0) / dai), v = k < 1 ? k * 100 : 17;
+      thanh.value = v; ve(v);
+      chay = k < 1 ? requestAnimationFrame(buoc) : 0;
+    })(t0);
+  }, { threshold: .35 });
+  xem.observe(o);
+});
