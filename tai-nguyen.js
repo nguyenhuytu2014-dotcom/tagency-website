@@ -60,7 +60,7 @@
   const pm = $('.pm-t'), said = $('.pm-o');
   if (!CSS.supports('field-sizing', 'content')) $$('input', pm).forEach(i => i.addEventListener('input', () => { i.size = Math.max(2, i.value.length || i.placeholder.length); }));
   $('[data-chep]').addEventListener('click', async () => {
-    const text = [...pm.childNodes].map(n => n.tagName === 'INPUT' ? n.value.trim() || '[' + n.placeholder + ']' : n.textContent).join('');
+    const text = [...pm.childNodes].map(n => n.tagName === 'INPUT' ? n.value.trim() || '[' + n.placeholder + ']' : n.textContent).join('').replace(/\u00a0/g, ' '); // app.js chèn dấu cách cứng để không tách từ, lúc chép thì bỏ
     try { await navigator.clipboard.writeText(text); said.textContent = 'Đã chép. Dán vào công cụ AI bạn đang dùng.'; } catch (x) { said.textContent = 'Trình duyệt chưa cho chép tự động, bạn bôi đen câu lệnh để chép nhé.'; }
   });
 

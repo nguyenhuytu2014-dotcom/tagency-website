@@ -1,11 +1,25 @@
+# css, js đều gọi kèm mã phiên bản ?v=, nên trình duyệt giữ được lâu
+/*.css
+  Cache-Control: public, max-age=31536000, immutable
+/*.js
+  Cache-Control: public, max-age=31536000, immutable
+# css, js đều gọi kèm mã phiên bản ?v=, sửa tệp thì đổi mã; giữ một ngày để lỡ quên đổi mã thì web vẫn tự mới lại
+/*.css
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/*.js
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+# css, js đều gọi kèm mã phiên bản ?v=, sửa tệp thì đổi mã; giữ một ngày để lỡ quên đổi mã thì web vẫn tự mới lại
+/*.css
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/*.js
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+# css, js đều gọi kèm mã phiên bản ?v=, sửa tệp thì đổi mã; giữ một ngày để lỡ quên đổi mã thì web vẫn tự mới lại
+/*.css
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/*.js
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 /assets/*
-  Cache-Control: public, max-age=604800
-/style.css
-  Cache-Control: public, max-age=3600, must-revalidate
-/app.js
-  Cache-Control: public, max-age=3600, must-revalidate
-/config.js
-  Cache-Control: public, max-age=3600, must-revalidate
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
