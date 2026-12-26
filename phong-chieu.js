@@ -288,7 +288,7 @@
       document.addEventListener('visibilitychange', go);
       const hero = box.parentElement;
       hero.querySelectorAll('[data-chieu]').forEach(a => {
-        const vao = () => nham(a.getAttribute('href')), ra = () => { nham(''); ptrT = t0 - 5; };
+        const vao = () => nham(a.dataset.chieu || a.getAttribute('href')), ra = () => { nham(''); ptrT = t0 - 5; };
         a.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') vao(); }); a.addEventListener('pointerleave', ra);
         a.addEventListener('focus', vao); a.addEventListener('blur', ra);
       });
