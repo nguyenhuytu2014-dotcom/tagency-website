@@ -1,5 +1,5 @@
 # Trang tài nguyên: một địa chỉ chính, link cũ thiếu tiền tố vẫn về đúng mẫu.
-/tai-nguyen/ /tai-nguyen 301
+/tai-nguyen/ /goc-sang-tao 301
 /bang-du-toan-chi-phi-lam-phim-doanh-nghiep /tai-nguyen/bang-du-toan-chi-phi-lam-phim-doanh-nghiep 301
 /mau-brief-lam-video-doanh-nghiep /tai-nguyen/mau-brief-lam-video-doanh-nghiep 301
 /bo-year-end-party-checklist-kich-ban-video-tong-ket /tai-nguyen/bo-year-end-party-checklist-kich-ban-video-tong-ket 301
@@ -11,3 +11,10 @@
 
 # Hồ sơ năng lực: link bản cũ trỏ về bản mới 12/2026.
 /assets/TAGENCY-Ho-so-nang-luc-2026.pdf /assets/TAGENCY-Ho-so-nang-luc-2026-12.pdf 302
+
+# Gộp trang 27/12/2026
+/nganh /dich-vu 301
+/giai-phap /dich-vu 301
+/profile /gioi-thieu#ho-so 301
+/ho-so-nang-luc /gioi-thieu#ho-so 301
+/tai-nguyen /goc-sang-tao 301
