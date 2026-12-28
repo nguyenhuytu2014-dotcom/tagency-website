@@ -1,0 +1,24 @@
+/* Bản tối toàn web: <html data-nen="toi">. Nền đen, thẻ #191512, viền trắng mờ như zeitmedia.vn; vàng là màu nhấn duy nhất. Nạp sau các tệp toi-*.css */
+html[data-nen=toi]{color-scheme:dark;--d-nen:#000;--d-chu:#d8d5cf;--d-dau:#fff;--d-phu:#a5a19a;--d-vien:rgba(255,255,255,.15);--d-khoi:#191512;--d-link:#a6dc94;--d-the:#191512;background:#000}
+html[data-nen=toi][data-doc]{--d-nen:#000;--d-chu:#d8d5cf;--d-dau:#fff;--d-phu:#a5a19a;--d-vien:rgba(255,255,255,.15);--d-khoi:#191512;--d-link:#a6dc94;--d-the:#191512}
+html[data-nen=toi] body{background:#000;color:#d8d5cf}
+/* mảng vàng lớn chuyển về thẻ tối, vàng chỉ còn ở nút */
+html[data-nen=toi] :is(.ai-khoi,main.aim .aim-v.v1,main.aim .pk){background:#191512;color:#fff}
+html[data-nen=toi] main.aim .pk{background:#0e0d0c}
+html[data-nen=toi] main.aim .aim-bai :is(ins,del){color:#0a0a0a}
+html[data-nen=toi] main.aim .aim-bai del{color:#fff}
+html[data-nen=toi] main.aim .aim-tab button[aria-pressed=true],html[data-nen=toi] main.aim .aim-tab button[aria-selected=true]{color:#0a0a0a}
+html[data-nen=toi] main.aim .aim-tab button:is([aria-pressed=true],[aria-selected=true]) *{color:#0a0a0a}
+/* chữ nằm trên ô sáng được giữ lại */
+html[data-nen=toi] .tl-g button.g2 *,html[data-nen=toi] :is(.lv-g,.lv-c) button[aria-pressed=true] *,html[data-nen=toi] .pm-t input,html[data-nen=toi] td.y,html[data-nen=toi] td.y *{color:#14201a}
+html[data-nen=toi] .qt-path,html[data-nen=toi] .qt-prompt{background:#191512!important;border-color:rgba(255,255,255,.15)!important}
+html[data-nen=toi] .fw-head>b{color:var(--sun);-webkit-text-fill-color:var(--sun);background:none}
+html[data-nen=toi] :is(.qt-path>span,.qt-prompt>small){color:#a5a19a!important}html[data-nen=toi] .qt-path>i{color:#a6dc94!important}
+html[data-nen=toi] :is(.chip-ico.brand,.tp)>b{color:#0a0a0a}
+html[data-nen=toi] .lv-c button[aria-pressed=true] small.small,html[data-nen=toi] .lv-c button[aria-pressed=true][aria-pressed] small{color:#14201a}
+/* logo đầu trang luôn là bản trắng */
+html[data-nen=toi] .site-header.site-header .brand .lg-w{opacity:1!important}
+html[data-nen=toi] .site-header.site-header .brand .lg-t{opacity:0!important}
+html[data-nen=toi] .site-header .brand img:only-child{content:url(/assets/logo-w.webp)}
+/* logo khách có nền trắng sẵn nên giữ thẻ trắng */
+html[data-nen=toi] .kh-hang :is(a,span){background:#fff}

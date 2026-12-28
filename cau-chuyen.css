@@ -40,7 +40,7 @@
 .nm-anh figure+figure figcaption{flex:1}
 .nm figcaption b{display:block;font-family:var(--disp);font-weight:640;font-size:18px}
 .nm figcaption a{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
-.nm.nui{background:linear-gradient(180deg,rgba(18,42,30,.5),#1c3428 82%),url(assets/hs/nui.webp) center/cover;--so:#e9f3ec}
+.nm.nui{background:linear-gradient(180deg,rgba(18,42,30,.5),#1c3428 82%),url(/assets/hs/nui.webp) center/cover;--so:#e9f3ec}
 .nm.xanh{background:#0b46b8;--so:#5cc4f7}
 .nm.trang{background:#fff;color:var(--text);--so:#f59a1b}
 .nm.tim{background:#150c33;--so:#c06bff}
