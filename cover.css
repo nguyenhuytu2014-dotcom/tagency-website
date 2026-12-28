@@ -1,0 +1,15 @@
+/* Video cover trang chủ. Dùng chung lớp .pc-hero, .pc-canh, .pc-chu sẵn có của web. */
+.pc-canh video,.pc-canh .cv-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.cv-loi{display:grid;align-items:end;max-width:min(13.2em,100%);font-size:clamp(40px,5.6vw,88px)}
+.cv-loi>*{grid-area:1/1;margin:0;font-size:1em!important;opacity:0;visibility:hidden;transition:opacity .35s linear,visibility 0s .35s}
+.cv-loi>.on{opacity:1;visibility:visible;transition:opacity .2s linear}
+.cv-loi .d{display:block;overflow:hidden;padding:.06em 0 .16em;margin-bottom:-.14em}
+.cv-loi .d>span{display:block;transform:translateY(112%);transition:transform 0s .35s}
+.cv-loi .on .d>span{transform:none;transition:transform .8s cubic-bezier(.22,1,.36,1) calc(var(--i,0)*90ms)}
+.cv-loi p{font-family:var(--disp,"Inter Display",sans-serif);font-weight:500;line-height:1.08;letter-spacing:-.032em}
+.cv-loi .ten{font-size:1.14em!important;letter-spacing:-.04em}
+.cv-dung{position:absolute;right:28px;bottom:28px;width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.35);background:rgba(3,18,7,.45);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
+.cv-dung:hover{border-color:#ffd614}.cv-dung:focus-visible{outline:2px solid #ffd614;outline-offset:3px}
+.cv-dung svg{width:18px;height:18px}.cv-dung .p2{display:none}.cv-dung.nghi .p1{display:none}.cv-dung.nghi .p2{display:block}
+@media (max-width:760px){.cv-loi{font-size:min(10.4vw,52px)}.cv-dung{right:18px;bottom:22px}}
+@media (prefers-reduced-motion:reduce){.cv-dung{display:none}.cv-loi *{transition:none!important}}
