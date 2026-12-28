@@ -4,7 +4,7 @@
   const view = $('.pf-view'), track = $('.pf-track'); if (!track) return;
   const pages = [...track.children], chaps = [...document.querySelectorAll('.pf-chaps a')], bar = $('.pf-chaps');
   const prev = $('.pf-prev'), next = $('.pf-next'), count = $('.pf-count'), full = $('.pf-full');
-  const phone = matchMedia('(max-width:900px)'), calm = matchMedia('(prefers-reduced-motion:reduce)');
+  const phone0 = matchMedia('(max-width:900px)'), phone = { matches: false }, calm = matchMedia('(prefers-reduced-motion:reduce)');
   let cur = 0;
   const warm = i => { const im = pages[i] && pages[i].querySelector('img'); if (im) im.loading = 'eager'; };
   const paint = i => {
@@ -42,7 +42,7 @@
   const zoom = $('.pf-zoom'), big = zoom.querySelector('img');
   track.addEventListener('click', e => {
     const a = e.target.closest('a'); if (!a) return;
-    if (!phone.matches && view.requestFullscreen) { e.preventDefault(); toggle(); return; }
+    if (!phone0.matches && view.requestFullscreen) { e.preventDefault(); toggle(); return; }
     if (!zoom.showModal) return; // trình duyệt cũ: mở thẳng ảnh lớn
     e.preventDefault(); big.src = a.href; big.alt = a.querySelector('img').alt; zoom.showModal(); zoom.querySelector('.pf-pan').scrollLeft = 0;
   });

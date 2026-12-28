@@ -113,11 +113,11 @@
 .tb-fecon .tb-chu{width:56%;padding-right:4vw;padding-top:clamp(28px,6vh,64px)}
 .tb-fecon h3{color:#e84a1c!important}
 .fc-truyen{position:absolute;right:0;top:0;height:100%;width:44%;background:#1d110b;overflow:hidden}
-.fc-khung{position:absolute;inset:0;background:url(assets/hs/fecon-khung.webp) center/100% 100%;transform:translate(calc(var(--hx)*var(--n)),calc(var(--hy)*var(--n))) scale(calc(1 - var(--n)*.25));opacity:min(1,calc(var(--t)*4))}
+.fc-khung{position:absolute;inset:0;background:url(/assets/hs/fecon-khung.webp) center/100% 100%;transform:translate(calc(var(--hx)*var(--n)),calc(var(--hy)*var(--n))) scale(calc(1 - var(--n)*.25));opacity:min(1,calc(var(--t)*4))}
 .fc-sach{position:absolute;left:max(24px,calc((100vw - var(--wrap))/2));bottom:3vh;width:min(25vw,36vh*1.4);transform:translateX(calc(var(--n)*-70%)) rotate(calc(var(--n)*-14deg))}
 .fc-sach img{height:auto}
 .fc-nv{position:absolute;z-index:4;left:calc(max(24px,(100vw - var(--wrap))/2) + min(26vw,37vh*1.4));bottom:0;width:min(25vw,42vh*1.4);aspect-ratio:1700/731}
-.fc-nv .k{position:absolute;inset:0;background:url(assets/hs/fecon-nv.webp) bottom/100% auto no-repeat;transform:translateY(calc(var(--n)*104%))}
+.fc-nv .k{position:absolute;inset:0;background:url(/assets/hs/fecon-nv.webp) bottom/100% auto no-repeat;transform:translateY(calc(var(--n)*104%))}
 .tb-dnse{background:#07060f;color:#fff}
 .dn-that,.dn-ve{position:absolute;inset:0}
 .dn-that img{object-position:50% 40%}
@@ -174,7 +174,7 @@
 .home .pc-man .reel-play{inset:0;display:block;transform:none}
 .home .pc-man .rp-ring{display:none}
 .home .pc-man .rp-btn{position:absolute;right:clamp(16px,2.6vw,36px);bottom:clamp(16px,2.6vw,36px);left:auto;top:auto;margin:0;width:clamp(64px,8vw,116px);height:clamp(64px,8vw,116px)}
-.pc-bong{height:clamp(60px,9vw,130px);margin-top:4px;border-radius:14px;background:url(assets/nang/showreel.webp) center bottom/100% auto;transform:scaleY(-1);filter:blur(12px);opacity:.42;-webkit-mask:linear-gradient(0deg,#000,transparent);mask:linear-gradient(0deg,#000,transparent)}
+.pc-bong{height:clamp(60px,9vw,130px);margin-top:4px;border-radius:14px;background:url(/assets/nang/showreel.webp) center bottom/100% auto;transform:scaleY(-1);filter:blur(12px);opacity:.42;-webkit-mask:linear-gradient(0deg,#000,transparent);mask:linear-gradient(0deg,#000,transparent)}
 .home .pc-man .reel-cap{color:rgba(255,255,255,.75);margin:0;text-align:left;max-width:640px}
 .home .pc-man .reel-cap a{color:var(--sun)}
 
