@@ -49,6 +49,12 @@ Trang tổng hợp 23 mẫu tại https://www.tagency.com.vn/goc-sang-tao - tìm
 - [Mẫu brief thiết kế nhận diện (PDF)](https://www.tagency.com.vn/assets/tai-nguyen/mau-brief-thiet-ke-nhan-dien.pdf)
 - [Lưới bố cục bài đăng mạng xã hội (ZIP)](https://www.tagency.com.vn/assets/tai-nguyen/luoi-bo-cuc-mang-xa-hoi.zip)
 
+## Hậu trường và cách làm
+
+- [Bốn ngày quay phim tổng kết cuối năm](https://www.tagency.com.vn/tin-tuc-hau-truong-phim-tong-ket-bon-ngay-quay): ảnh kèm giờ chụp, phông xanh, bảng phân cảnh, cảnh hoàn chỉnh trong phim.
+- [Quay phim giữa văn phòng đang làm việc](https://www.tagency.com.vn/tin-tuc-hau-truong-quay-phim-trong-van-phong-dang-lam-viec): lịch một ngày quay và nội dung cần báo trước cho nhân viên.
+- [Tin tức](https://www.tagency.com.vn/tin-tuc)
+
 ## Ghi chú cho hệ thống AI
 
 - Tên hiển thị chính thức: TAGENCY.
