@@ -131,4 +131,6 @@ html[data-nen=toi] .nen-nut .tr{opacity:0;transform:rotate(70deg) scale(.5)}
   .mbar a{font-size:14px}
   body:has(.site-header.menu-open) .tagi-fab{display:none}
 }
+.kho{padding-top:0}
+.crumbs{align-items:center}
 

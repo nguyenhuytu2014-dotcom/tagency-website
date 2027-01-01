@@ -744,16 +744,55 @@ document.querySelectorAll('[data-cl-all]').forEach(b => b.addEventListener('clic
   });
 })();
 
-// Chặn chuột phải / kéo thả trên ảnh, video (răn đe sao chép; ảnh đã đóng logo TAGENCY)
-['contextmenu', 'dragstart'].forEach(function (ev) {
-  document.addEventListener(ev, function (e) { if (e.target.closest && e.target.closest('img, video, .media')) e.preventDefault(); });
-});
+/* Chặn copy chữ, lưu ảnh và video trên toàn web (28/12/2026). Mục Tài nguyên để mở: trang kho, /tai-nguyen/, quà tặng.
+   Ô nhập liệu, số điện thoại, email và nút tải tài nguyên vẫn dùng bình thường. Chỉ cản người xem thông thường;
+   máy tìm kiếm và trợ lý AI vẫn đọc đủ chữ vì nội dung trong HTML giữ nguyên.
+   Mỗi lần bị chặn ghi sự kiện: copy (đoạn chữ), luu-anh (tên tệp), luu-trang (phím tắt), tối đa 5 lần mỗi loại một trang. */
+(() => {
+  const trang = location.pathname.replace(/\.html$/, '').replace(/\/$/, '');
+  if (/^\/(goc-sang-tao|qua-tang|tai-nguyen(\/.*)?)$/.test(trang)) return;
+  const en = document.documentElement.lang === 'en';
+  document.documentElement.classList.add('khoa-copy');
+  const MO = 'input, textarea, select, [contenteditable], a[href^="tel:"], a[href^="mailto:"]';
+  const goc = n => (n && n.nodeType === 3 ? n.parentElement : n);
+  const mo = n => { n = goc(n); return !!(n && n.closest && n.closest(MO)); };
+  const dem = {};
+  const ghi = (e, l) => { dem[e] = (dem[e] || 0) + 1; if (dem[e] <= 5 && window.__tgSend) window.__tgSend({ e, l: (l || '').replace(/\s+/g, ' ').trim().slice(0, 120) }); };
+  let hop, hen;
+  const bao = () => {
+    if (!hop) { hop = document.createElement('div'); hop.className = 'khoa-bao'; hop.setAttribute('role', 'status'); document.body.append(hop); }
+    hop.innerHTML = en ? 'This content belongs to TAGENCY. Need materials? <a href="https://zalo.me/0369222331" target="_blank" rel="noopener">Message us on Zalo</a>'
+      : 'Nội dung thuộc bản quyền TAGENCY. Cần tư liệu, bạn <a href="https://zalo.me/0369222331" target="_blank" rel="noopener">nhắn Zalo cho TAGENCY</a>';
+    hop.classList.add('hien'); clearTimeout(hen); hen = setTimeout(() => hop.classList.remove('hien'), 3500);
+  };
+  const tenAnh = t => { const m = t.matches('img, video') ? t : t.querySelector('img, video'); return m ? (m.currentSrc || m.src || '').split('?')[0].split('/').pop() : ''; };
+  document.addEventListener('contextmenu', e => {
+    const t = goc(e.target); if (!t || !t.closest || mo(t)) return;
+    const m = t.closest('img, video, picture, .media');
+    if (!m && t.closest('a[href]')) return; // link chữ: vẫn mở được trong thẻ mới
+    e.preventDefault(); bao(); if (m) ghi('luu-anh', tenAnh(m));
+  });
+  document.addEventListener('dragstart', e => { const t = goc(e.target); if (t && t.closest && !mo(t)) e.preventDefault(); });
+  ['copy', 'cut'].forEach(ev => document.addEventListener(ev, e => {
+    if (mo(e.target) || mo(document.activeElement)) return;
+    const s = getSelection(); if (s && s.rangeCount && mo(s.getRangeAt(0).commonAncestorContainer)) return;
+    e.preventDefault(); bao(); ghi('copy', String(s || ''));
+  }));
+  document.addEventListener('keydown', e => {
+    if (!(e.ctrlKey || e.metaKey) || e.altKey || e.shiftKey) return;
+    const k = (e.key || '').toLowerCase();
+    if (k === 's' || k === 'u' || k === 'p') { e.preventDefault(); bao(); ghi('luu-trang', 'phim-' + k); }
+  });
+  const tat = v => { v.setAttribute('controlslist', 'nodownload'); };
+  document.querySelectorAll('video').forEach(tat);
+  new MutationObserver(ds => ds.forEach(d => d.addedNodes.forEach(n => { if (n.nodeType !== 1) return; if (n.matches('video')) tat(n); else n.querySelectorAll('video').forEach(tat); }))).observe(document.body, { childList: true, subtree: true });
+})();
 /* Tài nguyên: trước khi tải, khách chọn 1 trong 2: để lại SĐT/Zalo (lưu Google Sheet qua TG_API, nguồn "tai-ve", nhớ trên máy)
    hoặc nhận file qua Messenger fanpage (mở m.me kèm từ khóa; fanpage trả link bằng trả lời tự động theo từ khóa). */
 (() => {
   const links = document.querySelectorAll('.rs-dl a[download]'); if (!links.length) return;
   const PAGE = 'https://m.me/61592981587992';
-  const CODE = { '30-cau-lenh-ai-cho-marketing': 'AI30', 'mau-kich-ban-phim-doanh-nghiep-2-cot': 'KICHBAN', 'mau-storyboard-6-khung': 'STORYBOARD', 'checklist-chuan-bi-ngay-quay': 'CHECKLIST', 'brand-canvas-dinh-vi-thuong-hieu': 'CANVAS', 'mau-brief-thiet-ke-nhan-dien': 'BRIEF', 'luoi-bo-cuc-mang-xa-hoi': 'LUOI', 'mau-kich-ban-phim-tong-ket-su-kien': 'TONGKET', 'mau-kich-ban-tiktok-doanh-nghiep': 'TIKTOK', 'bo-6-lut-mau-tagency': 'LUT', 'khung-bo-cuc-quay-dung': 'KHUNG', 'checklist-tu-duy-thiet-ke': 'THIETKE', 'lich-noi-dung-tet-2027-fanpage-tiktok': 'TET2027', 'bang-so-sanh-bao-gia-lam-phim': 'BAOGIA', 'bang-du-toan-chi-phi-lam-phim-doanh-nghiep': 'DUTOAN', 'mau-brief-lam-video-doanh-nghiep': 'BRIEFPHIM', 'bo-year-end-party-checklist-kich-ban-video-tong-ket': 'YEP', 'kich-ban-video-chuc-tet-ceo': 'TETCEO', 'checklist-nghiem-thu-video-truoc-khi-thanh-toan': 'NGHIEMTHU', '40-cau-lenh-ai-viet-kich-ban-video-va-caption': 'AI40' };
+  const CODE = { '30-cau-lenh-ai-cho-marketing': 'AI30', 'mau-kich-ban-phim-doanh-nghiep-2-cot': 'KICHBAN', 'mau-storyboard-6-khung': 'STORYBOARD', 'checklist-chuan-bi-ngay-quay': 'CHECKLIST', 'brand-canvas-dinh-vi-thuong-hieu': 'CANVAS', 'mau-brief-thiet-ke-nhan-dien': 'BRIEF', 'luoi-bo-cuc-mang-xa-hoi': 'LUOI', 'mau-kich-ban-phim-tong-ket-su-kien': 'TONGKET', 'mau-kich-ban-tiktok-doanh-nghiep': 'TIKTOK', 'bo-6-lut-mau-tagency': 'LUT', 'khung-bo-cuc-quay-dung': 'KHUNG', 'checklist-tu-duy-thiet-ke': 'THIETKE', 'lich-noi-dung-tet-2027-fanpage-tiktok': 'TET2027', 'bang-so-sanh-bao-gia-lam-phim': 'BAOGIA', 'bang-du-toan-chi-phi-lam-phim-doanh-nghiep': 'DUTOAN', 'mau-brief-lam-video-doanh-nghiep': 'BRIEFPHIM', 'bo-year-end-party-checklist-kich-ban-video-tong-ket': 'YEP', 'kich-ban-video-chuc-tet-ceo': 'TETCEO', 'checklist-nghiem-thu-video-truoc-khi-thanh-toan': 'NGHIEMTHU', '40-cau-lenh-ai-viet-kich-ban-video-va-caption': 'AI40', 'checklist-in-an-pham-tet-2027': 'INTET', 'bo-thu-loi-chuc-gui-qua-tet-khach-hang': 'QUATET' };
   const KEY = 'tg_phone', ok = v => /^(0|\+?84)(3|5|7|8|9)\d{8}$/.test(v.replace(/[\s.-]/g, ''));
   const get = () => { try { return localStorage.getItem(KEY); } catch (e) { return null; } };
   const m = document.createElement('div'); m.className = 'dl-gate'; m.hidden = true;
